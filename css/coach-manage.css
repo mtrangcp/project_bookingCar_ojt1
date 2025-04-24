@@ -196,6 +196,11 @@ thead tr th {
   background-color: #e3e3e3 !important;
 }
 
+td img {
+  width: fit-content;
+  height: 60px;
+}
+
 main .btn-group {
   display: flex;
   justify-content: space-between;
