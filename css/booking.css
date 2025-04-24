@@ -114,21 +114,29 @@ ul li {
 }
 
 /* body */
+.brand{
+display: flex;
+justify-content: center;
+align-items: center;
+flex-direction: column;
+}
+
 article {
-  margin-top: 150px;
+  margin-top: 128px;
   text-align: center;
   color: #1867aa;
   font-size: 23.625px;
   font-style: normal;
   font-weight: 700;
   line-height: normal;
+  margin-bottom: 24px;
 }
 
 .optionBookTicket {
   border: 1px solid #9e9e9e;
   border-radius: 6px;
   text-align: center;
-  padding: 24px 5%;
+  padding: 24px 7%;
   background-color: #ffffff;
   color: #565656;
   font-weight: 700;
@@ -138,8 +146,8 @@ article {
 }
 
 .optionBookTicketList {
-  padding: 28.5px 0px;
-  width: 97%;
+  padding: 20px 0px;
+  width: 82%;
   display: flex;
   justify-content: center;
   flex-direction: row;
@@ -147,10 +155,6 @@ article {
   border: 1px solid #e0e0e0;
   background-color: rgba(255, 255, 255, 0.7);
   border-radius: 6px;
-}
-
-#brand {
-  position: relative;
 }
 
 #specialOne {
