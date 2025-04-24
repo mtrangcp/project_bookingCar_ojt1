@@ -62,18 +62,25 @@ aside .menu .item:hover {
   background-color: #eff6ff;
   cursor: pointer;
 }
-.menu .item:hover span {
+
+aside .menu .item a {
+  text-decoration: none;
+  color: #374151;
+  line-height: 16px;
+}
+
+.menu .item:hover a {
+  color: #2563eb !important;
+}
+
+.menu .active {
+  background-color: #eff6ff !important;
   color: #2563eb !important;
 }
 
 aside .menu .item img {
   width: 16px;
   height: 16px;
-}
-
-aside .menu .item span {
-  color: #374151;
-  line-height: 16px;
 }
 
 main {
@@ -199,6 +206,28 @@ thead tr th {
 td img {
   width: fit-content;
   height: 60px;
+}
+
+tr {
+  display: flex;
+}
+
+tr .name-coach {
+  width: 200px;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3 !important;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+tr .description {
+  width: 315px;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3 !important;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 main .btn-group {

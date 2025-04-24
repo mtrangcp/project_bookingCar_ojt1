@@ -22,22 +22,22 @@
       <div class="menu">
         <div class="item">
           <img src="../assets/icons/dashboard.svg" alt="dashboard" />
-          <span>Dashboard</span>
+          <a href="#">Dashboard</a>
+        </div>
+
+        <div class="item active">
+          <img src="../assets/icons/dashboard.svg" alt="dashboard" />
+          <a href="coach-manage.html">Quản lý nhà xe</a>
         </div>
 
         <div class="item">
           <img src="../assets/icons/dashboard.svg" alt="dashboard" />
-          <span>Quản lý nhà xe</span>
+          <a href="busStation-manage.html">Quản lý bến xe</a>
         </div>
 
         <div class="item">
           <img src="../assets/icons/dashboard.svg" alt="dashboard" />
-          <span>Quản lý bến xe</span>
-        </div>
-
-        <div class="item">
-          <img src="../assets/icons/dashboard.svg" alt="dashboard" />
-          <span>Quản lý vé</span>
+          <a href="#">Quản lý vé</a>
         </div>
       </div>
     </aside>
@@ -63,7 +63,7 @@
         </select>
 
         <select name="name" id="">
-          <option value="all">all name</option>
+          <option value="all">all address</option>
         </select>
       </div>
 
@@ -72,11 +72,11 @@
           <table class="table table-hover">
             <thead>
               <tr>
-                <th scope="col">#</th>
-                <th scope="col">Ảnh</th>
-                <th scope="col">Tên</th>
-                <th scope="col">Địa chỉ</th>
-                <th scope="col">Mô tả</th>
+                <th style="width: 30px" scope="col">#</th>
+                <th style="width: 103px" scope="col">Ảnh</th>
+                <th style="width: 200px" scope="col">Tên</th>
+                <th style="width: 315px" scope="col">Địa chỉ</th>
+                <th style="width: 315px" scope="col">Mô tả</th>
               </tr>
             </thead>
             <tbody>
@@ -85,35 +85,39 @@
                 <td>
                   <img src="../assets/images/nha-xe1.png" alt="xe1" />
                 </td>
-                <td>Nhà xe Thanh Nhung</td>
-                <td>
+                <td class="name-coach">Nhà xe Thanh Nhung</td>
+
+                <td class="description">
                   Trụ sở chính: 446 XươngGiang, P. Ngô Quyền, Tp. Bắc Giang,
                   tỉnh Bắc Giang
                 </td>
-                <td>mo ta k co</td>
+
+                <td class="description">mo ta k co</td>
               </tr>
               <tr>
                 <th scope="row">2</th>
                 <td>
                   <img src="../assets/images/nha-xe2.png" alt="xe2" />
                 </td>
-                <td>Nhà xe Xuân Quỳnh</td>
-                <td>
+                <td class="name-coach">Nhà xe Xuân Quỳnh</td>
+
+                <td class="description">
                   Trụ sở chính: 38 Bùi Thị Xuân, P. Lê Thanh Nghị, Hải Phòng
                 </td>
-                <td>mo ta k co</td>
+                <td class="description">mo ta k co</td>
               </tr>
               <tr>
                 <th scope="row">3</th>
                 <td>
                   <img src="../assets/images/nha-xe3.png" alt="xe3" />
                 </td>
-                <td>Nhà xe Quang Giang (Quang Tuyến)</td>
-                <td>
+                <td class="name-coach">Nhà xe Quang Giang (Quang Tuyến)</td>
+
+                <td class="description">
                   Trụ sở chính: 101 Nguyễn Trãi, P. Nguyễn Trãi, TP. Hà Giang,
                   Hà Giang
                 </td>
-                <td>mo ta k co</td>
+                <td class="description">mo ta k co</td>
               </tr>
             </tbody>
           </table>
