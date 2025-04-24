@@ -78,6 +78,10 @@ aside .menu .item a {
   color: #2563eb !important;
 }
 
+.menu .active a {
+  color: #2563eb !important;
+}
+
 aside .menu .item img {
   width: 16px;
   height: 16px;
@@ -213,7 +217,7 @@ tr {
 }
 
 tr .name-coach {
-  width: 200px;
+  flex: 2;
   display: -webkit-box !important;
   -webkit-line-clamp: 3 !important;
   -webkit-box-orient: vertical;
@@ -222,7 +226,7 @@ tr .name-coach {
 }
 
 tr .description {
-  width: 315px;
+  flex: 4;
   display: -webkit-box !important;
   -webkit-line-clamp: 3 !important;
   -webkit-box-orient: vertical;

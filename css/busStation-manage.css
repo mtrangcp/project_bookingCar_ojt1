@@ -50,6 +50,15 @@ aside .menu {
   gap: 8px;
 }
 
+.menu .active {
+  background-color: #eff6ff !important;
+  color: #2563eb !important;
+}
+
+.menu .active a {
+  color: #2563eb !important;
+}
+
 aside .menu .item {
   display: flex;
   gap: 8px;
@@ -204,7 +213,7 @@ td img {
 }
 
 tr .description {
-  width: 500px;
+  width: 100%;
   display: -webkit-box !important;
   -webkit-line-clamp: 3 !important;
   -webkit-box-orient: vertical;
