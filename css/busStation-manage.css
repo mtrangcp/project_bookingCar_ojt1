@@ -207,13 +207,31 @@ thead tr th {
   background-color: #e3e3e3 !important;
 }
 
+tr {
+  display: flex;
+}
+
 td img {
   width: fit-content;
   height: 60px;
 }
 
 tr .description {
-  width: 100%;
+  flex: 4;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3 !important;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.description .detail {
+  mask-image: linear-gradient(to bottom, black 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 95%, transparent 100%);
+}
+
+tr .address {
+  flex: 2;
   display: -webkit-box !important;
   -webkit-line-clamp: 3 !important;
   -webkit-box-orient: vertical;
