@@ -11,6 +11,10 @@
       integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7"
       crossorigin="anonymous"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
   </head>
   <body>
     <aside>
@@ -49,7 +53,9 @@
           <p class="p-2">Manage your Bus Station</p>
         </div>
 
-        <button>&#43; &#160; Add Bus Station</button>
+        <button data-bs-toggle="modal" data-bs-target="#createBusStation">
+          &#43; &#160; Add Bus Station
+        </button>
       </div>
 
       <div class="search">
@@ -77,6 +83,7 @@
                 <th class="address" scope="col">Tên</th>
                 <th class="address" scope="col">Địa chỉ</th>
                 <th style="flex: 4" scope="col">Mô tả</th>
+                <th style="flex: 1" scope="col">Hành động</th>
               </tr>
             </thead>
             <tbody>
@@ -97,6 +104,10 @@
                     expedita sed possimus numquam!
                   </div>
                 </td>
+                <td class="action">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                  <i class="fa-solid fa-trash"></i>
+                </td>
               </tr>
               <tr>
                 <th scope="row">2</th>
@@ -115,6 +126,10 @@
                     cumque cupiditate quo dicta!
                   </div>
                 </td>
+                <td class="action">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                  <i class="fa-solid fa-trash"></i>
+                </td>
               </tr>
               <tr>
                 <th scope="row">3</th>
@@ -131,6 +146,10 @@
                     ad error nihil perferendis ipsa non reiciendis, officia
                     commodi sapiente tempora consequuntur culpa ipsum et cumque.
                   </div>
+                </td>
+                <td class="action">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                  <i class="fa-solid fa-trash"></i>
                 </td>
               </tr>
             </tbody>
@@ -150,6 +169,80 @@
         </div>
       </div>
     </main>
+
+    <!-- Modal createTrademark -->
+    <div
+      class="modal fade"
+      id="createBusStation"
+      tabindex="-1"
+      aria-labelledby="exampleModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="exampleModalLabel">
+              Create Bus Station
+            </h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body my-form">
+            <div class="item">
+              <label>Tên bến xe</label>
+              <input
+                type="text"
+                name="name"
+                id="name"
+                placeholder="Nhập tên bến xe"
+              />
+            </div>
+
+            <div class="item">
+              <label>Địa chỉ bến xe</label>
+              <input
+                type="text"
+                name="addresss"
+                id="addresss"
+                placeholder="Nhập địa chỉ bến xe"
+              />
+            </div>
+
+            <div class="item">
+              <label>Mô tả bến xe</label>
+              <textarea
+                name="description"
+                id="descriptionTrademark"
+                placeholder="Nhập mô tả bến xe"
+              ></textarea>
+            </div>
+
+            <div class="upload-area">
+              <label for="banner-upload">
+                <img src="../assets/icons/upload-file.png" alt="upload" />
+
+                <p>Click to upload</p>
+              </label>
+
+              <input
+                type="file"
+                id="banner-upload"
+                accept=".svg,.png,.jpg,.jpeg,.gif"
+                hidden
+              />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button id="btn-close" data-bs-dismiss="modal">Close</button>
+            <button id="btn-create-trademark">Create</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
