@@ -192,12 +192,21 @@ article {
   cursor: pointer;
 }
 /* content */
+.arrange{
+  color: #428BCA;
+  text-align: center;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+}
+
 .contentHeader {
   display: flex;
   gap: 24px;
   justify-content: center;
   align-items: center;
   margin-top: 72px;
+  margin-bottom: 24px;
 }
 
 .contentHeader option {
