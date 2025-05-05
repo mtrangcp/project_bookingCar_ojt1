@@ -544,3 +544,117 @@ footer {
   max-width: 100px;
   margin-bottom: 8px;
 }
+
+.optionBookTicketListContent {
+  padding: 28.5px 0px;
+  width: 97%;
+  display: none;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid #e0e0e0;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 6px;
+}
+
+.filter{
+  display: none;
+}
+
+@media only screen and (max-width: 768px) {
+  .leftBoard{
+    display: none;
+  }
+  .rightBoard{
+    display: flex;
+  }
+  .right {
+    display: none;
+  }
+  .list {
+    display: none;
+  }
+  .component {
+    display: block;
+  }
+  nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 0px 5%;
+  }
+  .header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .optionBookTicketList{
+    flex-direction: column;
+    width: 80%;
+  }
+  .optionBookTicketListContent {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 14.5px 14px;
+    margin-top: 24px;
+  }
+  .optionBookTicketList {
+    display: none;
+  }
+  #specialOne {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffa901;
+    color: #ffffff;
+    border: none;
+  }
+  .optionBookTicketListOverLay {
+    display: none;
+  }
+  .optionBookTicketListContentOverLay {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .slot{
+    flex-direction: column;
+    gap: 0px; 
+    width: 100%;
+    padding: 24px;
+  }
+  .rightSide{
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  #detail{
+    color: transparent;
+  }
+  .filter{
+    display: flex;
+    justify-content: space-between;
+    padding: 0px 16px;
+  }
+  .contentHeader{
+    display: none;
+  }
+  .busDetail{
+    width: 120%;
+  }
+  .busAvailable{
+    display: flex;
+    flex: 1;
+    width: 100%;
+  }
+  .contentBody{
+    display: block;
+    padding: 16px;
+  }
+  .filter{
+    margin-top: 49px;
+    margin-bottom: 29px;
+  }
+  .contentFooter{
+    display: none;
+  }
+}
