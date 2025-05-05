@@ -1,12 +1,13 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-
 }
+
 .container {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
 }
+
 header {
     background-color: #1295DB;
     display: flex;
@@ -14,6 +15,7 @@ header {
     align-items: center;
     height: 30px;
 }
+
 .left-header {
     display: flex;
     align-items: center;
@@ -26,7 +28,6 @@ header {
     align-items: center;
     color: #FFFFFF80;
     gap: 5px;
-
 }
 
 .home-bar {
@@ -34,6 +35,7 @@ header {
     justify-content: center;
     gap: 90px;
 }
+
 .nav-bar {
     display: flex;
     align-items: center;
@@ -41,6 +43,7 @@ header {
     color: #1190D4;
     gap: 90px;
 }
+
 .nav-bar nav a {
     gap: 20px;
     padding: 8px 8px;
@@ -48,19 +51,21 @@ header {
     color: #1190D4;
     font-weight: bold;
 }
+
 .nav-bar nav a:hover {
     background-color: #1190D4;
     border-radius: 8px;
     cursor: pointer;
     color: white;
 }
+
 .banner {
     position: relative;
     width: 100%;
     height: auto;
     overflow: hidden;
-
 }
+
 .banner-img {
     width: 100%;
     height: auto;
@@ -77,7 +82,7 @@ header {
     max-width: 40%;
 }
 
-.text-banner b{
+.text-banner b {
     font-size: 20px;
 }
 
@@ -87,11 +92,12 @@ header {
     line-height: 92px;
     letter-spacing: 0%;
     vertical-align: middle;
-    
 }
-.h1-text span{
+
+.h1-text span {
     display: block;
 }
+
 .contact {
     display: flex;
     gap: 15px;
@@ -109,6 +115,7 @@ header {
     line-height: 48px;
     margin-bottom: 20px;
 }
+
 .content2 {
     width: 1100px;
     font-size: 20px;
@@ -116,11 +123,9 @@ header {
     font-weight: 400;
 }
 
-
 .info-section {
     display: flex;
     gap: 20px;
-
     flex-wrap: wrap;
 }
 
@@ -175,16 +180,17 @@ header {
 .orange .blue-text {
     color: #007bff;
 }
+
 .content3 {
     display: flex;
 }
+
 .character-img {
     width: 354px;
     height: 450px;
     top: 1438px;
     left: 543px;
 }
-
 
 .content3-1 {
     width: 353px;
@@ -194,7 +200,6 @@ header {
     gap: 8px;
     line-height: 24px;
     font-size: 16px;
-
 }
 
 .content3-2 {
@@ -216,6 +221,7 @@ header {
     line-height: 24px;
     font-size: 16px;
 }
+
 .content3-4 {
     width: 352px;
     height: 184px;
@@ -225,9 +231,11 @@ header {
     line-height: 24px;
     font-size: 16px;
 }
+
 .title1 {
     font-size: 18px;
 }
+
 .title2 {
     display: flex;
     font-weight: bold;
@@ -249,9 +257,8 @@ header {
     font-weight: 400;
     line-height: 32px;
     letter-spacing: 0%;
-
-
 }
+
 .content3-5-1 {
     width: 1100;
     height: 64;
@@ -261,19 +268,20 @@ header {
     font-size: 20px;
     line-height: 32px;
     letter-spacing: 0%;
-
 }
+
 .contact-form label {
     font-size: 16px;
     line-height: 24px;
     font-weight: bold;
 }
+
 .contact-form input {
     border: 1px solid #DDDDDD;
     width: 1100px;
     height: 48px;
-
 }
+
 .submit-button {
     width: 353px;
     height: 48px;
@@ -283,12 +291,17 @@ header {
     border: 1px solid #1295DB;
     color: white;
     background-color: #1295DB;
-
 }
+
 .center-button {
     display: flex;
     justify-content: center;
     padding-bottom: 100px;
+
+}
+
+.center-button button{
+    cursor: pointer;
 }
 
 .footer {
@@ -310,12 +323,13 @@ header {
 .footer-content-1 {
     display: flex;
     flex: 1;
-
 }
+
 .footer-content-1 ul li {
     list-style: none;
     color: #767676;
 }
+
 .news {
     width: 550px;
     height: 359px;
@@ -324,6 +338,7 @@ header {
     left: 16px;
     gap: 12px;
 }
+
 .route {
     width: 275px;
     height: 359px;
@@ -350,6 +365,7 @@ header {
     padding-left: 12px;
     gap: 12px;
 }
+
 .more-info {
     width: 275px;
     height: 229px;
@@ -358,6 +374,7 @@ header {
     padding-left: 16px;
     gap: 12px;
 }
+
 .certificate {
     width: 275px;
     height: 229px;
@@ -366,7 +383,160 @@ header {
     padding-left: 16px;
 }
 
+/* Tablet Styles (768px) */
+@media (max-width: 768px) {
+    header {
+        height: auto;
+        padding: 10px 20px;
+    }
+    
+    .left-header, 
+    .right-header {
+        font-size: 14px;
+        gap: 8px;
+    }
 
+    .home-bar {
+        flex-direction: column;
+        gap: 20px;
+        padding: 15px 20px;
+    }
+
+    .nav-bar {
+        gap: 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-bar nav a {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    .banner {
+        height: 400px;
+    }
+
+    .text-banner {
+        max-width: 60%;
+        top: 10%;
+    }
+
+    .h1-text {
+        font-size: 48px;
+        line-height: 56px;
+    }
+
+    .contact {
+        gap: 10px;
+    }
+
+    .contact img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .main-content {
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+
+    .title {
+        font-size: 28px;
+        line-height: 36px;
+    }
+
+    .content2 {
+        width: 100%;
+        font-size: 16px;
+        line-height: 28px;
+    }
+
+    .info-section {
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .info-box {
+        width: calc(50% - 10px);
+        min-width: 250px;
+    }
+
+    .content3 {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .content3 > div {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .character-img {
+        order: 1;
+        width: 300px;
+        height: auto;
+        margin: 0 auto;
+    }
+
+    .content3-1,
+    .content3-2,
+    .content3-3,
+    .content3-4 {
+        width: 100%;
+        height: auto;
+        padding: 15px 0;
+    }
+
+    .title2 {
+        font-size: 28px;
+        line-height: 36px;
+    }
+
+    .content3-5,
+    .content3-5-1 {
+        font-size: 16px;
+        line-height: 28px;
+    }
+
+    .contact-form input {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .submit-button {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .footer {
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+
+    .footer-content-1 {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .news,
+    .route,
+    .station,
+    .station2,
+    .more-info,
+    .certificate {
+        width: calc(50% - 20px);
+        padding: 10px 0;
+    }
+
+    .certificate img {
+        width: 80px;
+        height: auto;
+    }
+}
+
+/* Mobile Styles (390px) */
 @media (max-width: 390px) {
     header {
         flex-direction: column;
