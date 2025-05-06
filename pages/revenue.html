@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý Doanh Thu - BusAdmin</title>
+    <link rel="stylesheet" href="../css/revenue.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="sidebar">
+        <h2>BusAdmin</h2>
+        <ul>
+          <li><a href="#">Tổng quan</a></li>
+          <li><a href="#">Hành khách</a></li>
+          <li><a href="#">Chuyến xe</a></li>
+          <li><a href="#">Đơn đặt vé</a></li>
+          <li><a href="#">Lịch trình xe</a></li>
+          <li><a style="color: blue" href="#">Doanh thu</a></li>
+        </ul>
+      </div>
+
+      <!-- Nội dung chính -->
+      <div class="main-content">
+        <h1>Thống kê Doanh Thu</h1>
+
+        <!-- Biểu đồ doanh thu -->
+        <canvas id="revenueChart"></canvas>
+
+        <!-- Bảng dữ liệu doanh thu -->
+        <table>
+          <thead>
+            <tr>
+              <th>Ngày</th>
+              <th>Doanh Thu (VND)</th>
+              <th>Số Vé Bán Ra</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>05/05/2025</td>
+              <td>12,500,000</td>
+              <td>120 vé</td>
+            </tr>
+            <tr>
+              <td>04/05/2025</td>
+              <td>10,200,000</td>
+              <td>98 vé</td>
+            </tr>
+            <tr>
+              <td>03/05/2025</td>
+              <td>15,800,000</td>
+              <td>135 vé</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      // Dữ liệu biểu đồ doanh thu
+      const ctx = document.getElementById("revenueChart").getContext("2d");
+      const revenueChart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: ["03/05", "04/05", "05/05"],
+          datasets: [
+            {
+              label: "Doanh Thu (VND)",
+              data: [15800000, 10200000, 12500000],
+              borderColor: "blue",
+              backgroundColor: "lightblue",
+              fill: true,
+            },
+          ],
+        },
+      });
+    </script>
+  </body>
+</html>
