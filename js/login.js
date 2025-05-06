@@ -6,6 +6,7 @@ window.addEventListener("load", function () {
         document.getElementById("email").value = savedEmail;
         document.getElementById("password").value = savedPassword;
         document.getElementById("rememberMe").checked = true;
+        //abcasdasds
     }
 });
 
@@ -20,7 +21,7 @@ document.querySelector(".login").addEventListener("click", function (e) {
     message.textContent = "";
 
     if (email === "" || password === "") {
-        message.textContent = "Vui lòng nhập đầy đủ email và mật khẩu.";
+        message.textContent = "Email hoặc mật khẩu không được để trống";
         message.style.color = "red";
         return;
     }
