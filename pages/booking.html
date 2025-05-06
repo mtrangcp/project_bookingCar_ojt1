@@ -31,14 +31,18 @@
           <li>
             <a href="../pages/interface.html" id="interface">TRANG CHỦ</a>
           </li>
-          <li><a href="#">GIỚI THIỆU</a></li>
-          <li><a href="#">THÔNG TIN NHÀ XE</a></li>
-          <li><a href="#">BẾN XE</a></li>
-          <li><a href="#">TUYẾN ĐƯỜNG</a></li>
-          <li><a href="#">KIỂM TRA VÉ</a></li>
+          <li><a href="../pages/interface.html">GIỚI THIỆU</a></li>
+          <li><a href="../pages/coach.html">THÔNG TIN NHÀ XE</a></li>
+          <li><a href="../pages/busStation.html">BẾN XE</a></li>
+          <li><a href="../pages/routes.html">TUYẾN ĐƯỜNG</a></li>
+          <li><a href="../pages/ticker-check.html">KIỂM TRA VÉ</a></li>
           <li>
             <button id="searchButton">
-              <img src="../assets/icons/search.png" width="16px" height="18px" />
+              <img
+                src="../assets/icons/search.png"
+                width="16px"
+                height="18px"
+              />
             </button>
           </li>
         </ul>
@@ -46,7 +50,36 @@
     </header>
     <div class="brand">
       <article><strong>Hà Nội</strong> Đến <strong>Hải Phòng</strong></article>
-        <div class="optionBookTicketList">
+      <div class="optionBookTicketList">
+        <span class="optionBookTicket"
+          >Điểm Khởi Hành <br /><span class="text2"
+            >Chọn Điểm Khởi Hành</span
+          ></span
+        >
+        <span class="optionBookTicket"
+          >Điểm Đến <br /><span class="text2">Chọn Điểm Đến</span></span
+        >
+        <span class="optionBookTicket"
+          >Ngày Khởi Hành <br /><span class="text2"
+            ><img
+              src="../assets/icons/calendar.png"
+              width="16px"
+              height="16px"
+            />
+            Chọn Điểm Đến</span
+          ></span
+        >
+        <span class="optionBookTicket" id="specialOne"
+          ><button class="findButton" id="specialOneButton">
+            <img src="../assets/icons/search.png" width="18px" height="18px" />
+            Tìm Chuyến Xe
+          </button></span
+        >
+      </div>
+    </div>
+    <content>
+      <div class="optionBookTicketListContentOverLay">
+        <div class="optionBookTicketListContent">
           <span class="optionBookTicket"
             >Điểm Khởi Hành <br /><span class="text2"
               >Chọn Điểm Khởi Hành</span
@@ -67,11 +100,513 @@
           >
           <span class="optionBookTicket" id="specialOne"
             ><button class="findButton" id="specialOneButton">
-              <img src="../assets/icons/search.png" width="18px" height="18px" />
+              <img
+                src="../assets/icons/search.png"
+                width="18px"
+                height="18px"
+              />
               Tìm Chuyến Xe
             </button></span
           >
         </div>
       </div>
+      <span class="contentHeader">
+        <p class="arrange">Sắp xếp theo tuyến đường</p>
+        <select>
+          <option>Giờ đi</option>
+          <option></option>
+        </select>
+        <select>
+          <option>Mức giá</option>
+          <option></option>
+        </select>
+      </span>
+      <span class="filter">
+        <div>
+          <strong>Bộ lọc</strong>
+        </div>
+        <div>
+          <select>
+            <option>Giờ đi</option>
+            <option></option>
+          </select>
+          <select>
+            <option>Mức giá</option>
+            <option></option>
+          </select>
+        </div>
+      </span>
+      <div class="contentBody">
+        <div class="leftBoard">
+          <form>
+            <div>
+              <span class="textHeader">Tiêu chí phổ biến</span>
+            </div>
+            <div><input type="checkbox" /> Chuyến giảm giá (370)</div>
+            <div><input type="checkbox" /> Xe VIP Limousine (433)</div>
+            <div>
+              <span class="textHeader">Giờ đi</span>
+            </div>
+            <input type="range" class="progress" />
+            <div>
+              <span class="textHeader">Giá vé</span>
+            </div>
+            <input type="range" class="progress" />
+            <div>
+              <span class="textHeader">Nhà xe</span>
+            </div>
+            <div>
+              <input type="text" />
+            </div>
+            <div><input type="checkbox" /> Anh Huy (Hải Phòng)</div>
+            <div><input type="checkbox" /> Anh Huy Đất Cảng</div>
+            <div><input type="checkbox" /> Anh Huy Travel</div>
+            <div><input type="checkbox" /> Bằng Phấn</div>
+            <div><input type="checkbox" /> Cát Bà Express</div>
+            <div><input type="checkbox" /> Cát Bà Go Easy Limousine</div>
+          </form>
+        </div>
+        <div class="rightBoard">
+          <div class="busAvailable">
+            <div class="slot">
+              <div class="leftSide">
+                <img
+                  src="../assets/icons/Vipphuonghuy.png"
+                  width="100px"
+                  height="100px"
+                  id="demonstrate"
+                />
+                <div class="busDetail">
+                  <span id="busName">Vip Phương Huy Luxury</span>
+                  <span id="rate">&#9733; 4.5</span>
+                  <span id="vote">&bull; 21 đánh giá</span>
+                  <br />
+                  <span id="description">Limousine 9 chỗ</span>
+                  <br />
+                  <div class="align" id="timePeriod">
+                    <span id="timeStart">21:00</span>
+                    <span id="timeEstimate"
+                      >1h30'<br /><img
+                        src="../assets/icons/from-to2.png.png"
+                        width="43px"
+                        height="16px"
+                    /></span>
+                    <span id="timeArrived">22:30</span>
+                  </div>
+                  <div class="align">
+                    <span id="startPlace">Ha noi Office - Co Linh</span>
+                    <span id="arrivePlace">Hai Phong</span>
+                  </div>
+                  <div class="align">
+                    <span id="category"
+                      >*Thuộc chuyến 21:00 20-11-2024 Hà Nội - Hải Phòng</span
+                    >
+                    <span id="detail">Thông tin chi tiết</span>
+                  </div>
+                </div>
+              </div>
+              <div class="rightSide">
+                <div class="price">
+                  <span>Từ 220.000 đ</span>
+                  <span>10 chỗ trống</span>
+                </div>
+                <div>
+                  <span class="carChoosing"
+                    ><img src="../assets/icons/variant=3.png" /> Chọn xe</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="busAvailable">
+            <div class="slot">
+              <div class="leftSide">
+                <img
+                  src="../assets/icons/Vipphuonghuy.png"
+                  width="100px"
+                  height="100px"
+                  id="demonstrate"
+                />
+                <div>
+                  <span id="busName">Vip Phương Huy Luxury</span>
+                  <span id="rate">&#9733; 4.5</span>
+                  <span id="vote">&bull; 21 đánh giá</span>
+                  <br />
+                  <span id="description">Limousine 9 chỗ</span>
+                  <br />
+                  <div class="align" id="timePeriod">
+                    <span id="timeStart">21:00</span>
+                    <span id="timeEstimate"
+                      >1h30'<br /><img
+                        src="../assets/icons/from-to2.png.png"
+                        width="43px"
+                        height="16px"
+                    /></span>
+                    <span id="timeArrived">22:30</span>
+                  </div>
+                  <div class="align">
+                    <span id="startPlace">Ha noi Office - Co Linh</span>
+                    <span id="arrivePlace">Hai Phong</span>
+                  </div>
+                  <div class="align">
+                    <span id="category"
+                      >*Thuộc chuyến 21:00 20-11-2024 Hà Nội - Hải Phòng</span
+                    >
+                    <span id="detail">Thông tin chi tiết</span>
+                  </div>
+                </div>
+              </div>
+              <div class="rightSide">
+                <div class="price">
+                  <span>Từ 220.000 đ</span>
+                  <span>10 chỗ trống</span>
+                </div>
+                <div>
+                  <span class="carChoosing"
+                    ><img src="../assets/icons/variant=3.png" /> Chọn xe</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="busAvailable">
+            <div class="slot">
+              <div class="leftSide">
+                <img
+                  src="../assets/icons/Vipphuonghuy.png"
+                  width="100px"
+                  height="100px"
+                  id="demonstrate"
+                />
+                <div>
+                  <span id="busName">Vip Phương Huy Luxury</span>
+                  <span id="rate">&#9733; 4.5</span>
+                  <span id="vote">&bull; 21 đánh giá</span>
+                  <br />
+                  <span id="description">Limousine 9 chỗ</span>
+                  <br />
+                  <div class="align" id="timePeriod">
+                    <span id="timeStart">21:00</span>
+                    <span id="timeEstimate"
+                      >1h30'<br /><img
+                        src="../assets/icons/from-to2.png.png"
+                        width="43px"
+                        height="16px"
+                    /></span>
+                    <span id="timeArrived">22:30</span>
+                  </div>
+                  <div class="align">
+                    <span id="startPlace">Ha noi Office - Co Linh</span>
+                    <span id="arrivePlace">Hai Phong</span>
+                  </div>
+                  <div class="align">
+                    <span id="category"
+                      >*Thuộc chuyến 21:00 20-11-2024 Hà Nội - Hải Phòng</span
+                    >
+                    <span id="detail">Thông tin chi tiết</span>
+                  </div>
+                </div>
+              </div>
+              <div class="rightSide">
+                <div class="price">
+                  <span>Từ 220.000 đ</span>
+                  <span>10 chỗ trống</span>
+                </div>
+                <div>
+                  <span class="carChoosing"
+                    ><img src="../assets/icons/variant=3.png" /> Chọn xe</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="busAvailable">
+            <div class="slot">
+              <div class="leftSide">
+                <img
+                  src="../assets/icons/Vipphuonghuy.png"
+                  width="100px"
+                  height="100px"
+                  id="demonstrate"
+                />
+                <div>
+                  <span id="busName">Vip Phương Huy Luxury</span>
+                  <span id="rate">&#9733; 4.5</span>
+                  <span id="vote">&bull; 21 đánh giá</span>
+                  <br />
+                  <span id="description">Limousine 9 chỗ</span>
+                  <br />
+                  <div class="align" id="timePeriod">
+                    <span id="timeStart">21:00</span>
+                    <span id="timeEstimate"
+                      >1h30'<br /><img
+                        src="../assets/icons/from-to2.png.png"
+                        width="43px"
+                        height="16px"
+                    /></span>
+                    <span id="timeArrived">22:30</span>
+                  </div>
+                  <div class="align">
+                    <span id="startPlace">Ha noi Office - Co Linh</span>
+                    <span id="arrivePlace">Hai Phong</span>
+                  </div>
+                  <div class="align">
+                    <span id="category"
+                      >*Thuộc chuyến 21:00 20-11-2024 Hà Nội - Hải Phòng</span
+                    >
+                    <span id="detail">Thông tin chi tiết</span>
+                  </div>
+                </div>
+              </div>
+              <div class="rightSide">
+                <div class="price">
+                  <span>Từ 220.000 đ</span>
+                  <span>10 chỗ trống</span>
+                </div>
+                <div>
+                  <span class="carChoosing"
+                    ><img src="../assets/icons/variant=3.png" /> Chọn xe</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="busAvailable">
+            <div class="slot">
+              <div class="leftSide">
+                <img
+                  src="../assets/icons/Vipphuonghuy.png"
+                  width="100px"
+                  height="100px"
+                  id="demonstrate"
+                />
+                <div>
+                  <span id="busName">Vip Phương Huy Luxury</span>
+                  <span id="rate">&#9733; 4.5</span>
+                  <span id="vote">&bull; 21 đánh giá</span>
+                  <br />
+                  <span id="description">Limousine 9 chỗ</span>
+                  <br />
+                  <div class="align" id="timePeriod">
+                    <span id="timeStart">21:00</span>
+                    <span id="timeEstimate"
+                      >1h30'<br /><img
+                        src="../assets/icons/from-to2.png.png"
+                        width="43px"
+                        height="16px"
+                    /></span>
+                    <span id="timeArrived">22:30</span>
+                  </div>
+                  <div class="align">
+                    <span id="startPlace">Ha noi Office - Co Linh</span>
+                    <span id="arrivePlace">Hai Phong</span>
+                  </div>
+                  <div class="align">
+                    <span id="category"
+                      >*Thuộc chuyến 21:00 20-11-2024 Hà Nội - Hải Phòng</span
+                    >
+                    <span id="detail">Thông tin chi tiết</span>
+                  </div>
+                </div>
+              </div>
+              <div class="rightSide">
+                <div class="price">
+                  <span>Từ 220.000 đ</span>
+                  <span>10 chỗ trống</span>
+                </div>
+                <div>
+                  <span class="carChoosing"
+                    ><img src="../assets/icons/variant=3.png" /> Chọn xe</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="busAvailable">
+            <div class="slot">
+              <div class="leftSide">
+                <img
+                  src="../assets/icons/Vipphuonghuy.png"
+                  width="100px"
+                  height="100px"
+                  id="demonstrate"
+                />
+                <div>
+                  <span id="busName">Vip Phương Huy Luxury</span>
+                  <span id="rate">&#9733; 4.5</span>
+                  <span id="vote">&bull; 21 đánh giá</span>
+                  <br />
+                  <span id="description">Limousine 9 chỗ</span>
+                  <br />
+                  <div class="align" id="timePeriod">
+                    <span id="timeStart">21:00</span>
+                    <span id="timeEstimate"
+                      >1h30'<br /><img
+                        src="../assets/icons/from-to2.png.png"
+                        width="43px"
+                        height="16px"
+                    /></span>
+                    <span id="timeArrived">22:30</span>
+                  </div>
+                  <div class="align">
+                    <span id="startPlace">Ha noi Office - Co Linh</span>
+                    <span id="arrivePlace">Hai Phong</span>
+                  </div>
+                  <div class="align">
+                    <span id="category"
+                      >*Thuộc chuyến 21:00 20-11-2024 Hà Nội - Hải Phòng</span
+                    >
+                    <span id="detail">Thông tin chi tiết</span>
+                  </div>
+                </div>
+              </div>
+              <div class="rightSide">
+                <div class="price">
+                  <span>Từ 220.000 đ</span>
+                  <span>10 chỗ trống</span>
+                </div>
+                <div>
+                  <span class="carChoosing"
+                    ><img src="../assets/icons/variant=3.png" /> Chọn xe</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contentFooter">
+        <img
+          src="../assets/images/vivu-phone-banner.png.png"
+          width="1099px"
+          height="366px"
+        />
+      </div>
+    </content>
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="footer-column">
+          <h4>Tin tức</h4>
+          <a href="#">Xe Limousine – Đẳng cấp hạng thương gia thời đại mới</a>
+          <a href="#"
+            >Tổng quan các bến xe Vũng Tàu – Giới thiệu thông tin lịch trình nhà
+            xe</a
+          >
+          <a href="#">Top 31 nhà xe limousine, xe giường nằm đi Đà Lạt</a>
+        </div>
+        <div class="footer-column">
+          <h4>Tuyến đường</h4>
+          <a href="#">Xe đi Buôn Mê Thuột từ Sài Gòn</a>
+          <a href="#">Xe đi Vũng Tàu từ Sài Gòn</a>
+          <a href="#">Xe đi Nha Trang từ Sài Gòn</a>
+          <a href="#">Xe đi Đà Lạt từ Sài Gòn</a>
+          <a href="#">Xe đi Sapa từ Hà Nội</a>
+          <a href="#">Xe đi Hải Phòng từ Hà Nội</a>
+          <a href="#">Xe đi Vinh từ Hà Nội</a>
+        </div>
+        <div class="footer-column">
+          <h4>Xe Limousine</h4>
+          <a href="#">Xe Limousine đi Đà Lạt từ Sài Gòn</a>
+          <a href="#">Xe Limousine đi Vũng Tàu từ Sài Gòn</a>
+          <a href="#">Xe Limousine đi Nha Trang từ Sài Gòn</a>
+          <a href="#">Xe Limousine đi Hải Phòng từ Hà Nội</a>
+          <a href="#">Xe Limousine đi Hạ Long từ Hà Nội</a>
+          <a href="#">Xe Limousine đi Sapa từ Hà Nội</a>
+          <a href="#">Xe Limousine đi Quảng Ninh từ Hà Nội</a>
+        </div>
+      </div>
+
+      <div class="footer-middle">
+        <div class="footer-list">
+          <h4>Bến xe</h4>
+          <a href="#">Bến xe Miền Đông</a>
+          <a href="#">Bến xe Trung tâm Đà Nẵng</a>
+          <a href="#">Bến xe Gia Lâm</a>
+          <a href="#">Bến xe Mỹ Đình</a>
+          <a href="#">Bến xe An Sương</a>
+          <a href="#">Bến xe Nước Ngầm</a>
+          <a href="#">Bến xe Miền Tây</a>
+        </div>
+        <div class="footer-list">
+          <h4>Nhà xe</h4>
+          <a href="#">Xe Sao Việt</a>
+          <a href="#">Xe Hoa Mai</a>
+          <a href="#">Xe Hạ Long Travel</a>
+          <a href="#">Xe Quốc Đạt</a>
+          <a href="#">Xe Thanh Bình Xanh</a>
+          <a href="#">Xe Thiện Thành Limousine</a>
+          <a href="#">Xe Hồng Sơn Phú Yên</a>
+          <a href="#">Xe Tiến Oanh</a>
+        </div>
+        <div class="footer-list">
+          <h4></h4>
+          <a href="#">Xe Hải Âu</a>
+          <a href="#">Xe Chín Nghĩa</a>
+          <a href="#">Xe Hưng Long</a>
+          <a href="#">Xe Kim Mạnh Hùng</a>
+          <a href="#">Xe Tuấn Hưng</a>
+          <a href="#">Xe Khanh Phong</a>
+          <a href="#">Xe An Anh (Quê Hương)</a>
+          <a href="#">Xe Minh Quốc</a>
+        </div>
+        <div class="footer-list">
+          <h4></h4>
+          <a href="#">Xe Văn Minh</a>
+          <a href="#">Xe Anh Tuyến</a>
+          <a href="#">Xe Điền Linh</a>
+          <a href="#">Xe Hạnh Cafe</a>
+          <a href="#">Xe Tuấn Nga</a>
+          <a href="#">Xe Ngọc Ánh Sài Gòn</a>
+          <a href="#">Xe Hùng Cường</a>
+          <a href="#">Xe Thuận Tiến</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-info">
+          <div>
+            <h4>Về Chúng Tôi</h4>
+            <a href="#">Giới Thiệu Vevutoday</a>
+            <a href="#">Liên Hệ</a>
+            <a href="#">Giá trị cốt lõi</a>
+          </div>
+          <div>
+            <h4>Hỗ Trợ</h4>
+            <a href="#">Chính sách bảo mật</a>
+            <a href="#">Chính sách điều khoản và giao dịch chung</a>
+            <a href="#">Chính sách đổi trả và hoàn tiền</a>
+            <a href="#">Chính sách thanh toán</a>
+            <a href="#">Quy chế hoạt động</a>
+          </div>
+          <div>
+            <h4>Liên hệ</h4>
+            <a href="#"
+              ><strong>Hotline: 1900 0152 </strong><br /><small
+                >(Cước phí: 3.000 đồng/phút)</small
+              ></a
+            >
+            <a href="#"
+              ><strong>Hotline: 1900.996.678</strong><br /><small
+                >(Cước phí: 1.000 đồng/phút)</small
+              ></a
+            >
+            <a href="#"
+              ><strong>Hotline: 1900.0179</strong><br /><small
+                >Cước phí: 8000đ/phút (dịch vụ đặt vé nhanh 24/7)</small
+              ></a
+            >
+          </div>
+          <div>
+            <h4>Chứng nhận</h4>
+            <img
+              src="../assets/icons/dmca_protected_15_120.png.png"
+              alt="DMCA"
+            />
+            <img src="../assets/icons/handle_cert.png.png" alt="NCSC" />
+            <img src="../assets/icons/BCT-LOGO.webp.png" alt="Bộ Công Thương" />
+          </div>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>
