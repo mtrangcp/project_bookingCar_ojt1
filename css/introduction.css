@@ -67,6 +67,7 @@ header {
 }
 
 .banner-img {
+    width: fit-content;
     width: 100%;
     height: auto;
     display: block;
@@ -382,7 +383,9 @@ header {
     padding-bottom: 30px;
     padding-left: 16px;
 }
-
+.menu-bar {
+    display: none;
+}
 /* Tablet Styles (768px) */
 @media (max-width: 768px) {
     header {
@@ -390,12 +393,23 @@ header {
         padding: 10px 20px;
     }
     
-    .left-header, 
-    .right-header {
-        font-size: 14px;
-        gap: 8px;
+    .left-header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
-
+    .right-header{
+        display: none;
+    }
+    .menu-bar{
+        display: inline-block;
+        cursor: pointer;
+    }
+    .logo{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
     .home-bar {
         flex-direction: column;
         gap: 20px;
@@ -403,9 +417,7 @@ header {
     }
 
     .nav-bar {
-        gap: 30px;
-        flex-wrap: wrap;
-        justify-content: center;
+        display: none;
     }
 
     .nav-bar nav a {
@@ -453,15 +465,26 @@ header {
     }
 
     .info-section {
-        gap: 15px;
-        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        
+    }
+    
+    .infor-box p {
+        justify-content: centers;
+        height: 100%;
+        width: 100%;
     }
 
     .info-box {
-        width: calc(50% - 10px);
+        width: 100%;
+        
         min-width: 250px;
     }
-
+    .numbers{
+        display: flex;
+        gap: 200px;
+    }
     .content3 {
         flex-wrap: wrap;
         justify-content: center;
@@ -535,6 +558,8 @@ header {
         height: auto;
     }
 }
+
+
 
 /* Mobile Styles (390px) */
 @media (max-width: 390px) {
