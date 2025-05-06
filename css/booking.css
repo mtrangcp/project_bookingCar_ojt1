@@ -192,8 +192,8 @@ article {
   cursor: pointer;
 }
 /* content */
-.arrange{
-  color: #428BCA;
+.arrange {
+  color: #428bca;
   text-align: center;
   font-size: 14px;
   font-style: normal;
@@ -262,6 +262,10 @@ input[type="range"] {
   border: 1px solid rgba(217, 217, 217, 1);
   border-radius: 2px;
 }
+
+.imageOfBus {
+}
+
 .align {
   display: flex;
   flex-direction: row;
@@ -286,7 +290,40 @@ input[type="range"] {
   border-radius: 6px;
   width: fit-content;
   height: fit-content;
+  display: flex;
+  flex-direction: column;
 }
+
+.bottom {
+  display: none;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.imageIllustration {
+  width: 354px;
+  height: 236px;
+  flex-shrink: 0;
+  margin: 16px 0px;
+}
+
+.img{
+  display: none;
+  justify-content: center;
+}
+
+.bottom div {
+  border-bottom: 1px solid #ccc;
+  flex: 1 0 0;
+  text-align: center;
+  padding: 8px;
+  color: #898989;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 24px;
+}
+
 .slot {
   display: flex;
   padding: 24px;
@@ -557,15 +594,15 @@ footer {
   border-radius: 6px;
 }
 
-.filter{
+.filter {
   display: none;
 }
 
 @media only screen and (max-width: 768px) {
-  .leftBoard{
+  .leftBoard {
     display: none;
   }
-  .rightBoard{
+  .rightBoard {
     display: flex;
   }
   .right {
@@ -587,7 +624,7 @@ footer {
     justify-content: center;
     align-items: center;
   }
-  .optionBookTicketList{
+  .optionBookTicketList {
     flex-direction: column;
     width: 80%;
   }
@@ -617,44 +654,44 @@ footer {
     justify-content: center;
     align-items: center;
   }
-  .slot{
+  .slot {
     flex-direction: column;
-    gap: 0px; 
+    gap: 0px;
     width: 100%;
     padding: 24px;
   }
-  .rightSide{
+  .rightSide {
     flex-direction: row;
     justify-content: space-between;
   }
-  #detail{
+  #detail {
     color: transparent;
   }
-  .filter{
+  .filter {
     display: flex;
     justify-content: space-between;
     padding: 0px 16px;
   }
-  .contentHeader{
+  .contentHeader {
     display: none;
   }
-  .busDetail{
+  .busDetail {
     width: 120%;
   }
-  .busAvailable{
+  .busAvailable {
     display: flex;
     flex: 1;
     width: 100%;
   }
-  .contentBody{
+  .contentBody {
     display: block;
     padding: 16px;
   }
-  .filter{
+  .filter {
     margin-top: 49px;
     margin-bottom: 29px;
   }
-  .contentFooter{
+  .contentFooter {
     display: none;
   }
 }
