@@ -312,6 +312,11 @@ main .btn-group .listButton button:hover {
   color: #000;
 }
 
+button.disabled {
+  pointer-events: none !important;
+  opacity: 0.5 !important;
+}
+
 /* modal add */
 .modal-header,
 .modal-footer {

@@ -191,27 +191,10 @@ function renderPages() {
   console.log("currPage: ", currPage);
 
   btnPre.disabled = currPage === 1;
-  btnPre.style.setProperty(
-    "pointer-events",
-    currPage === 1 ? "none" : "auto",
-    "important"
-  );
-  btnPre.style.setProperty(
-    "opacity",
-    currPage === 1 ? "0.5" : "1",
-    "important"
-  );
+  btnPre.classList.toggle("disabled", currPage === 1);
+
   btnNext.disabled = currPage === totalPages;
-  btnNext.style.setProperty(
-    "pointer-events",
-    currPage === totalPages ? "none" : "auto",
-    "important"
-  );
-  btnNext.style.setProperty(
-    "opacity",
-    currPage === totalPages ? "0.5" : "1",
-    "important"
-  );
+  btnNext.classList.toggle("disabled", currPage === totalPages);
 }
 
 btnPre.addEventListener("click", function () {
