@@ -301,6 +301,17 @@ main .btn-group .listButton button:hover {
   color: #fff;
 }
 
+.btn-active {
+  background-color: #2563eb !important;
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+.qtyRecord {
+  margin: 0 5px;
+  color: #000;
+}
+
 /* modal add */
 .modal-header,
 .modal-footer {

@@ -91,90 +91,20 @@
                 <th style="flex: 1" scope="col">Hành động</th>
               </tr>
             </thead>
-            <tbody id="listData">
-              <!-- <tr>
-                <th scope="row">1</th>
-                <td>
-                  <img src="../assets/images/ben-xe1.png" alt="ben1" />
-                </td>
-                <td class="address">Bến xe Gia Lâm</td>
-                <td class="address">Gia Lâm, Hà Nội</td>
-                <td class="description">
-                  <div class="detail">
-                    Hà Nội có nghĩa là được bao quanh bởi các con sông, tên gọi
-                    này phản ánh vị trí đắc địa lalallala Lorem ipsum dolor sit
-                    amet consectetur, adipisicing elit. Facere nam mollitia vero
-                    eveniet reiciendis fugit. Magnam repudiandae tempora
-                    explicabo amet rem! Optio aliquam qui ducimus doloremque
-                    expedita sed possimus numquam!
-                  </div>
-                </td>
-                <td class="action">
-                  <i
-                    class="fa-solid fa-pen-to-square"
-                    data-bs-toggle="modal"
-                    data-bs-target="#editTrademark"
-                  ></i>
-                  <i class="fa-solid fa-trash"></i>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">2</th>
-                <td>
-                  <img src="../assets/images/ben-xe2.png" alt="ben2" />
-                </td>
-                <td class="address">Bến xe khách Quảng Bình</td>
-                <td class="address">Quảng Bình</td>
-                <td class="description">
-                  <div class="detail">
-                    Đây là tỉnh thuộc vùng Duyên Hải Bắc Trung Bộ, được nhiều
-                    người biết đến qua Lorem ipsum dolor sit, amet consectetur
-                    adipisicing elit. Atque soluta veniam repellendus cum natus
-                    fugit, molestias saepe distinctio repudiandae consectetur
-                    ratione voluptatem dolores quam accusantium voluptatum
-                    cumque cupiditate quo dicta!
-                  </div>
-                </td>
-                <td class="action">
-                  <i class="fa-solid fa-pen-to-square"></i>
-                  <i class="fa-solid fa-trash"></i>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">3</th>
-                <td>
-                  <img src="../assets/images/ben-xe3.png" alt="ben3" />
-                </td>
-                <td class="address">Bến xe Cần Thơ</td>
-                <td class="address">Cần Thơ</td>
-                <td class="description">
-                  <div class="detail">
-                    Cần Thơ đang ngày càng phát triển và thay đổi về mọi mặt,
-                    theo đó ngành du lịch Lorem ipsum dolor sit amet consectetur
-                    adipisicing elit. Hic tempore eum eveniet incidunt quaerat
-                    ad error nihil perferendis ipsa non reiciendis, officia
-                    commodi sapiente tempora consequuntur culpa ipsum et cumque.
-                  </div>
-                </td>
-                <td class="action">
-                  <i class="fa-solid fa-pen-to-square"></i>
-                  <i class="fa-solid fa-trash"></i>
-                </td>
-              </tr> -->
-            </tbody>
+            <tbody id="listData"></tbody>
           </table>
         </div>
 
         <div class="btn-group">
-          <p>Showing 1 to 3 of 50 entries</p>
+          <p>
+            Showing <span class="qtyRecord" id="qtyStart">1</span> to
+            <span class="qtyRecord" id="qtyEnd">3</span> of
+            <span class="qtyRecord" id="qtyTotal"> 50</span> entries
+          </p>
 
           <div class="listButton">
             <button id="btnPre">Previous</button>
-            <div id="listBtnPage">
-              <!-- <button>1</button>
-              <button>2</button>
-              <button>3</button> -->
-            </div>
+            <div id="listBtnPage"></div>
             <button id="btnNext">Next</button>
           </div>
         </div>

@@ -13,6 +13,21 @@ let addressError = document.querySelector("#error-address-busStation");
 let describeError = document.querySelector("#error-describe-busStation");
 let imgError = document.querySelector("#error-img-busStation");
 
+// phan trang
+let btnPerPages = document.querySelector("#listBtnPage");
+let btnPre = document.querySelector("#btnPre");
+let btnNext = document.querySelector("#btnNext");
+
+let currPage = 1;
+let totalPerPage = 3;
+let totalRecord = busStationArray.length;
+let totalPages = Math.ceil(totalRecord / totalPerPage);
+
+let qtyStart = document.querySelector("#qtyStart");
+let qtyEnd = document.querySelector("#qtyEnd");
+let qtyTotal = document.querySelector("#qtyTotal");
+qtyTotal.textContent = totalRecord;
+
 renderListBusstation();
 
 const modalCreate = document.querySelector("#createBusStation");
@@ -111,11 +126,19 @@ btnAddBusStation.addEventListener("click", function () {
 function renderListBusstation() {
   let listBusStation = document.querySelector("#listData");
   listBusStation.innerHTML = "";
-  listBusStation.innerHTML = busStationArray
+
+  const start = (currPage - 1) * totalPerPage;
+  const end = totalPerPage * currPage;
+  const result = busStationArray.slice(start, end);
+
+  qtyStart.textContent = start + 1;
+  qtyEnd.textContent = Math.min(end, totalRecord);
+
+  listBusStation.innerHTML = result
     .map((item, index) => {
       return `
             <tr>
-              <th>${index + 1}</th>
+              <th>${(currPage - 1) * totalPerPage + index + 1}</th>
               <td>
                 <img class="img-table" src="${item.image}" alt="ben xe" />
               </td>
@@ -138,7 +161,53 @@ function renderListBusstation() {
         `;
     })
     .join("");
+
+  renderPages();
 }
+
+function renderPages() {
+  btnPerPages.innerHTML = "";
+  totalRecord = busStationArray.length;
+  totalPages = Math.ceil(totalRecord / totalPerPage);
+  // xu ly button page
+  for (let i = 1; i <= totalPages; i++) {
+    const btnElement = document.createElement("button");
+    btnElement.classList.add("btnPerPage");
+    btnElement.textContent = i;
+
+    if (currPage === i) {
+      btnElement.classList.add("btn-active");
+    }
+
+    btnElement.addEventListener("click", function () {
+      currPage = i;
+      // renderPages();
+      renderListBusstation();
+    });
+
+    btnPerPages.appendChild(btnElement);
+  }
+  btnPre.disabled = currPage === 1;
+  btnNext.disabled = currPage === totalPages;
+}
+
+btnPre.addEventListener("click", function (params) {
+  if (currPage > 1) {
+    currPage--;
+    renderPages();
+    renderListBusstation();
+    btnPre.disabled = currPage === 1;
+  }
+});
+
+btnNext.addEventListener("click", function (params) {
+  if (currPage < totalPages) {
+    currPage++;
+    renderPages();
+    renderListBusstation();
+    btnNext.disabled = currPage === totalPages;
+  }
+});
 
 function showCustomToast(message) {
   let formattedMessage = message.replace(/\n/g, "<br>");
