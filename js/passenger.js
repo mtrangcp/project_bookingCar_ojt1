@@ -31,10 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function saveToLocalStorage() {
       localStorage.setItem('passengers', JSON.stringify(passengers));
     }
-    document.querySelector('.sidebar a[href="#"]').addEventListener('click', (event) => {
-        event.preventDefault();
-        window.location.href = '../pages/admin.html';
-    });
     function renderTable() {
       tbody.innerHTML = '';
       const start = (currentPage - 1) * rowsPerPage;
