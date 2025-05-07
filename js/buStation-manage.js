@@ -27,6 +27,9 @@ let qtyStart = document.querySelector("#qtyStart");
 let qtyEnd = document.querySelector("#qtyEnd");
 let qtyTotal = document.querySelector("#qtyTotal");
 
+// edit
+let currIndexUpdate = null;
+
 renderListBusstation();
 
 const modalCreate = document.querySelector("#createBusStation");
@@ -67,18 +70,14 @@ imgInput.addEventListener("change", function () {
 
     const reader = new FileReader();
     reader.onload = function (e) {
-      imgPreview.src = e.target.result; // Hiển thị preview bằng Base64
+      imgPreview.src = e.target.result;
       imgPreview.style.display = "block";
-      uploadArea.querySelector("label img").style.display = "none";
-      uploadArea.querySelector("label p").style.display = "none";
     };
     reader.readAsDataURL(file);
   } else {
     imgError.style.display = "block";
     imgPreview.src = "";
     imgPreview.style.display = "none";
-    uploadArea.querySelector("label img").style.display = "block";
-    uploadArea.querySelector("label p").style.display = "block";
   }
 });
 
@@ -154,6 +153,7 @@ function renderListBusstation() {
                   class="fa-solid fa-pen-to-square"
                   data-bs-toggle="modal"
                   data-bs-target="#editTrademark"
+                  onclick="openModalUpdate(${index})"
                 ></i>
                 <i class="fa-solid fa-trash"></i>
               </td>
@@ -208,6 +208,120 @@ btnNext.addEventListener("click", function () {
   if (currPage < totalPages) {
     currPage++;
     renderListBusstation();
+  }
+});
+
+// edit
+function openModalUpdate(index) {
+  currIndexUpdate = index;
+  let btnUpdate = document.querySelector("#btn-edit-busStation");
+  let nameUpdate = document.querySelector("#nameUpdate");
+  let addresssUpdate = document.querySelector("#addresssUpdate");
+  let descriptionUpdate = document.querySelector("#descriptionUpdate");
+  let imgUpdate = document.querySelector("#imgUpdate");
+
+  let nameErrorUpdate = document.querySelector("#error-name-Update");
+  let addressErrorUpdate = document.querySelector("#error-address-Update");
+  let descriptionErrorUpdate = document.querySelector("#error-describe-Update");
+  let imgErrorUpdate = document.querySelector("#error-img-Update");
+
+  busStationArray = JSON.parse(localStorage.getItem("busStationArray"));
+
+  const station = busStationArray[currIndexUpdate];
+  nameUpdate.value = station.name;
+  addresssUpdate.value = station.address;
+  descriptionUpdate.value = station.description;
+
+  if (station.image && station.image.startsWith("data:image/")) {
+    imgPreviewUpdate.src = station.image;
+    imgPreviewUpdate.style.display = "block";
+  } else {
+    imgPreviewUpdate.src = "";
+    imgPreviewUpdate.style.display = "none";
+  }
+
+  imgUpdate.value = "";
+  nameErrorUpdate.style.display = "none";
+  addressErrorUpdate.style.display = "none";
+  descriptionErrorUpdate.style.display = "none";
+  imgErrorUpdate.style.display = "none";
+
+  addresssUpdate.addEventListener("input", function () {
+    addresssUpdate.value.trim()
+      ? (addressErrorUpdate.style.display = "none")
+      : (addressErrorUpdate.style.display = "block");
+  });
+
+  nameUpdate.addEventListener("input", function () {
+    nameUpdate.value.trim()
+      ? (nameErrorUpdate.style.display = "none")
+      : (nameErrorUpdate.style.display = "block");
+  });
+
+  descriptionUpdate.addEventListener("input", function () {
+    descriptionUpdate.value.trim()
+      ? (descriptionErrorUpdate.style.display = "none")
+      : (descriptionErrorUpdate.style.display = "block");
+  });
+
+  btnUpdate.addEventListener("click", function () {
+    if (nameUpdate.value.trim()) {
+      if (addresssUpdate.value.trim()) {
+        if (descriptionUpdate.value.trim()) {
+          if (imgUpdate.files.length > 0) {
+            const file = imgUpdate.files[0];
+            const reader = new FileReader();
+            reader.onload = function (e) {
+              let newObj = {
+                name: nameUpdate.value.trim(),
+                address: addresssUpdate.value.trim(),
+                description: descriptionUpdate.value.trim(),
+                image: e.target.result,
+              };
+
+              busStationArray[currIndexUpdate] = newObj;
+              localStorage.setItem(
+                "busStationArray",
+                JSON.stringify(busStationArray)
+              );
+              renderListBusstation();
+              document.querySelector("#btn-close-edit").click();
+
+              console.log("Sửa thành công!");
+            };
+            reader.readAsDataURL(file);
+          } else {
+            showCustomToast("Hình ảnh chưa được upload!");
+          }
+        } else {
+          showCustomToast("Mô tả không được để trống!");
+        }
+      } else {
+        showCustomToast("Địa chỉ không được để trống!");
+      }
+    } else {
+      showCustomToast("Tên không được để trống!");
+    }
+  });
+}
+
+const imgUpdate = document.querySelector("#imgUpdate");
+imgUpdate.addEventListener("change", function () {
+  const imgPreviewUpdate = document.querySelector("#imgPreviewUpdate");
+  const imgErrorUpdate = document.querySelector("#error-img-Update");
+
+  if (imgUpdate.files.length > 0) {
+    const file = imgUpdate.files[0];
+    imgErrorUpdate.style.display = "none";
+
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      imgPreviewUpdate.src = e.target.result;
+      imgPreviewUpdate.style.display = "block";
+    };
+    reader.readAsDataURL(file);
+  } else {
+    imgErrorUpdate.style.display = "block";
   }
 });
 

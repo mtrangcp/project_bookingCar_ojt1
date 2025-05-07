@@ -229,22 +229,30 @@
           </div>
           <div class="modal-body my-form">
             <div class="item">
-              <label>Tên nhà xe</label>
-              <input type="text" name="name" id="name" />
+              <label>Tên bến xe</label>
+              <input type="text" name="name" id="nameUpdate" />
+              <small id="error-name-Update">Tên không được để trống</small>
             </div>
 
             <div class="item">
-              <label>Địa chỉ nhà xe</label>
-              <input type="text" name="addresss" id="addresss" />
+              <label>Địa chỉ bến xe</label>
+              <input type="text" name="addresss" id="addresssUpdate" />
+              <small id="error-address-Update">
+                Địa chỉ không được để trống
+              </small>
             </div>
 
             <div class="item">
-              <label>Mô tả nhà xe</label>
-              <textarea name="description" id="descriptionTrademark"></textarea>
+              <label>Mô tả bến xe</label>
+              <textarea name="description" id="descriptionUpdate"></textarea>
+              <small id="error-describe-Update">
+                Mô tả không được để trống
+              </small>
             </div>
 
+            <!-- image -->
             <div class="upload-area">
-              <label for="banner-upload">
+              <label for="imgUpdate">
                 <img src="../assets/icons/upload-file.png" alt="upload" />
 
                 <p>Click to upload</p>
@@ -252,14 +260,23 @@
 
               <input
                 type="file"
-                id="banner-upload"
+                id="imgUpdate"
                 accept=".svg,.png,.jpg,.jpeg,.gif"
                 hidden
+              />
+              <small style="color: red; display: none" id="error-img-Update">
+                Ảnh không được để trống
+              </small>
+              <img
+                class="imgPreview"
+                id="imgPreviewUpdate"
+                src=""
+                alt="imgPreview"
               />
             </div>
           </div>
           <div class="modal-footer">
-            <button id="btn-close" data-bs-dismiss="modal">Close</button>
+            <button id="btn-close-edit" data-bs-dismiss="modal">Close</button>
             <button class="bg-primary" id="btn-edit-busStation">Save</button>
           </div>
         </div>
