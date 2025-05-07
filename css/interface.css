@@ -10,11 +10,6 @@ body {
   box-sizing: border-box;
 }
 
-<<<<<<< HEAD
-=======
-
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
 /* header */
 .header {
   background-color: #1295db;
@@ -25,17 +20,10 @@ body {
   justify-content: space-between;
   flex-wrap: wrap;
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
 header {
   position: fixed;
   top: 0;
   width: 100%;
-<<<<<<< HEAD
-  z-index: 1000;
-=======
   z-index: 12;
 }
 
@@ -96,7 +84,6 @@ header {
   display: none;
   background-color: rgba(0, 0, 0, 0.5);
   z-index: 10;
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
 }
 
 .brand {
@@ -149,11 +136,7 @@ nav {
   padding: 0px 11.8%;
 }
 
-<<<<<<< HEAD
-a {
-=======
 .list a {
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   text-decoration: none;
   font-weight: 700;
   font-size: 14px;
@@ -164,11 +147,7 @@ a {
   transition: all 0.2s linear;
 }
 
-<<<<<<< HEAD
-#interface{
-=======
 #interface {
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   color: #ffffff;
   border: 1px solid #1190d4;
   border-radius: 7px;
@@ -218,11 +197,7 @@ ul li {
   letter-spacing: 0%;
 }
 
-<<<<<<< HEAD
-#mobile-brand{
-=======
 #mobile-brand {
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   display: none;
 }
 
@@ -254,8 +229,6 @@ ul li {
   border-radius: 6px;
 }
 
-<<<<<<< HEAD
-=======
 .limitation {
   display: flex;
   flex-direction: row;
@@ -283,7 +256,6 @@ ul li {
   position: relative;
 }
 
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
 #brand {
   position: relative;
 }
@@ -372,8 +344,6 @@ ul li {
   padding-bottom: 16px;
 }
 
-<<<<<<< HEAD
-=======
 .busStationList {
   border: 1px solid rgba(236, 238, 235, 1);
   border-radius: 10px;
@@ -382,7 +352,6 @@ ul li {
   padding-bottom: 16px;
 }
 
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
 .item img {
   margin-bottom: 12px;
 }
@@ -396,8 +365,6 @@ ul li {
   color: rgba(0, 97, 61, 1);
 }
 
-<<<<<<< HEAD
-=======
 .limitationOverlay {
   overflow: hidden;
 }
@@ -410,7 +377,6 @@ ul li {
   overflow: hidden;
 }
 
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
 .placeFirstList {
   display: flex;
   flex-direction: row;
@@ -666,15 +632,12 @@ footer {
   display: none;
 }
 
-<<<<<<< HEAD
 .overlay {
   width: 100%;
   height: 100vh;
   display: none;
   background-color: rgba(0, 0, 0, 0.5);
 }
-=======
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
 @media only screen and (max-width: 768px) {
   .right {
     display: none;
@@ -695,12 +658,9 @@ footer {
     justify-content: center;
     align-items: center;
   }
-<<<<<<< HEAD
-=======
   header{
     z-index: 9;
   }
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .optionBookTicketListContent {
     display: flex;
     flex-direction: column;
@@ -748,27 +708,16 @@ footer {
     flex: 0 0 calc(102.5% / 3 - 20px);
     order: 1;
   }
-<<<<<<< HEAD
-=======
 
   .busStationList {
     flex: 0 0 calc(102.5% / 3 - 20px);
     order: 1;
   }
 
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .busList img {
     width: 100%;
     height: 15vh;
   }
-<<<<<<< HEAD
-  #backListButton {
-    display: none;
-  }
-  #continueListButton {
-    display: none;
-  }
-=======
 
   .busStationList img {
     width: 100%;
@@ -783,17 +732,12 @@ footer {
     display: none;
   }
 
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .hiddenButton {
     display: flex;
     justify-content: center;
     gap: 20px;
     margin-top: 10px;
   }
-<<<<<<< HEAD
-=======
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   #busListBackButton {
     display: none;
   }
@@ -882,17 +826,10 @@ footer {
 }
 
 @media only screen and (max-width: 468px) {
-<<<<<<< HEAD
-  #brand{
-    display: none;
-  }
-  #mobile-brand{
-=======
   #brand {
     display: none;
   }
   #mobile-brand {
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
     display: block;
   }
   .right {
@@ -950,10 +887,6 @@ footer {
     justify-content: unset;
     padding: 0px 10px;
   }
-<<<<<<< HEAD
-=======
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .item {
     flex: 0 0 100%;
   }
@@ -961,8 +894,6 @@ footer {
     width: 100%;
     height: 30vh;
   }
-<<<<<<< HEAD
-=======
 
   .busStationList {
     flex: 0 0 100%;
@@ -974,47 +905,26 @@ footer {
     height: 30vh;
   }
 
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .busList {
     flex: 0 0 100%;
     order: 1;
   }
-<<<<<<< HEAD
-=======
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .busList img {
     width: 100%;
     height: 30vh;
   }
-<<<<<<< HEAD
   #backListButton {
     display: none;
   }
   #continueListButton {
     display: none;
   }
-=======
-
-  #backListButton {
-    display: none;
-  }
-
-  #continueListButton {
-    display: none;
-  }
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .hiddenButton {
     display: flex;
     justify-content: center;
     gap: 20px;
     margin-top: 10px;
   }
-<<<<<<< HEAD
-=======
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   #busListBackButton {
     display: none;
   }
@@ -1022,50 +932,28 @@ footer {
   #busListContinueButton {
     display: none;
   }
-<<<<<<< HEAD
-  .button {
-    order: 2;
-  }
-=======
 
   .button {
     order: 2;
   }
 
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .image {
     order: 1;
     width: 100%;
     height: 15vh;
   }
-<<<<<<< HEAD
-=======
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .discount {
     display: flex;
     padding: 0px 10px;
   }
-<<<<<<< HEAD
-=======
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .saigon img {
     width: 250.6px;
     height: 96%;
   }
-<<<<<<< HEAD
-=======
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .vungtau img {
     width: 104.145px;
     height: 96%;
   }
-<<<<<<< HEAD
-=======
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .scenery {
     justify-content: unset;
     align-items: unset;
@@ -1074,86 +962,42 @@ footer {
     gap: 6px;
     width: 100%;
   }
-<<<<<<< HEAD
-=======
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .firstRow {
     gap: 6px;
     width: 100%;
   }
-<<<<<<< HEAD
-=======
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .secondRow {
     gap: 6px;
     width: 100%;
   }
-<<<<<<< HEAD
-=======
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .thirdRow {
     gap: 6px;
     width: 100%;
   }
-<<<<<<< HEAD
-=======
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .dalat img {
     width: 104.145px;
     height: 56.955px;
   }
-<<<<<<< HEAD
-=======
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .quynhon img {
     width: 104.145px;
     height: 56.955px;
   }
-<<<<<<< HEAD
-=======
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .hanoi img {
     width: 250.6px;
     height: 124.164px;
   }
-<<<<<<< HEAD
-=======
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .nhatrang img {
     width: 250.6px;
     height: 124.164px;
   }
-<<<<<<< HEAD
-=======
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .danang img {
     width: 104.145px;
     height: 56.955px;
   }
-<<<<<<< HEAD
-=======
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .phanthiet img {
     width: 104.145px;
     height: 56.955px;
   }
-<<<<<<< HEAD
-  #busStationBackButton {
-    display: none;
-  }
-  #busStationContinueButton {
-    display: none;
-  }
-=======
 
   #busStationBackButton {
     display: none;
@@ -1163,25 +1007,16 @@ footer {
     display: none;
   }
 
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .platform {
     width: 50vh;
     padding: 0px 10px;
   }
-<<<<<<< HEAD
-=======
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .logoDonator {
     overflow: hidden;
     justify-content: unset;
     gap: 42.26px;
     padding: 0px 40px;
   }
-<<<<<<< HEAD
-=======
-
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   .firstPlatformRow {
     flex-direction: column;
     gap: 10px;
@@ -1193,10 +1028,6 @@ footer {
   }
 
   .logoItem {
-<<<<<<< HEAD
     flex: 0 0 calc(120% / 2 - 42.26px)
-=======
-    flex: 0 0 calc(120% / 2 - 42.26px);
->>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   }
 }

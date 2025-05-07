@@ -16,7 +16,7 @@ document.querySelectorAll(".btn-view").forEach((link) => {
     Swal.fire({
       title: "Chi tiết hành khách",
       html: `<strong>Tên khách hàng:</strong> ${customerName}<br>
-               <strong>Số lượng ghế:</strong> ${route}<br>
+               <strong>Số ghế:</strong> ${route}<br>
                <strong>Mã xe:</strong> ${busId}<br>
                <strong>Trạng thái:</strong> ${status}`,
       icon: "info",

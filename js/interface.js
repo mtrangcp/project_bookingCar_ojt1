@@ -23,7 +23,7 @@ const busStationBackButton2 = document.querySelector("#busStationBackButton2");
 
 const bookingWeb = document.querySelector("#specialOne");
 
-const component = document.querySelector("#component");
+const component = document.querySelector(".component");
 const background = document.querySelector(".overlay");
 const menu = document.querySelector(".menu");
 let currentPosition = 0;
