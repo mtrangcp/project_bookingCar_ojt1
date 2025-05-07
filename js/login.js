@@ -1,4 +1,8 @@
 // Khi người dùng bấm nút Đăng nhập
+let user = [
+    { "email": "xuanvinhle@gmail.com", "password": "123456" },
+  ]  
+
 window.addEventListener("load", function () {
     const savedEmail = localStorage.getItem("rememberedEmail");
     const savedPassword = localStorage.getItem("rememberedPassword");
@@ -6,7 +10,6 @@ window.addEventListener("load", function () {
         document.getElementById("email").value = savedEmail;
         document.getElementById("password").value = savedPassword;
         document.getElementById("rememberMe").checked = true;
-        //abcasdasds
     }
 });
 
@@ -25,9 +28,6 @@ document.querySelector(".login").addEventListener("click", function (e) {
         message.style.color = "red";
         return;
     }
-
-    const users = JSON.parse(localStorage.getItem("users")) || [];
-    const user = users.find(u => u.email === email && u.password === password);
 
     if (user) {
         message.textContent = "Đăng nhập thành công!";
