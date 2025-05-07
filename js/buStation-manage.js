@@ -26,7 +26,6 @@ let totalPages = Math.ceil(totalRecord / totalPerPage);
 let qtyStart = document.querySelector("#qtyStart");
 let qtyEnd = document.querySelector("#qtyEnd");
 let qtyTotal = document.querySelector("#qtyTotal");
-qtyTotal.textContent = totalRecord;
 
 renderListBusstation();
 
@@ -133,6 +132,7 @@ function renderListBusstation() {
 
   qtyStart.textContent = start + 1;
   qtyEnd.textContent = Math.min(end, totalRecord);
+  qtyTotal.textContent = totalRecord;
 
   listBusStation.innerHTML = result
     .map((item, index) => {
@@ -169,7 +169,7 @@ function renderPages() {
   btnPerPages.innerHTML = "";
   totalRecord = busStationArray.length;
   totalPages = Math.ceil(totalRecord / totalPerPage);
-  // xu ly button page
+
   for (let i = 1; i <= totalPages; i++) {
     const btnElement = document.createElement("button");
     btnElement.classList.add("btnPerPage");
@@ -187,25 +187,44 @@ function renderPages() {
 
     btnPerPages.appendChild(btnElement);
   }
+
+  console.log("currPage: ", currPage);
+
   btnPre.disabled = currPage === 1;
+  btnPre.style.setProperty(
+    "pointer-events",
+    currPage === 1 ? "none" : "auto",
+    "important"
+  );
+  btnPre.style.setProperty(
+    "opacity",
+    currPage === 1 ? "0.5" : "1",
+    "important"
+  );
   btnNext.disabled = currPage === totalPages;
+  btnNext.style.setProperty(
+    "pointer-events",
+    currPage === totalPages ? "none" : "auto",
+    "important"
+  );
+  btnNext.style.setProperty(
+    "opacity",
+    currPage === totalPages ? "0.5" : "1",
+    "important"
+  );
 }
 
-btnPre.addEventListener("click", function (params) {
+btnPre.addEventListener("click", function () {
   if (currPage > 1) {
     currPage--;
-    renderPages();
     renderListBusstation();
-    btnPre.disabled = currPage === 1;
   }
 });
 
-btnNext.addEventListener("click", function (params) {
+btnNext.addEventListener("click", function () {
   if (currPage < totalPages) {
     currPage++;
-    renderPages();
     renderListBusstation();
-    btnNext.disabled = currPage === totalPages;
   }
 });
 
