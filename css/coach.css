@@ -14,7 +14,11 @@ body {
   display: flex;
   flex-direction: column;
 }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 8341a41ecbb105c4db150d923d74ca11477de5e2
 .heading-nav {
   width: 100%;
   height: fit-content;

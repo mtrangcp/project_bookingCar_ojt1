@@ -21,6 +21,8 @@
 .phenikaa{
     width: 142px;
     height: 32px;
+    width: 130px;
+    height: 50px;
     display: flex;
     flex-direction: column;
 }

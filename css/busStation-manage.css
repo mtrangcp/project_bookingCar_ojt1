@@ -13,11 +13,11 @@ body {
   font-size: 16px;
   font-weight: 400;
   display: flex;
+  min-height: 100vh;
 }
 
 aside {
   width: 19.44%;
-  height: 100vh;
   padding: 24px;
 
   border-right: 1px solid #e4e7ec;
@@ -89,9 +89,7 @@ aside .menu .item img {
 
 main {
   flex: 1;
-  height: 100vh;
   padding: 32px;
-
   background-color: #f9fafb;
 }
 
@@ -278,13 +276,13 @@ main .btn-group p {
   margin: 0;
 }
 
-main .btn-group .list-btn {
+main .btn-group .listButton {
   display: flex;
   gap: 8px;
   justify-content: space-between;
 }
 
-main .btn-group .list-btn button {
+main .btn-group .listButton button {
   padding: 5px 14px 6px 13px;
   border-radius: 4px;
   border: 1px solid #e5e7eb;
@@ -296,9 +294,25 @@ main .btn-group .list-btn button {
   font-weight: 400;
 }
 
-main .btn-group .list-btn button:hover {
+main .btn-group .listButton button:hover {
   background-color: #2563eb;
   color: #fff;
+}
+
+.btn-active {
+  background-color: #2563eb !important;
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+.qtyRecord {
+  margin: 0 5px;
+  color: #000;
+}
+
+button.disabled {
+  pointer-events: none !important;
+  opacity: 0.5 !important;
 }
 
 /* modal add */
@@ -323,6 +337,19 @@ main .btn-group .list-btn button:hover {
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
+}
+
+.my-form .item small {
+  color: red;
+  display: none;
+}
+
+.imgPreview {
+  display: none;
+  object-fit: cover;
+  width: 90%;
+  height: fit-content;
+  margin-bottom: 20px;
 }
 
 .my-form .item input,
@@ -399,12 +426,87 @@ main .btn-group .list-btn button:hover {
   background-color: #6b7280;
 }
 
-#btn-create-trademark {
-  background-color: #1295db;
-  color: #fff;
+#btn-create-busStation,
+#btn-edit-busStation {
+  color: #fff !important;
 }
 
-#btn-create-trademark:hover {
+#btn-create-busStation:hover,
+#btn-edit-busStation:hover {
   cursor: pointer;
   opacity: 0.6;
+}
+
+.img-table {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+}
+
+.toastify .toast-close {
+  width: 12px !important;
+  height: 12px !important;
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  font-size: 12px !important;
+  padding: 0 !important;
+  opacity: 0.7 !important;
+}
+
+/* modal delete */
+
+.popular .header-modal .span-select .select:hover {
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.popular {
+  display: flex;
+  flex-direction: column;
+}
+
+.popular img {
+  width: 88px;
+  height: 88px;
+  margin: 40px auto;
+}
+
+.popular .question,
+.popular .remind {
+  color: #545454;
+  text-align: center;
+  font-family: Montserrat;
+}
+
+.popular .question {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 45px;
+}
+
+.popular .remind {
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: 5px;
+}
+
+.popular .list-btn {
+  margin: 25px auto;
+  gap: 10px;
+}
+
+.popular .list-btn .my-btn-create,
+.popular .list-btn .my-btn-close {
+  background-color: #3085d6;
+  color: #ffffff;
+  padding: 10px 17px;
+}
+
+.popular .list-btn .my-btn-close {
+  background-color: #3085d6;
+}
+
+.popular .list-btn .my-btn-close {
+  background-color: #dd3333;
 }
