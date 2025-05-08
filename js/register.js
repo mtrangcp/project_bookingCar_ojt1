@@ -4,13 +4,26 @@ const password = document.querySelector("#password");
 const confirmPassword = document.querySelector("#confirm_password");
 const accountLocals = JSON.parse(localStorage.getItem("account")) || [];
 const registerButton = document.querySelector(".register");
+
 registerButton.addEventListener("click", function (event) {
   event.preventDefault();
   if (!username.value || !email.value || !password.value || password.value != confirmPassword.value) {
     Swal.fire({
       icon: "error",
       title: "Oops...",
-      text: "Vui lòng nhập đầy đủ thông tin",
+      text: "Vui lòng nhập đầy đủ thông tin và đảm bảo mật khẩu khớp nhau.",
+    });
+    return;
+  }
+
+  if (
+    accountLocals.some((account) => account.username === username.value) ||
+    accountLocals.some((account) => account.email === email.value)
+  ) {
+    Swal.fire({
+      icon: "error",
+      title: "Oops...",
+      text: "Tên đăng nhập hoặc email đã được sử dụng.",
     });
   } else {
     if (accountLocals.length != 0) {

@@ -1,3 +1,8 @@
+// Khi người dùng bấm nút Đăng nhập
+let user = [
+    { "email": "xuanvinhle@gmail.com", "password": "123456" },
+  ]  
+
 window.addEventListener("load", function () {
     const savedEmail = localStorage.getItem("rememberedEmail");
     const savedPassword = localStorage.getItem("rememberedPassword");
@@ -14,6 +19,9 @@ document.querySelector(".login").addEventListener("click", function (e) {
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value.trim();
     const remember = document.getElementById("rememberMe").checked;
+    const message = document.getElementById("loginMessage");
+
+    message.textContent = "";
 
     if (!email || !password) {
         Swal.fire({
@@ -23,6 +31,9 @@ document.querySelector(".login").addEventListener("click", function (e) {
         });
         return;
     }
+
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+    const user = users.find(u => u.email === email && u.password === password);
 
     // Lấy danh sách tài khoản từ localStorage
     const accounts = JSON.parse(localStorage.getItem("account")) || [];
@@ -58,3 +69,5 @@ document.querySelector(".login").addEventListener("click", function (e) {
         });
     }
 });
+
+
