@@ -14,7 +14,6 @@ body {
   display: flex;
   flex-direction: column;
 }
- 
 .heading-nav {
   width: 100%;
   height: fit-content;
