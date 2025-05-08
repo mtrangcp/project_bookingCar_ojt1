@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Grechen+Fuemen&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
 *{
     padding: 0;
     margin: 0;
@@ -11,152 +13,142 @@
     left: 40px;
 }
 
-.header {
-    width: 100%;
-    height: 110px;
-    box-shadow: 1px 1px 10px 0px #00000026;
+.heading-nav {
+  width: 100%;
+  height: fit-content;
 }
 
-.heading {
-    width: 100%;
-    height: 30px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    padding-top: 0.41px;
-    padding-right: 170px;
-    padding-bottom: 0.4px;
-    padding-left: 170px;
-    background: #1295DB;
+header {
+  width: 100%;
+  height: 40px;
+  background-color: #1295db;
+  padding: 0 100px;
 }
 
-.title {
-    display: flex;
-    width: 190px;
-    height: 16px;
-    gap: 4px;
-    padding-top: 7px;
+header .heading {
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.bus {
-    width: 16px;
-    height: 16px;
+header .heading .heading-left,
+header .heading .heading-right .item {
+  gap: 4px;
 }
 
-.text {
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: 400;
-    font-size: 12px;
-    line-height: 16px;
-    letter-spacing: 0%;
-    vertical-align: middle;
-    color: #FFFFFF;
+header .heading .heading-left img,
+header .heading .heading-right .item img {
+  width: 16px;
+  height: 16px;
 }
 
-.contact {
-    display: flex;
-    width: 300px;
-    height: 16px;
-    gap: 4px;
-    padding-top: 7px; 
+header .heading .heading-left span,
+header .heading .heading-right .item span {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px; 
+  position: relative;
+  top: -2px; 
 }
 
-.email{
-    width: 16px;
-    height: 16px;
+header .heading .heading-right {
+  gap: 12px;
+  display: flex;
+  flex-direction: row;
 }
 
-.text-email{
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: 400;
-    font-size: 12px;
-    line-height: 16px;
-    color: #FFFFFF ;
-    height: 14px;
-    border-right:1px solid ;
-    padding-right: 10px;
-    opacity: 0.6;
+header .heading .heading-right .item span {
+  opacity: 0.6;
 }
 
-.phone{
-    margin-left: 10px;
-    width: 16px;
-    height: 16px;
+header .heading .heading-right .line-vertical {
+  height: 16px;
+  width: fit-content;
+  border: 1px solid rgba(255, 255, 255, 0.5);
 }
 
-.text-phone{
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: 400;
-    font-size: 12px;
-    line-height: 16px;
-    color: #FFFFFF ;
-    height: 14px;
-    opacity: 0.6;
+header .heading .heading-left span:hover,
+header .heading .heading-left img:hover,
+header .heading .heading-right .item span:hover,
+header .heading .heading-right .item img:hover,
+nav .menu .item a:hover,
+a:hover {
+  cursor: pointer;
+  opacity: 0.6;
 }
 
-.pagination {
-    width: 100%;
-    height: 60px;
-    gap: 90px;
-    padding-right: 170px;
-    padding-left: 170px;
-    display: flex;
+nav {
+  width: 100%;
+  height: 60px;
+  background-color: #ffffff;
+  padding: 0 170px;
+  box-shadow: 0 2px 20px rgba(96, 96, 96, 0.3);
+
+  display: flex;
+  gap: 90px;
 }
 
-
-.vivu {
-    width: 100px;
-    height: 60px;
+nav img {
+  width: 100px;
+  height: 100%;
 }
 
-.pages {
-    width: 95%;
-    gap: 8px;
-    height: 60px;
-  }
-
-  .link {
-    list-style-type: none;
-    display: flex;
-    padding-top: 20px;
-    padding-right: 50px;
-    gap: 20px;
-  }
-
-  .page {
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: 700;
-    font-size: 14px;
-    line-height: 41px;
-    letter-spacing: 0.28px;
-    vertical-align: middle;
-    text-transform: uppercase;
-    border-radius: 7px;
-    cursor: pointer;
-  }
-
-  .page:hover {
-    background-color: #1190D4;
-  }
-
-  .link-1 {
-    text-decoration: none;
-    color: #1190D4;
-  }
-
-  .page:hover .link-1 {
-    color: white;
-  }
-
-.logo{
-    width: 35px;
-    height: 30px;
-    padding-top: 1px;
-    background-color: #FFA901;
-    border: none;
-    border-radius: 5px;
-    margin-top: 5px;
+nav .menu {
+  height: 100%;
+  display: flex;
+  gap: 8px;
+  align-items: center;
 }
+
+nav .menu .item {
+  border-radius: 7px;
+  padding: 0 10.5px;
+  width: fit-content;
+}
+nav .menu .item a {
+  text-decoration: none;
+  color: #1190d4;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 41px;
+  letter-spacing: 0.28px;
+  text-transform: uppercase;
+}
+
+nav .menu .search {
+  display: flex;
+  justify-content: center;
+  align-items: center;    
+  width: 32px;             
+  height: 32px;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: #ffa901;
+  cursor: pointer;
+}
+
+nav .menu .search img {
+  width: 16.37px;
+  height: 16px;
+}
+
+nav .menu-bar {
+  display: none;
+  width: 27px;
+  height: 27px;
+}
+
+/* click vao item trong menu */
+.link-active {
+  background: #1190d4;
+}
+
+.link-active a {
+  color: #fff !important;
+}
+
 
 .banner {
     position: relative;
@@ -301,6 +293,7 @@
     font-style: italic;
     font-size: 14.2px;
     line-height: 22.68px;
+    margin-bottom: 50px;
 }
 
 .content-heading-2 {
@@ -313,164 +306,127 @@
 }
 
 footer {
-  height: 20%;
-    margin-top: 70px;
-    background-color: #FFF7F5;
-    color: #000000;
-    font-family: Arial, sans-serif;
-    padding: 40px 60px;
-    border-top: 1px solid #ddd;
-    font-size: 15px;
-    line-height: 100%;
-    font-weight: 400; 
+  background: #fff7f5;
+  padding: 48px 170px 0px 170px;
+  font-family: Arial, Helvetica, sans-serif;
+  height: 990px;
+}
 
-  } 
-  /* ===== Footer Top ===== */
-  .footer-top {
-    display: flex;
-    margin-bottom: 40px;
-    column-gap: 270px;
-  }
-  
-  .footer-top .footer-column {
-    min-width: 250px;
-  }
+footer .info-coach {
+  width: 110%;
+  display: flex;
+  flex-direction: column;
+}
 
-  .footer-column-1{
-    min-width: 250px;
-    margin-left: 180px;
-    font-size: 15px;
-    font-weight: 600; /* Chỉ hơi đậm cho tiêu đề */
-    margin-bottom: 12px;
-  }
-  
-  .footer-column-1 h4{
-    font-size: 15px;
-    font-weight: 600; /* Chỉ hơi đậm cho tiêu đề */
-    margin-bottom: 12px;
-  }
+footer .contact,
+footer .info-coach .info-1,
+footer .info-coach .info-2 {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+}
 
-  .footer-column-1 a {
-    display: block;
-    color: #767676;
-    text-decoration: none;
-    margin-bottom: 6px;
-    font-size: 14px;
-    font-weight: 400;
-  }
+footer .info-coach .info-1 .news {
+  flex: 3;
+  height: fit-content;
+}
 
-  .footer-column h4 {
-    font-size: 15px;
-    font-weight: 600; /* Chỉ hơi đậm cho tiêu đề */
-    margin-bottom: 12px;
-  }
-  
-  .footer-column a {
-    display: block;
-    color: #767676;
-    text-decoration: none;
-    margin-bottom: 6px;
-    font-size: 14px;
-    font-weight: 400;
-  }
-  
-  .footer-column a:hover {
-    color: #d94d00;
-  }
-  
-  /* ===== Footer Middle ===== */
-  .footer-middle {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    padding: 30px 0;
-    border-top: 1px dashed #ccc;
-    border-bottom: 1px dashed #ccc;
-    row-gap: 10px;
-    column-gap: 40px;
-  }
-  
-  .footer-list {
-    min-width: 160px;
-  }
-  
-  .footer-list h4 {
-    font-size: 15px;
-    font-weight: 600;
-    margin-bottom: 12px;
-  }
-  
-  .footer-list a {
-    display: block;
-    color: #767676;
-    text-decoration: none;
-    margin-bottom: 6px;
-    font-size: 14px;
-    font-weight: 400;
-  }
-  
-  .footer-list a:hover {
-    color: #d94d00;
-  }
-  
-  /* ===== Footer Bottom ===== */
-  .footer-bottom {
-    padding-top: 30px;
-  }
-  
-  .footer-info {
-    display: flex;
-    justify-content: space-between;
-    row-gap: 30px;
-    column-gap: 40px;
-  }
-  
-  .footer-info > div {
-    flex: 1;
-    min-width: 200px;
-  }
-  
-  .footer-info h4 {
-    font-size: 15px;
-    font-weight: 600;
-    margin-bottom: 12px;
-  }
-  
-  .footer-info a {
-    display: block;
-    color: #767676;
-    text-decoration: none;
-    margin-bottom: 6px;
-    font-size: 14px;
-    font-weight: 400;
-  }
-  .footer-info strong{
-    font-weight: 700;
-    font-size: 14px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    vertical-align: middle;
-    color: #000000;
-  }
-  
-  .footer-info a:hover {
-    color: #d94d00;
-  }
-  
-  .footer-info small {
-    display: block;
-    font-size: 12px;
-    color: #666;
-    line-height: 1.4;
-  }
+footer .info-coach .info-1 .roads,
+footer .info-coach .info-1 .limousine {
+  flex: 1;
+}
 
-  .footer-info img {
-    display: block;
-    max-width: 100px;
-    margin-bottom: 8px;
-  }
+footer .info-coach .info-1 .news,
+footer .info-coach .info-1 .roads,
+footer .info-coach .info-1 .limousine {
+  height: 359.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+footer .contact .about-us,
+footer .info-coach .info-2 .bus-station {
+  width: calc(100% / 4);
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 30px 0px;
+  gap: 12px;
+}
+
+footer .info-coach .info-2 .list-title-coach {
+  height: fit-content;
+  display: flex;
+  flex: 1;
+}
+
+.list-title-coach .coach {
+  width: calc(100% / 3);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0px 0px 30px 0px;
+}
+
+footer .info-coach .info-1 .news p,
+footer .info-coach .info-1 .roads p,
+footer .info-coach .info-1 .limousine p,
+footer .info-coach .info-2 .bus-station p,
+footer .info-coach .info-2 .coach p,
+footer .contact .about-us p {
+  color: #000;
+  font-size: 14.766px;
+  font-weight: 700;
+}
+
+footer .info-coach .info-1 .news a,
+footer .info-coach .info-1 .roads a,
+footer .info-coach .info-1 .limousine a,
+footer .info-coach .info-2 .bus-station a,
+.list-title-coach .coach a,
+footer .contact .about-us a {
+  text-decoration: none;
+  color: #767676;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.about-us .item-phone .p-1 {
+  color: #000;
+  font-size: 14px;
+  font-weight: 400;
+  padding-left: 77px;
+}
+
+.about-us .img1 {
+  height: 55.06px;
+  max-width: 98px;
+  object-fit: cover;
+}
+.about-us .img2 {
+  height: 44.53px;
+  max-width: 98px;
+  object-fit: cover;
+}
+.about-us .img3 {
+  height: 37.06px;
+  max-width: 98px;
+  object-fit: cover;
+}
+
+.about-us .item-phone .p-2 {
+  color: rgba(0, 0, 0, 0.54);
+  font-size: 11.3px;
+  font-weight: 400;
+  padding-left: 77px;
+}
 
   @media (max-width: 1024px) {
+    .container{
+      width: 90%;
+    }
+
     .phone-number{
         margin-left: -152px;
     }
@@ -507,9 +463,328 @@ footer {
         text-align: center;
     }
 
-    .banner{
-      padding-left: 0;
-      margin-left: 30px;
+    footer {
+      padding: 30px 20px;
+      height: 1500px;
+      margin-right: -50px;
+    }
+  
+  
+  
+    footer .info-coach {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+  
+    footer .info-coach .info-1,
+    footer .info-coach .info-2 {
+      width: 48%;
+      margin-bottom: 20px;
+    }
+  
+
+    footer .info-coach .info-1 {
+      gap: 16px;
+    }
+  
+    footer .contact {
+      width: 100%; /* full width, để nằm riêng một hàng */
+    }
+  
+    footer .info-coach .info-1 {
+      flex-direction: column;
+    }
+  
+    footer .info-coach .info-1 .news,
+    footer .info-coach .info-1 .roads,
+    footer .info-coach .info-1 .limousine,
+    footer .info-coach .info-2 .bus-station {
+      width: 100%;
+      padding: 10px 0;
+    }
+  
+    footer .contact .about-us {
+      width: 50%; 
+    }
+  
+    .limousine {
+    padding-left: 0 !important; 
+  }
+  
+  footer .info-coach .info-1 .news,
+  footer .info-coach .info-1 .roads,
+  footer .info-coach .info-1 .limousine {
+    height: 100px;
+  }
+  
+    .list-title-coach {
+      flex-direction: column;
+    }
+  
+    .coach a {
+      padding-left: 0 !important;
+    }
+  
+    .about-us p,
+    .about-us .p-1,
+    .about-us .p-2 {
+      padding-left: 0 !important;
+    }
+  
+    .about-us img {
+      margin-left: 0 !important;
+    }
+  
+    footer .footer-bottom {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+    }
+  
+    footer .footer-bottom .certification {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
     }
   }
 
+  @media screen and (min-width: 991px) and (max-width: 1279px) {
+    header,
+    nav {
+      padding: 0 70px;
+    }
+  
+    nav {
+      gap: 10px;
+    }
+  
+    /*  */
+    footer {
+      padding: 48px 100px 0px 100px;
+    }
+  
+    footer .info-coach {
+      flex-direction: row;
+    }
+  
+    footer .info-coach .info-1,
+    footer .info-coach .info-2 {
+      flex-direction: column;
+    }
+  
+    footer .contact .about-us {
+      width: calc(100% / 2);
+    }
+  
+    footer .info-coach .info-1 .news,
+    footer .info-coach .info-1 .roads,
+    footer .info-coach .info-1 .limousine {
+      height: fit-content;
+      flex: initial;
+    }
+  
+    footer .info-coach .info-2 .bus-station {
+      width: 100%;
+    }
+  
+    footer .info-coach .info-2 .list-title-coach {
+      flex-direction: column;
+      width: 100%;
+    }
+    .list-title-coach .coach {
+      width: 100%;
+    }
+  }
+  @media screen and (min-width: 869px) and (max-width: 990px) {
+    header,
+    nav {
+      padding: 0 10px;
+    }
+  
+    nav {
+      gap: 10px;
+    }
+  
+    /*  */
+    footer {
+      padding: 48px 40px 0px 40px;
+    }
+    footer .info-coach {
+      flex-direction: row;
+    }
+  
+    footer .info-coach .info-1,
+    footer .info-coach .info-2 {
+      flex-direction: column;
+    }
+  
+    footer .contact .about-us {
+      width: calc(100% / 2);
+    }
+  
+    footer .info-coach .info-1 .news,
+    footer .info-coach .info-1 .roads,
+    footer .info-coach .info-1 .limousine {
+      height: fit-content;
+      flex: initial;
+    }
+  
+    footer .info-coach .info-2 .bus-station {
+      width: 100%;
+    }
+  
+    footer .info-coach .info-2 .list-title-coach {
+      flex-direction: column;
+      width: 100%;
+    }
+    .list-title-coach .coach {
+      width: 100%;
+    }
+  }
+  
+  @media screen and (min-width: 401px) and (max-width: 868px) {
+    header .heading .heading-right {
+      display: none;
+    }
+  
+    header .heading {
+      justify-content: center;
+    }
+  
+    header {
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  
+    nav {
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  
+    nav .menu-bar {
+      display: block;
+      width: 27px;
+      height: 27px;
+    }
+  
+    nav .menu {
+      display: none;
+    }
+  
+    /*  */
+    footer {
+      padding: 48px 16px 0px 16px;
+    }
+    footer .info-coach {
+      flex-direction: row;
+    }
+  
+    footer .info-coach .info-1,
+    footer .info-coach .info-2 {
+      flex-direction: column;
+    }
+  
+    footer .contact .about-us {
+      width: calc(100% / 2);
+    }
+  
+    footer .info-coach .info-1 .news,
+    footer .info-coach .info-1 .roads,
+    footer .info-coach .info-1 .limousine {
+      flex: initial;
+    }
+    
+    footer .info-coach .info-2 .bus-station {
+      width: 100%;
+    }
+  
+    footer .info-coach .info-2 .list-title-coach {
+      flex-direction: column;
+      width: 100%;
+    }
+    .list-title-coach .coach {
+      width: 100%;
+    }
+  }
+  
+  @media screen and (max-width: 400px) {
+    header .heading .heading-right {
+      display: none;
+    }
+  
+    header {
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  
+    header .heading {
+      justify-content: center;
+    }
+  
+    nav {
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  
+    nav .menu-bar {
+      display: block;
+      width: 27px;
+      height: 27px;
+    }
+  
+    nav .menu {
+      display: none;
+    }
+  
+    /*  */
+    footer {
+      padding: 48px 16px 0px 16px;
+    }
+  
+    footer .info-coach .info-1,
+    footer .info-coach {
+      flex-direction: column;
+    }
+  
+    footer .info-coach .info-2 {
+      display: flex;
+      flex-direction: row !important;
+      flex-wrap: nowrap;
+      gap: 20px;
+    }
+  
+    footer .contact .about-us {
+      width: calc(100% / 2);
+    }
+  
+    footer .info-coach .info-1 .news,
+    footer .info-coach .info-1 .roads,
+    footer .info-coach .info-1 .limousine {
+      height: fit-content;
+      flex: initial;
+    }
+  
+    footer .info-coach .info-2 .bus-station {
+      width: 45%;
+      height: fit-content;
+    }
+  
+    footer .info-coach .info-2 .list-title-coach {
+      flex-direction: row;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .list-title-coach .coach {
+      width: 100%;
+    }
+  }
