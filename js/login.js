@@ -1,3 +1,10 @@
+let accounts = [
+    {
+        email: "xuanvinhle@gmail.com",
+        password: "123456",
+    }
+];
+
 window.addEventListener("load", function () {
     const savedEmail = localStorage.getItem("rememberedEmail");
     const savedPassword = localStorage.getItem("rememberedPassword");
@@ -18,27 +25,31 @@ document.querySelector(".login").addEventListener("click", function (e) {
     if (!email || !password) {
         Swal.fire({
             icon: "warning",
-            title: "Thiếu thông tin!",
+            title: "Thiếu thông tin",
             text: "Vui lòng nhập đầy đủ email và mật khẩu.",
         });
         return;
     }
 
+
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+    const user = users.find(u => u.email === email && u.password === password);
+
     // Lấy danh sách tài khoản từ localStorage
     const accounts = JSON.parse(localStorage.getItem("account")) || [];
+
 
     const foundUser = accounts.find(account => account.email === email && account.password === password);
 
     if (foundUser) {
         Swal.fire({
             icon: "success",
-            title: "Đăng nhập thành công!",
+            title: "Đăng nhập thành công",
             text: "Bạn sẽ được chuyển hướng đến trang chủ.",
             confirmButtonText: "OK",
         }).then(() => {
             localStorage.setItem("currentUser", JSON.stringify(foundUser));
 
-            // Nếu chọn nhớ đăng nhập thì lưu lại
             if (remember) {
                 localStorage.setItem("rememberedEmail", email);
                 localStorage.setItem("rememberedPassword", password);
@@ -47,9 +58,9 @@ document.querySelector(".login").addEventListener("click", function (e) {
                 localStorage.removeItem("rememberedPassword");
             }
 
-            // Chuyển hướng đến trang interface.html
             window.location.href = "../pages/interface.html";
         });
+
     } else {
         Swal.fire({
             icon: "error",
@@ -58,3 +69,5 @@ document.querySelector(".login").addEventListener("click", function (e) {
         });
     }
 });
+
+

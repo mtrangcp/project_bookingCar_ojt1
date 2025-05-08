@@ -24,6 +24,43 @@ aside {
   box-shadow: 6px 0 15px 0 rgba(155, 155, 155, 0.2);
 }
 
+.menu .active {
+  background-color: #eff6ff !important;
+  color: #2563eb !important;
+}
+
+.menu .active a {
+  color: #2563eb !important;
+}
+
+aside .menu .item {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  align-items: center;
+  border-radius: 8px;
+}
+
+aside .menu .item:hover {
+  background-color: #eff6ff;
+  cursor: pointer;
+}
+
+aside .menu .item a {
+  text-decoration: none;
+  color: #374151;
+  line-height: 16px;
+}
+
+.menu .item:hover a {
+  color: #2563eb !important;
+}
+
+aside .menu .item img {
+  width: 16px;
+  height: 16px;
+}
+
 aside .logo-img {
   margin-bottom: 32px;
   display: flex;
