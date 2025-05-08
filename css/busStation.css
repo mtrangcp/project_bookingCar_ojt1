@@ -4,7 +4,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-
+}
 body {
   width: 100%;
   font-family: "Roboto", sans-serif;
@@ -75,7 +75,7 @@ header .heading .heading-left span:hover,
 header .heading .heading-left img:hover,
 header .heading .heading-right .item span:hover,
 header .heading .heading-right .item img:hover,
-nav .menu .item a:hover,
+nav .menu .item1 a:hover,
 a:hover {
   cursor: pointer;
   opacity: 0.6;
@@ -104,12 +104,12 @@ nav .menu {
   align-items: center;
 }
 
-nav .menu .item {
+nav .menu .item1 {
   border-radius: 7px;
   padding: 0 10.5px;
   width: fit-content;
 }
-nav .menu .item a {
+nav .menu .item1 a {
   text-decoration: none;
   color: #1190d4;
   font-size: 14px;

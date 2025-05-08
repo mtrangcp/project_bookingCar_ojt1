@@ -46,7 +46,6 @@ if (currentPage < totalPages) {
 });
 
 const listCoach = document.querySelector(".list-coach");
-const items = document.querySelectorAll(".list-coach .item");
 showPage(1);
 const totalItem = document.querySelectorAll(".item");
 console.log(totalItem);
