@@ -62,6 +62,9 @@ aside .menu .item:hover {
   background-color: #eff6ff;
   cursor: pointer;
 }
+<<<<<<< HEAD
+.menu .item:hover span {
+=======
 
 aside .menu .item a {
   text-decoration: none;
@@ -79,6 +82,7 @@ aside .menu .item a {
 }
 
 .menu .active a {
+>>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
   color: #2563eb !important;
 }
 
@@ -87,6 +91,14 @@ aside .menu .item img {
   height: 16px;
 }
 
+<<<<<<< HEAD
+aside .menu .item span {
+  color: #374151;
+  line-height: 16px;
+}
+
+=======
+>>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
 main {
   flex: 1;
   height: 100vh;
@@ -207,6 +219,8 @@ thead tr th {
   background-color: #e3e3e3 !important;
 }
 
+<<<<<<< HEAD
+=======
 td img {
   width: fit-content;
   height: 60px;
@@ -245,6 +259,7 @@ tr .action i:hover {
   opacity: 0.6;
 }
 
+>>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
 main .btn-group {
   display: flex;
   justify-content: space-between;
@@ -295,6 +310,8 @@ main .btn-group .list-btn button:hover {
   background-color: #2563eb;
   color: #fff;
 }
+<<<<<<< HEAD
+=======
 
 /* modal add */
 .modal-header,
@@ -403,3 +420,4 @@ main .btn-group .list-btn button:hover {
   cursor: pointer;
   opacity: 0.6;
 }
+>>>>>>> 3942f47c5459df716d45eb9e3241a04b3654ba0c
