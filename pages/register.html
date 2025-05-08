@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng ký</title>
+    <link rel="stylesheet" href="../css/register.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <img class="phenikaa" src="../assets/icon/Phenikaa.png" alt="" />
+      </div>
+      <div class="main">
+        <div class="content">
+          <h4 class="heading">Đăng ký</h4>
+          <form class="input" action="">
+            <label class="usage" for="">Họ và tên</label>
+            <input
+              class="enter"
+              id="fullname"
+              type="text"
+              placeholder="Nhập họ và tên của bạn"
+            />
+            <label class="usage" for="">Email</label>
+            <input
+              class="enter"
+              id="email"
+              type="email"
+              placeholder="Nhập email của bạn"
+            />
+            <label class="usage" for="">Mật khẩu</label>
+            <input
+              class="enter"
+              id="password"
+              type="password"
+              placeholder="••••••••"
+            />
+            <label class="usage" for="">Xác nhận mật khẩu</label>
+            <input
+              class="enter"
+              id="confirm_password"
+              type="password"
+              placeholder="••••••••"
+            />
+            <div class="action">
+              <button class="register">Đăng ký</button>
+              <button class="social">
+                <img
+                  src="../assets/icon/Google.png"
+                  alt=""
+                  width="15px"
+                  height="15px"
+                />
+                Đăng ký với Google
+              </button>
+            </div>
+            <p id="registerMessage" style="color: red; margin-top: 10px"></p>
+          </form>
+          <div class="account">
+            <p class="none">
+              Đã có tài khoản?<a href="../pages/login.html">Đăng nhập ngay</a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <footer>© Phenikaa 2077</footer>
+      <section>
+        <img src="../assets/image/Rikkei.png" alt="" />
+      </section>
+    </div>
+    <script src="../js/register.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </body>
+</html>
