@@ -1,9 +1,12 @@
 const username = document.querySelector("#fullname");
 const email = document.querySelector("#email");
 const password = document.querySelector("#password");
+const confirmPassword = document.querySelector("#confirm_password");
 const accountLocals = JSON.parse(localStorage.getItem("account")) || [];
-function check() {
-  if (!username && !email && !password) {
+const registerButton = document.querySelector(".register");
+registerButton.addEventListener("click", function (event) {
+  event.preventDefault();
+  if (!username.value && !email.value && !password.value && password.value != confirmPassword.value) {
     Swal.fire({
       icon: "error",
       title: "Oops...",
@@ -11,10 +14,41 @@ function check() {
     });
   } else {
     if (accountLocals.length != 0) {
-      if (accountLocals.some((account) => account.username == username)) {
+      if (
+        accountLocals.some((account) => account.username == username.value) &&
+        accountLocals.some((account) => account.email == email.value) &&
+        accountLocals.some((account) => account.password == password.value)
+      ) {
+        Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: "Thông tin này đã được sử dụng",
+        });
+      } else {
+        const newAccount = {
+          username: username.value,
+          email: email.value,
+          password: password.value,
+        };
+        accountLocals.push(newAccount);
+        localStorage.setItem("account", JSON.stringify(accountLocals));
       }
-      if (accountLocals.some((account) => account.password == password)) {
-      }
+    } else {
+      const newAccount = {
+        username: username.value,
+        email: email.value,
+        password: password.value,
+      };
+      accountLocals.push(newAccount);
+      localStorage.setItem("account", JSON.stringify(accountLocals));
+      setTimeout(() => {
+          Swal.fire({
+            icon: "success",
+            title: "Đăng kí thành công",
+          });
+      },200).then(() => {
+        window.location.href = "../pages/login.html"
+      });
     }
   }
-}
+});

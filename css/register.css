@@ -111,6 +111,8 @@
   background: #b54115;
   font-size: 14px;
   color: #ffffff;
+  position: relative;
+  z-index: 1000;
 }
 
 .social {
