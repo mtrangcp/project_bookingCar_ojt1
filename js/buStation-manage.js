@@ -30,7 +30,7 @@ let qtyTotal = document.querySelector("#qtyTotal");
 // edit
 let currIndex = null;
 
-renderListBusstation();
+renderListBusstation(busStationArray);
 
 const modalCreate = document.querySelector("#createBusStation");
 modalCreate.addEventListener("show.bs.modal", function () {
@@ -101,7 +101,8 @@ btnAddBusStation.addEventListener("click", function () {
               "busStationArray",
               JSON.stringify(busStationArray)
             );
-            renderListBusstation();
+            totalRecord = busStationArray.length;
+            renderListBusstation(busStationArray);
             document.querySelector("#btn-close").click();
 
             showSuccessToast("Thêm thành công!");
@@ -121,13 +122,13 @@ btnAddBusStation.addEventListener("click", function () {
   }
 });
 
-function renderListBusstation() {
+function renderListBusstation(array) {
   let listBusStation = document.querySelector("#listData");
   listBusStation.innerHTML = "";
 
   const start = (currPage - 1) * totalPerPage;
   const end = totalPerPage * currPage;
-  const result = busStationArray.slice(start, end);
+  const result = array.slice(start, end);
 
   qtyStart.textContent = start + 1;
   qtyEnd.textContent = Math.min(end, totalRecord);
@@ -170,6 +171,7 @@ function renderListBusstation() {
 
 function renderPages() {
   btnPerPages.innerHTML = "";
+  busStationArray = JSON.parse(localStorage.getItem("busStationArray"));
   totalRecord = busStationArray.length;
   totalPages = Math.ceil(totalRecord / totalPerPage);
 
@@ -184,15 +186,11 @@ function renderPages() {
 
     btnElement.addEventListener("click", function () {
       currPage = i;
-      // renderPages();
-      renderListBusstation();
+      renderListBusstation(busStationArray);
     });
 
     btnPerPages.appendChild(btnElement);
   }
-
-  console.log("currPage: ", currPage);
-
   btnPre.disabled = currPage === 1;
   btnPre.classList.toggle("disabled", currPage === 1);
 
@@ -203,14 +201,14 @@ function renderPages() {
 btnPre.addEventListener("click", function () {
   if (currPage > 1) {
     currPage--;
-    renderListBusstation();
+    renderListBusstation(busStationArray);
   }
 });
 
 btnNext.addEventListener("click", function () {
   if (currPage < totalPages) {
     currPage++;
-    renderListBusstation();
+    renderListBusstation(busStationArray);
   }
 });
 
@@ -287,7 +285,8 @@ function openModalUpdate(index) {
                 "busStationArray",
                 JSON.stringify(busStationArray)
               );
-              renderListBusstation();
+              totalRecord = busStationArray.length;
+              renderListBusstation(busStationArray);
               document.querySelector("#btn-close-edit").click();
 
               showSuccessToast("Sửa thành công!");
@@ -312,21 +311,24 @@ function openModalUpdate(index) {
 function openModalDel(index) {
   currIndex = index;
   let questionConfirm = document.querySelector("#questionConfirm");
-  let btnConfirmDelete = document.querySelector("#btnConfirmDelete");
 
   let station = busStationArray[currIndex];
   questionConfirm.textContent = `Are you sure delete ${station.name}?`;
+}
 
-  btnConfirmDelete.addEventListener("click", function () {
-    busStationArray = JSON.parse(localStorage.getItem("busStationArray"));
+const btnConfirmDelete = document.querySelector("#btnConfirmDelete");
+btnConfirmDelete.addEventListener("click", function () {
+  if (currIndex !== null) {
     busStationArray.splice(currIndex, 1);
     localStorage.setItem("busStationArray", JSON.stringify(busStationArray));
-    renderListBusstation();
-    document.querySelector("#btnCloseModalDel").click();
+    totalRecord = busStationArray.length;
 
+    renderListBusstation(busStationArray);
+    document.querySelector("#btnCloseModalDel").click();
     showSuccessToast("Xóa thành công!");
-  });
-}
+    currIndex = null;
+  }
+});
 
 const imgUpdate = document.querySelector("#imgUpdate");
 imgUpdate.addEventListener("change", function () {
