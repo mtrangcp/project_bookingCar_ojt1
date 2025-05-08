@@ -59,17 +59,17 @@ body {
     background-color:#E5E7EB;
   }
   .booking-controls {
-    margin-left: 320px;
+    width: 80%;
     display: flex;
     flex-wrap: wrap;
+    justify-content: space-between;
     gap: 10px;
-    margin: 20px 0;
+    margin: 20px 0 20px 300px;
     align-items: center;
   }
   
   .booking-controls input,
   .booking-controls select {
-    margin-left: 320px;
     padding: 8px 12px;
     border: 1px solid #ccc;
     border-radius: 6px;

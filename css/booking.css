@@ -115,12 +115,11 @@ ul li {
 
 /* body */
 
-.brand{
-display: flex;
-justify-content: center;
-align-items: center;
-flex-direction: column;
-
+.brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
 }
 
 article {
@@ -203,6 +202,71 @@ article {
   font-weight: 400;
 }
 
+.cancel {
+  width: 50%;
+  margin: 24px 25%;
+  display: none;
+}
+
+.cancelPeriod {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 0.5px dashed #ccc;
+  padding: 12px;
+}
+
+.cancelPeriod span {
+  color: #333;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.imageOfBus {
+  border-bottom: 1px solid #ccc;
+  flex: 1 0 0;
+  text-align: center;
+  padding: 8px;
+  color: #898989;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.cancelPrice {
+  border-bottom: 1px solid #ccc;
+  flex: 1 0 0;
+  text-align: center;
+  padding: 8px;
+  color: #898989;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.choosing {
+  color: #428bca;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 24px; 
+  border-bottom: 1px solid #0060C4;
+}
+
+.cancelPeriod span strong,
+b {
+  color: #333;
+  font-family: "Segoe UI";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 20px;
+}
+
 .contentHeader {
   display: flex;
   gap: 24px;
@@ -266,9 +330,6 @@ input[type="range"] {
   border-radius: 2px;
 }
 
-.imageOfBus {
-}
-
 .align {
   display: flex;
   flex-direction: row;
@@ -310,21 +371,9 @@ input[type="range"] {
   margin: 16px 0px;
 }
 
-.img{
+.img {
   display: none;
   justify-content: center;
-}
-
-.bottom div {
-  border-bottom: 1px solid #ccc;
-  flex: 1 0 0;
-  text-align: center;
-  padding: 8px;
-  color: #898989;
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 700;
-  line-height: 24px;
 }
 
 .slot {
