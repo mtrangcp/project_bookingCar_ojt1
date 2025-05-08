@@ -15,6 +15,11 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    />
   </head>
   <body>
     <aside>
@@ -86,91 +91,27 @@
                 <th style="flex: 1" scope="col">Hành động</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <th scope="row">1</th>
-                <td>
-                  <img src="../assets/images/ben-xe1.png" alt="ben1" />
-                </td>
-                <td class="address">Bến xe Gia Lâm</td>
-                <td class="address">Gia Lâm, Hà Nội</td>
-                <td class="description">
-                  <div class="detail">
-                    Hà Nội có nghĩa là được bao quanh bởi các con sông, tên gọi
-                    này phản ánh vị trí đắc địa lalallala Lorem ipsum dolor sit
-                    amet consectetur, adipisicing elit. Facere nam mollitia vero
-                    eveniet reiciendis fugit. Magnam repudiandae tempora
-                    explicabo amet rem! Optio aliquam qui ducimus doloremque
-                    expedita sed possimus numquam!
-                  </div>
-                </td>
-                <td class="action">
-                  <i class="fa-solid fa-pen-to-square"></i>
-                  <i class="fa-solid fa-trash"></i>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">2</th>
-                <td>
-                  <img src="../assets/images/ben-xe2.png" alt="ben2" />
-                </td>
-                <td class="address">Bến xe khách Quảng Bình</td>
-                <td class="address">Quảng Bình</td>
-                <td class="description">
-                  <div class="detail">
-                    Đây là tỉnh thuộc vùng Duyên Hải Bắc Trung Bộ, được nhiều
-                    người biết đến qua Lorem ipsum dolor sit, amet consectetur
-                    adipisicing elit. Atque soluta veniam repellendus cum natus
-                    fugit, molestias saepe distinctio repudiandae consectetur
-                    ratione voluptatem dolores quam accusantium voluptatum
-                    cumque cupiditate quo dicta!
-                  </div>
-                </td>
-                <td class="action">
-                  <i class="fa-solid fa-pen-to-square"></i>
-                  <i class="fa-solid fa-trash"></i>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">3</th>
-                <td>
-                  <img src="../assets/images/ben-xe3.png" alt="ben3" />
-                </td>
-                <td class="address">Bến xe Cần Thơ</td>
-                <td class="address">Cần Thơ</td>
-                <td class="description">
-                  <div class="detail">
-                    Cần Thơ đang ngày càng phát triển và thay đổi về mọi mặt,
-                    theo đó ngành du lịch Lorem ipsum dolor sit amet consectetur
-                    adipisicing elit. Hic tempore eum eveniet incidunt quaerat
-                    ad error nihil perferendis ipsa non reiciendis, officia
-                    commodi sapiente tempora consequuntur culpa ipsum et cumque.
-                  </div>
-                </td>
-                <td class="action">
-                  <i class="fa-solid fa-pen-to-square"></i>
-                  <i class="fa-solid fa-trash"></i>
-                </td>
-              </tr>
-            </tbody>
+            <tbody id="listData"></tbody>
           </table>
         </div>
 
         <div class="btn-group">
-          <p>Showing 1 to 3 of 50 entries</p>
+          <p>
+            Showing <span class="qtyRecord" id="qtyStart">1</span> to
+            <span class="qtyRecord" id="qtyEnd">3</span> of
+            <span class="qtyRecord" id="qtyTotal"> 50</span> entries
+          </p>
 
-          <div class="list-btn">
-            <button>Previous</button>
-            <button>1</button>
-            <button>2</button>
-            <button>3</button>
-            <button>Next</button>
+          <div class="listButton">
+            <button id="btnPre">Previous</button>
+            <div id="listBtnPage"></div>
+            <button id="btnNext">Next</button>
           </div>
         </div>
       </div>
     </main>
 
-    <!-- Modal Bus Station -->
+    <!-- Modal Add Bus Station -->
     <div
       class="modal fade"
       id="createBusStation"
@@ -197,9 +138,10 @@
               <input
                 type="text"
                 name="name"
-                id="name"
+                id="add-name-busStation"
                 placeholder="Nhập tên bến xe"
               />
+              <small id="error-name-busStation">Tên không được để trống</small>
             </div>
 
             <div class="item">
@@ -207,22 +149,28 @@
               <input
                 type="text"
                 name="addresss"
-                id="addresss"
+                id="add-address-busStation"
                 placeholder="Nhập địa chỉ bến xe"
               />
+              <small id="error-address-busStation">
+                Địa chỉ không được để trống
+              </small>
             </div>
 
             <div class="item">
               <label>Mô tả bến xe</label>
               <textarea
                 name="description"
-                id="descriptionTrademark"
+                id="add-describe-busStation"
                 placeholder="Nhập mô tả bến xe"
               ></textarea>
+              <small id="error-describe-busStation">
+                Mô tả không được để trống
+              </small>
             </div>
 
             <div class="upload-area">
-              <label for="banner-upload">
+              <label for="add-img-busStation">
                 <img src="../assets/icons/upload-file.png" alt="upload" />
 
                 <p>Click to upload</p>
@@ -230,15 +178,29 @@
 
               <input
                 type="file"
-                id="banner-upload"
+                id="add-img-busStation"
                 accept=".svg,.png,.jpg,.jpeg,.gif"
                 hidden
+              />
+              <small
+                style="color: red; display: none"
+                id="error-img-busStation"
+              >
+                Ảnh không được để trống
+              </small>
+              <img
+                class="imgPreview"
+                id="imgPreviewBusStation"
+                src=""
+                alt="imgPreview"
               />
             </div>
           </div>
           <div class="modal-footer">
             <button id="btn-close" data-bs-dismiss="modal">Close</button>
-            <button id="btn-create-trademark">Create</button>
+            <button class="bg-primary" id="btn-create-busStation">
+              Create
+            </button>
           </div>
         </div>
       </div>
@@ -267,36 +229,30 @@
           </div>
           <div class="modal-body my-form">
             <div class="item">
-              <label>Tên nhà xe</label>
-              <input
-                type="text"
-                name="name"
-                id="name"
-                placeholder="Nhập tên nhà xe"
-              />
+              <label>Tên bến xe</label>
+              <input type="text" name="name" id="nameUpdate" />
+              <small id="error-name-Update">Tên không được để trống</small>
             </div>
 
             <div class="item">
-              <label>Địa chỉ nhà xe</label>
-              <input
-                type="text"
-                name="addresss"
-                id="addresss"
-                placeholder="Nhập địa chỉ nhà xe"
-              />
+              <label>Địa chỉ bến xe</label>
+              <input type="text" name="addresss" id="addresssUpdate" />
+              <small id="error-address-Update">
+                Địa chỉ không được để trống
+              </small>
             </div>
 
             <div class="item">
-              <label>Mô tả nhà xe</label>
-              <textarea
-                name="description"
-                id="descriptionTrademark"
-                placeholder="Nhập mô tả nhà xe"
-              ></textarea>
+              <label>Mô tả bến xe</label>
+              <textarea name="description" id="descriptionUpdate"></textarea>
+              <small id="error-describe-Update">
+                Mô tả không được để trống
+              </small>
             </div>
 
+            <!-- image -->
             <div class="upload-area">
-              <label for="banner-upload">
+              <label for="imgUpdate">
                 <img src="../assets/icons/upload-file.png" alt="upload" />
 
                 <p>Click to upload</p>
@@ -304,15 +260,24 @@
 
               <input
                 type="file"
-                id="banner-upload"
+                id="imgUpdate"
                 accept=".svg,.png,.jpg,.jpeg,.gif"
                 hidden
+              />
+              <small style="color: red; display: none" id="error-img-Update">
+                Ảnh không được để trống
+              </small>
+              <img
+                class="imgPreview"
+                id="imgPreviewUpdate"
+                src=""
+                alt="imgPreview"
               />
             </div>
           </div>
           <div class="modal-footer">
-            <button id="btn-close" data-bs-dismiss="modal">Close</button>
-            <button id="btn-edit-busStation">Save</button>
+            <button id="btn-close-edit" data-bs-dismiss="modal">Close</button>
+            <button class="bg-primary" id="btn-edit-busStation">Save</button>
           </div>
         </div>
       </div>
@@ -323,5 +288,11 @@
       integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq"
       crossorigin="anonymous"
     ></script>
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/toastify-js"
+    ></script>
+
+    <script src="../js/buStation-manage.js"></script>
   </body>
 </html>
