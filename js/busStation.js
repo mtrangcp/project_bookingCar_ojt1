@@ -58,4 +58,3 @@ totalItem.forEach(item => {
         window.location.href = "../pages/article.html";
     })
 })
-

@@ -31,6 +31,14 @@ document.querySelector(".login").addEventListener("click", function (e) {
         return;
     }
 
+
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+    const user = users.find(u => u.email === email && u.password === password);
+
+    // Lấy danh sách tài khoản từ localStorage
+    const accounts = JSON.parse(localStorage.getItem("account")) || [];
+
+
     const foundUser = accounts.find(account => account.email === email && account.password === password);
 
     if (foundUser) {
@@ -61,3 +69,5 @@ document.querySelector(".login").addEventListener("click", function (e) {
         });
     }
 });
+
+
