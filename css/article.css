@@ -458,6 +458,92 @@ footer .contact .about-us a {
     .img-name{
         text-align: center;
     }
+
+    footer {
+      padding: 30px 20px;
+      height: auto;
+    }
+  
+  
+  
+    footer .info-coach {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+  
+    footer .info-coach .info-1,
+    footer .info-coach .info-2 {
+      width: 48%;
+      margin-bottom: 20px;
+    }
+  
+    footer .info-coach .info-1 {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 16px;
+    }
+  
+    footer .contact {
+      width: 100%; /* full width, để nằm riêng một hàng */
+    }
+  
+    footer .info-coach .info-1 {
+      flex-direction: column;
+    }
+  
+    footer .info-coach .info-1 .news,
+    footer .info-coach .info-1 .roads,
+    footer .info-coach .info-1 .limousine,
+    footer .info-coach .info-2 .bus-station {
+      width: 100%;
+      padding: 10px 0;
+    }
+  
+    footer .contact .about-us {
+      width: 50%; 
+    }
+  
+    .limousine {
+    padding-left: 0 !important; 
+  }
+  
+  footer .info-coach .info-1 .news,
+  footer .info-coach .info-1 .roads,
+  footer .info-coach .info-1 .limousine {
+    height: 100px;
+  }
+  
+    .list-title-coach {
+      flex-direction: column;
+    }
+  
+    .coach a {
+      padding-left: 0 !important;
+    }
+  
+    .about-us p,
+    .about-us .p-1,
+    .about-us .p-2 {
+      padding-left: 0 !important;
+    }
+  
+    .about-us img {
+      margin-left: 0 !important;
+    }
+  
+    footer .footer-bottom {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+    }
+  
+    footer .footer-bottom .certification {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
   }
 
   @media screen and (min-width: 991px) and (max-width: 1279px) {
