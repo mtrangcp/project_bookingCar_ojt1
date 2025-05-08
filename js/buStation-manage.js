@@ -28,9 +28,9 @@ let qtyEnd = document.querySelector("#qtyEnd");
 let qtyTotal = document.querySelector("#qtyTotal");
 
 // edit
-let currIndexUpdate = null;
+let currIndex = null;
 
-renderListBusstation();
+renderListBusstation(busStationArray);
 
 const modalCreate = document.querySelector("#createBusStation");
 modalCreate.addEventListener("show.bs.modal", function () {
@@ -101,10 +101,11 @@ btnAddBusStation.addEventListener("click", function () {
               "busStationArray",
               JSON.stringify(busStationArray)
             );
-            renderListBusstation();
+            totalRecord = busStationArray.length;
+            renderListBusstation(busStationArray);
             document.querySelector("#btn-close").click();
 
-            console.log("Thêm thành công!");
+            showSuccessToast("Thêm thành công!");
           };
           reader.readAsDataURL(file);
         } else {
@@ -121,13 +122,13 @@ btnAddBusStation.addEventListener("click", function () {
   }
 });
 
-function renderListBusstation() {
+function renderListBusstation(array) {
   let listBusStation = document.querySelector("#listData");
   listBusStation.innerHTML = "";
 
   const start = (currPage - 1) * totalPerPage;
   const end = totalPerPage * currPage;
-  const result = busStationArray.slice(start, end);
+  const result = array.slice(start, end);
 
   qtyStart.textContent = start + 1;
   qtyEnd.textContent = Math.min(end, totalRecord);
@@ -155,7 +156,10 @@ function renderListBusstation() {
                   data-bs-target="#editTrademark"
                   onclick="openModalUpdate(${index})"
                 ></i>
-                <i class="fa-solid fa-trash"></i>
+                <i class="fa-solid fa-trash"
+                  data-bs-toggle="modal"
+                  data-bs-target="#delBusStation"
+                  onclick="openModalDel(${index})"></i>
               </td>
             </tr>
         `;
@@ -167,6 +171,7 @@ function renderListBusstation() {
 
 function renderPages() {
   btnPerPages.innerHTML = "";
+  busStationArray = JSON.parse(localStorage.getItem("busStationArray"));
   totalRecord = busStationArray.length;
   totalPages = Math.ceil(totalRecord / totalPerPage);
 
@@ -181,15 +186,11 @@ function renderPages() {
 
     btnElement.addEventListener("click", function () {
       currPage = i;
-      // renderPages();
-      renderListBusstation();
+      renderListBusstation(busStationArray);
     });
 
     btnPerPages.appendChild(btnElement);
   }
-
-  console.log("currPage: ", currPage);
-
   btnPre.disabled = currPage === 1;
   btnPre.classList.toggle("disabled", currPage === 1);
 
@@ -200,20 +201,20 @@ function renderPages() {
 btnPre.addEventListener("click", function () {
   if (currPage > 1) {
     currPage--;
-    renderListBusstation();
+    renderListBusstation(busStationArray);
   }
 });
 
 btnNext.addEventListener("click", function () {
   if (currPage < totalPages) {
     currPage++;
-    renderListBusstation();
+    renderListBusstation(busStationArray);
   }
 });
 
 // edit
 function openModalUpdate(index) {
-  currIndexUpdate = index;
+  currIndex = index;
   let btnUpdate = document.querySelector("#btn-edit-busStation");
   let nameUpdate = document.querySelector("#nameUpdate");
   let addresssUpdate = document.querySelector("#addresssUpdate");
@@ -227,7 +228,7 @@ function openModalUpdate(index) {
 
   busStationArray = JSON.parse(localStorage.getItem("busStationArray"));
 
-  const station = busStationArray[currIndexUpdate];
+  const station = busStationArray[currIndex];
   nameUpdate.value = station.name;
   addresssUpdate.value = station.address;
   descriptionUpdate.value = station.description;
@@ -279,15 +280,16 @@ function openModalUpdate(index) {
                 image: e.target.result,
               };
 
-              busStationArray[currIndexUpdate] = newObj;
+              busStationArray[currIndex] = newObj;
               localStorage.setItem(
                 "busStationArray",
                 JSON.stringify(busStationArray)
               );
-              renderListBusstation();
+              totalRecord = busStationArray.length;
+              renderListBusstation(busStationArray);
               document.querySelector("#btn-close-edit").click();
 
-              console.log("Sửa thành công!");
+              showSuccessToast("Sửa thành công!");
             };
             reader.readAsDataURL(file);
           } else {
@@ -304,6 +306,29 @@ function openModalUpdate(index) {
     }
   });
 }
+
+// del
+function openModalDel(index) {
+  currIndex = index;
+  let questionConfirm = document.querySelector("#questionConfirm");
+
+  let station = busStationArray[currIndex];
+  questionConfirm.textContent = `Are you sure delete ${station.name}?`;
+}
+
+const btnConfirmDelete = document.querySelector("#btnConfirmDelete");
+btnConfirmDelete.addEventListener("click", function () {
+  if (currIndex !== null) {
+    busStationArray.splice(currIndex, 1);
+    localStorage.setItem("busStationArray", JSON.stringify(busStationArray));
+    totalRecord = busStationArray.length;
+
+    renderListBusstation(busStationArray);
+    document.querySelector("#btnCloseModalDel").click();
+    showSuccessToast("Xóa thành công!");
+    currIndex = null;
+  }
+});
 
 const imgUpdate = document.querySelector("#imgUpdate");
 imgUpdate.addEventListener("change", function () {
@@ -368,4 +393,32 @@ function showCustomToast(message) {
       });
     }
   }, 100);
+}
+
+function showSuccessToast(message) {
+  const toastContent = document.createElement("div");
+  toastContent.innerHTML = `
+          <div style="display: flex; align-items: center;  margin-top: 10px;">
+            <img src="../assets/icons/check_circle.png" width="24" height="24" style="margin-right: 8px;">
+            <span>${message}</span>
+          </div>
+        `;
+
+  Toastify({
+    node: toastContent,
+    duration: 3000,
+    close: true,
+    gravity: "top",
+    position: "left",
+    backgroundColor: "#E5FFF0",
+    style: {
+      fontSize: "14px",
+      fontWeight: "400",
+      color: "#000",
+      textAlign: "center",
+      lineHeight: "100%",
+      borderRadius: "10px",
+      padding: "16px 16px 18px 16px",
+    },
+  }).showToast();
 }

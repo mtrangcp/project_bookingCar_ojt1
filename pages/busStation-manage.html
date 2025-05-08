@@ -196,6 +196,7 @@
               />
             </div>
           </div>
+
           <div class="modal-footer">
             <button id="btn-close" data-bs-dismiss="modal">Close</button>
             <button class="bg-primary" id="btn-create-busStation">
@@ -278,6 +279,41 @@
           <div class="modal-footer">
             <button id="btn-close-edit" data-bs-dismiss="modal">Close</button>
             <button class="bg-primary" id="btn-edit-busStation">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal del  Bus Station -->
+    <div class="modal fade" id="delBusStation" tabindex="-1">
+      <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header popular">
+            <img
+              src="../assets/icons/icon-confirm-close.png"
+              alt="icon-confirm"
+            />
+
+            <p class="question" id="questionConfirm">Are you sure?</p>
+            <p class="remind">You won't be able to revert this!</p>
+
+            <div class="d-flex justify-content-center list-btn">
+              <button
+                id="btnConfirmDelete"
+                type="button"
+                class="btn my-btn-create"
+              >
+                Yes, close it!
+              </button>
+              <button
+                id="btnCloseModalDel"
+                type="button"
+                class="btn my-btn-close"
+                data-bs-dismiss="modal"
+              >
+                Cancel
+              </button>
+            </div>
           </div>
         </div>
       </div>
