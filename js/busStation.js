@@ -51,7 +51,8 @@ if (currentPage < totalPages) {
 const listCoach = document.querySelector(".list-coach");
 const items = document.querySelectorAll(".list-coach .item");
 
-const totalItem = document.querySelectorAll(".item");
+
+
 console.log(totalItem);
 totalItem.forEach(item => {
     item.addEventListener("click", function(){
