@@ -6,7 +6,7 @@ const accountLocals = JSON.parse(localStorage.getItem("account")) || [];
 const registerButton = document.querySelector(".register");
 registerButton.addEventListener("click", function (event) {
   event.preventDefault();
-  if (!username.value && !email.value && !password.value && password.value != confirmPassword.value) {
+  if (!username.value || !email.value || !password.value || password.value != confirmPassword.value) {
     Swal.fire({
       icon: "error",
       title: "Oops...",
@@ -32,6 +32,14 @@ registerButton.addEventListener("click", function (event) {
         };
         accountLocals.push(newAccount);
         localStorage.setItem("account", JSON.stringify(accountLocals));
+        setTimeout(() => {
+            Swal.fire({
+              icon: "success",
+              title: "Đăng kí thành công",
+            }).then(() => {
+              window.location.replace("../pages/login.html");
+            });
+          }, 500);
       }
     } else {
       const newAccount = {
@@ -42,13 +50,13 @@ registerButton.addEventListener("click", function (event) {
       accountLocals.push(newAccount);
       localStorage.setItem("account", JSON.stringify(accountLocals));
       setTimeout(() => {
-          Swal.fire({
-            icon: "success",
-            title: "Đăng kí thành công",
-          });
-      },200).then(() => {
-        window.location.href = "../pages/login.html"
-      });
+        Swal.fire({
+          icon: "success",
+          title: "Đăng kí thành công",
+        }).then(() => {
+          window.location.replace("../pages/login.html");
+        });
+      }, 500);
     }
   }
 });
