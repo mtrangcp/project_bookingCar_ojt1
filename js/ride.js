@@ -1,3 +1,22 @@
+<<<<<<< HEAD
+document.querySelectorAll('.sidebar a').forEach(link => {
+    link.addEventListener('click', (event) => {
+        event.preventDefault();
+
+        Swal.fire({
+            title: 'Chuyển trang!',
+            text: `Bạn đã chọn: ${link.textContent}`,
+            icon: 'info',
+            confirmButtonText: 'Tiếp tục'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Chỉ thực hiện điều hướng sau khi người dùng bấm "Tiếp tục"
+                window.location.href = '../pages/passenger.html'; 
+            }
+        });
+    });
+});
+=======
 const carLocals = JSON.parse(localStorage.getItem("car")) || [
   {
     busId: "BX-001",
@@ -141,3 +160,4 @@ function render() {
   });
 }
 render();
+>>>>>>> 8341a41ecbb105c4db150d923d74ca11477de5e2

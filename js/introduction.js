@@ -21,3 +21,7 @@ document.querySelector('.submit-button').addEventListener('click', function () {
         confirmButtonText: "Đóng"
     });
 });
+function toggleMenu() {
+    const menu = document.getElementById('sideMenu');
+    menu.classList.toggle('open');
+}
