@@ -1,3 +1,6 @@
+
+const totalItem = document.querySelectorAll(".item-1");
+
 const itemsPerPage = 8;
 const coachItems = Array.from(document.querySelectorAll(".list-coach .item"));
 const pageButtons = document.querySelectorAll(".list-btn button");
