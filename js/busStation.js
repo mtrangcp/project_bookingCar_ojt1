@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 const itemsPerPage = 8;
 const coachItems = Array.from(document.querySelectorAll(".list-coach .item"));
 const pageButtons = document.querySelectorAll(".list-btn button");
@@ -48,8 +47,7 @@ if (currentPage < totalPages) {
 
 const listCoach = document.querySelector(".list-coach");
 const items = document.querySelectorAll(".list-coach .item");
-showPage(1);
-=======
+
 const totalItem = document.querySelectorAll(".item");
 console.log(totalItem);
 totalItem.forEach(item => {
@@ -57,4 +55,4 @@ totalItem.forEach(item => {
         window.location.href = "../pages/article.html";
     })
 })
->>>>>>> 8341a41ecbb105c4db150d923d74ca11477de5e2
+
