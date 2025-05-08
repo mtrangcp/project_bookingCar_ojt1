@@ -44,7 +44,7 @@ document.querySelector(".login").addEventListener("click", function (e) {
         }
 
         setTimeout(() => {
-        
+            window.location.href = "interface.html";
         }, 1000);
     } else {
         message.textContent = "Sai email hoặc mật khẩu!";

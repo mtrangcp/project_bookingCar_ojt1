@@ -469,8 +469,6 @@ footer .contact .about-us a {
       margin-right: -50px;
     }
   
-  
-  
     footer .info-coach {
       flex-direction: row;
       flex-wrap: wrap;
@@ -485,11 +483,11 @@ footer .contact .about-us a {
   
 
     footer .info-coach .info-1 {
-      gap: 16px;
+      gap: 150px;
     }
   
     footer .contact {
-      width: 100%; /* full width, để nằm riêng một hàng */
+      width: 100%; 
     }
   
     footer .info-coach .info-1 {

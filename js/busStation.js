@@ -1,4 +1,4 @@
-const totalItem = document.querySelectorAll(".item");
+const totalItem = document.querySelectorAll(".item-1");
 console.log(totalItem);
 totalItem.forEach(item => {
     item.addEventListener("click", function(){
