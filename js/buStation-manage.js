@@ -28,7 +28,7 @@ let qtyEnd = document.querySelector("#qtyEnd");
 let qtyTotal = document.querySelector("#qtyTotal");
 
 // edit
-let currIndexUpdate = null;
+let currIndex = null;
 
 renderListBusstation();
 
@@ -104,7 +104,7 @@ btnAddBusStation.addEventListener("click", function () {
             renderListBusstation();
             document.querySelector("#btn-close").click();
 
-            console.log("Thêm thành công!");
+            showSuccessToast("Thêm thành công!");
           };
           reader.readAsDataURL(file);
         } else {
@@ -155,7 +155,10 @@ function renderListBusstation() {
                   data-bs-target="#editTrademark"
                   onclick="openModalUpdate(${index})"
                 ></i>
-                <i class="fa-solid fa-trash"></i>
+                <i class="fa-solid fa-trash"
+                  data-bs-toggle="modal"
+                  data-bs-target="#delBusStation"
+                  onclick="openModalDel(${index})"></i>
               </td>
             </tr>
         `;
@@ -213,7 +216,7 @@ btnNext.addEventListener("click", function () {
 
 // edit
 function openModalUpdate(index) {
-  currIndexUpdate = index;
+  currIndex = index;
   let btnUpdate = document.querySelector("#btn-edit-busStation");
   let nameUpdate = document.querySelector("#nameUpdate");
   let addresssUpdate = document.querySelector("#addresssUpdate");
@@ -227,7 +230,7 @@ function openModalUpdate(index) {
 
   busStationArray = JSON.parse(localStorage.getItem("busStationArray"));
 
-  const station = busStationArray[currIndexUpdate];
+  const station = busStationArray[currIndex];
   nameUpdate.value = station.name;
   addresssUpdate.value = station.address;
   descriptionUpdate.value = station.description;
@@ -279,7 +282,7 @@ function openModalUpdate(index) {
                 image: e.target.result,
               };
 
-              busStationArray[currIndexUpdate] = newObj;
+              busStationArray[currIndex] = newObj;
               localStorage.setItem(
                 "busStationArray",
                 JSON.stringify(busStationArray)
@@ -287,7 +290,7 @@ function openModalUpdate(index) {
               renderListBusstation();
               document.querySelector("#btn-close-edit").click();
 
-              console.log("Sửa thành công!");
+              showSuccessToast("Sửa thành công!");
             };
             reader.readAsDataURL(file);
           } else {
@@ -302,6 +305,26 @@ function openModalUpdate(index) {
     } else {
       showCustomToast("Tên không được để trống!");
     }
+  });
+}
+
+// del
+function openModalDel(index) {
+  currIndex = index;
+  let questionConfirm = document.querySelector("#questionConfirm");
+  let btnConfirmDelete = document.querySelector("#btnConfirmDelete");
+
+  let station = busStationArray[currIndex];
+  questionConfirm.textContent = `Are you sure delete ${station.name}?`;
+
+  btnConfirmDelete.addEventListener("click", function () {
+    busStationArray = JSON.parse(localStorage.getItem("busStationArray"));
+    busStationArray.splice(currIndex, 1);
+    localStorage.setItem("busStationArray", JSON.stringify(busStationArray));
+    renderListBusstation();
+    document.querySelector("#btnCloseModalDel").click();
+
+    showSuccessToast("Xóa thành công!");
   });
 }
 
@@ -368,4 +391,32 @@ function showCustomToast(message) {
       });
     }
   }, 100);
+}
+
+function showSuccessToast(message) {
+  const toastContent = document.createElement("div");
+  toastContent.innerHTML = `
+          <div style="display: flex; align-items: center;  margin-top: 10px;">
+            <img src="../assets/icons/check_circle.png" width="24" height="24" style="margin-right: 8px;">
+            <span>${message}</span>
+          </div>
+        `;
+
+  Toastify({
+    node: toastContent,
+    duration: 3000,
+    close: true,
+    gravity: "top",
+    position: "left",
+    backgroundColor: "#E5FFF0",
+    style: {
+      fontSize: "14px",
+      fontWeight: "400",
+      color: "#000",
+      textAlign: "center",
+      lineHeight: "100%",
+      borderRadius: "10px",
+      padding: "16px 16px 18px 16px",
+    },
+  }).showToast();
 }
