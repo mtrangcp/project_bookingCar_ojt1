@@ -423,6 +423,10 @@ footer .contact .about-us a {
 }
 
   @media (max-width: 1024px) {
+    .container{
+      width: 90%;
+    }
+
     .phone-number{
         margin-left: -152px;
     }
@@ -461,7 +465,8 @@ footer .contact .about-us a {
 
     footer {
       padding: 30px 20px;
-      height: auto;
+      height: 1500px;
+      margin-right: -50px;
     }
   
   
@@ -478,9 +483,8 @@ footer .contact .about-us a {
       margin-bottom: 20px;
     }
   
+
     footer .info-coach .info-1 {
-      flex-direction: row;
-      justify-content: space-between;
       gap: 16px;
     }
   
