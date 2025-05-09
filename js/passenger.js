@@ -115,10 +115,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       });
     });
-  
-    addButton.addEventListener('click', () => {
+    addButton.addEventListener("click", () => {
       Swal.fire({
-        title: 'Thêm khách hàng mới',
+        title: "Thêm khách hàng mới",
         html: `
           <input id="customer-name" class="swal2-input" placeholder="Tên khách hàng">
           <input id="customer-phone" class="swal2-input" placeholder="Số điện thoại">
@@ -130,36 +129,36 @@ document.addEventListener('DOMContentLoaded', () => {
             <option value="Chưa thanh toán">Chưa thanh toán</option>
           </select>
         `,
-        confirmButtonText: 'Thêm',
+        confirmButtonText: "Thêm",
         showCancelButton: true,
         preConfirm: () => {
-          const name = document.getElementById('customer-name').value.trim();
-          const phone = document.getElementById('customer-phone').value.trim();
-          const ticket = document.getElementById('ticket-code').value.trim();
-          const route = document.getElementById('route').value.trim();
-          const date = document.getElementById('travel-date').value;
-          const status = document.getElementById('status').value;
-  
+          const name = document.getElementById("customer-name").value.trim();
+          const phone = document.getElementById("customer-phone").value.trim();
+          const ticket = document.getElementById("ticket-code").value.trim();
+          const route = document.getElementById("route").value.trim();
+          const date = document.getElementById("travel-date").value;
+          const status = document.getElementById("status").value;
+    
           if (!name || !phone || !ticket || !route || !date) {
-            Swal.showValidationMessage('Vui lòng điền đầy đủ thông tin!');
+            Swal.showValidationMessage("Vui lòng điền đầy đủ thông tin!");
           }
-  
+    
           return { name, phone, ticket, route, date, status };
         }
-      }).then(result => {
+      }).then((result) => {
         if (result.isConfirmed) {
-          const newPassenger = {
-            id: passengers.length + 1,
-            ...result.value
-          };
-          passengers.push(newPassenger);
+          passengers.unshift(result.value);
+          passengers.forEach((item, index) => {
+            item.id = index + 1; 
+          });
+    
           saveToLocalStorage();
           renderTable();
-          Swal.fire('Thành công!', 'Khách hàng mới đã được thêm.', 'success');
+          Swal.fire("Thành công!", "Khách hàng mới đã được thêm vào đầu danh sách và STT đã được cập nhật.", "success");
         }
       });
     });
-  
+    
     function attachEditDeleteEvents() {
       document.querySelectorAll('.action-btn.edit').forEach(button => {
         button.addEventListener('click', (event) => {
