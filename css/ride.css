@@ -48,8 +48,8 @@ body {
 }
 
 .container {
-  max-width: 800px;
-  margin: auto;
+  width: 75%;
+ margin-left: 290px;
   background: #fff;
   padding: 20px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);

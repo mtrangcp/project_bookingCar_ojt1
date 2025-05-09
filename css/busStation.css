@@ -122,6 +122,21 @@ nav .menu {
 }
 
 
+nav .menu .item1 {
+  border-radius: 7px;
+  padding: 0 10.5px;
+  width: fit-content;
+}
+nav .menu .item1 a {
+  text-decoration: none;
+  color: #1190d4;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 41px;
+  letter-spacing: 0.28px;
+  text-transform: uppercase;
+}
+
 nav .menu .search {
   border-radius: 5px;
   border: 1px solid rgba(0, 0, 0, 0.05);
@@ -133,6 +148,7 @@ nav .menu .search img {
   width: 16.37px;
   height: 16px;
 }
+
 
 nav .menu-bar {
   display: none;

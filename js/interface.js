@@ -27,6 +27,8 @@ const component = document.querySelector("#component");
 const background = document.querySelector(".overlay");
 const menu = document.querySelector(".menu");
 let currentPosition = 0;
+
+
 backListButton.addEventListener("click", function () {
   currentPosition -= 290;
   track.style.transition = "transform 0.45s linear";

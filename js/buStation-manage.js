@@ -19,7 +19,7 @@ let btnPre = document.querySelector("#btnPre");
 let btnNext = document.querySelector("#btnNext");
 
 let currPage = 1;
-let totalPerPage = 3;
+let totalPerPage = 5;
 let totalRecord = busStationArray.length;
 let totalPages = Math.ceil(totalRecord / totalPerPage);
 
@@ -30,7 +30,58 @@ let qtyTotal = document.querySelector("#qtyTotal");
 // edit
 let currIndex = null;
 
+//search, sort
+let searchStation = document.querySelector("#searchStation");
+let nameSortSelect = document.querySelector("#nameSortSelect");
+let addressSortSelect = document.querySelector("#addressSortSelect");
+let resultSortArr = busStationArray;
+
 renderListBusstation(busStationArray);
+
+searchStation.addEventListener("input", function () {
+  applyFilterAndSort();
+});
+
+nameSortSelect.addEventListener("change", function () {
+  applyFilterAndSort();
+});
+
+addressSortSelect.addEventListener("change", function () {
+  applyFilterAndSort();
+});
+
+function applyFilterAndSort() {
+  const keyword = searchStation.value.trim().toLowerCase();
+  const nameSort = nameSortSelect.value;
+  const addressSort = addressSortSelect.value;
+
+  resultSortArr = busStationArray.filter((item) =>
+    item.name.toLowerCase().includes(keyword)
+  );
+
+  if (nameSort !== "all") {
+    resultSortArr.sort((a, b) => {
+      const nameA = a.name.toLowerCase();
+      const nameB = b.name.toLowerCase();
+      return nameSort === "asc"
+        ? nameA.localeCompare(nameB)
+        : nameB.localeCompare(nameA);
+    });
+  } else if (addressSort !== "all") {
+    resultSortArr.sort((a, b) => {
+      const addressA = a.address.toLowerCase();
+      const addressB = b.address.toLowerCase();
+      return addressSort === "asc"
+        ? addressA.localeCompare(addressB)
+        : addressB.localeCompare(addressA);
+    });
+  }
+
+  currPage = 1;
+  totalRecord = resultSortArr.length;
+  totalPages = Math.ceil(totalRecord / totalPerPage);
+  renderListBusstation(resultSortArr);
+}
 
 const modalCreate = document.querySelector("#createBusStation");
 modalCreate.addEventListener("show.bs.modal", function () {
