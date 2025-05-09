@@ -65,7 +65,7 @@ document.querySelector(".login").addEventListener("click", function (e) {
 });
 function checkIfUserLogin(){
     const login = JSON.parse(localStorage.getItem("currentUser")) || [];
-    if(login.length == 0){
+    if(login.length != 0){
         window.history.back();
     }
 }
