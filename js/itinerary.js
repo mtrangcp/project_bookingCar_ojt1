@@ -31,3 +31,4 @@ document.querySelectorAll(".btn-view").forEach((link) => {
     });
   });
 });
+
