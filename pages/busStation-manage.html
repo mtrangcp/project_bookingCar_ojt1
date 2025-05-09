@@ -56,15 +56,23 @@
       <div class="search">
         <div class="input">
           <img src="../assets/icons/sdmin-search.png" alt="search" />
-          <input type="text" placeholder="Search trademark..." />
+          <input
+            id="searchTradeMark"
+            type="text"
+            placeholder="Search trademark..."
+          />
         </div>
 
-        <select name="name" id="">
-          <option value="all">all name</option>
+        <select name="filterName" id="nameSortSelect">
+          <option value="all">All name</option>
+          <option value="asc">A -> Z</option>
+          <option value="desc">Z -> A</option>
         </select>
 
-        <select name="name" id="">
-          <option value="all">all address</option>
+        <select name="filterAddress" id="addressSortSelect">
+          <option value="all">All address</option>
+          <option value="asc">A -> Z</option>
+          <option value="desc">Z -> A</option>
         </select>
       </div>
 
@@ -86,7 +94,7 @@
         </div>
 
         <div class="btn-group">
-          <p>
+          <p id="showResult">
             Showing <span class="qtyRecord" id="qtyStart">1</span> to
             <span class="qtyRecord" id="qtyEnd">3</span> of
             <span class="qtyRecord" id="qtyTotal"> 50</span> entries
