@@ -15,6 +15,11 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    />
   </head>
   <body>
     <aside>
@@ -24,11 +29,6 @@
       </div>
 
       <div class="menu">
-        <div class="item">
-          <img src="../assets/icons/dashboard.svg" alt="dashboard" />
-          <a href="#">Dashboard</a>
-        </div>
-
         <div class="item active">
           <img src="../assets/icons/dashboard.svg" alt="dashboard" />
           <a href="coach-manage.html">Quản lý nhà xe</a>
@@ -37,11 +37,6 @@
         <div class="item">
           <img src="../assets/icons/dashboard.svg" alt="dashboard" />
           <a href="busStation-manage.html">Quản lý bến xe</a>
-        </div>
-
-        <div class="item">
-          <img src="../assets/icons/dashboard.svg" alt="dashboard" />
-          <a href="#">Quản lý vé</a>
         </div>
       </div>
     </aside>
@@ -61,15 +56,23 @@
       <div class="search">
         <div class="input">
           <img src="../assets/icons/sdmin-search.png" alt="search" />
-          <input type="text" placeholder="Search trademark..." />
+          <input
+            id="searchTradeMark"
+            type="text"
+            placeholder="Search trademark..."
+          />
         </div>
 
-        <select name="name" id="">
-          <option value="all">all name</option>
+        <select name="filterName" id="nameSortSelect">
+          <option value="all">All name</option>
+          <option value="asc">A -> Z</option>
+          <option value="desc">Z -> A</option>
         </select>
 
-        <select name="name" id="">
-          <option value="all">all address</option>
+        <select name="filterAddress" id="addressSortSelect">
+          <option value="all">All address</option>
+          <option value="asc">A -> Z</option>
+          <option value="desc">Z -> A</option>
         </select>
       </div>
 
@@ -86,7 +89,7 @@
                 <th style="flex: 1" scope="col">Hành động</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody id="listData">
               <tr>
                 <th scope="row">1</th>
                 <td>
@@ -143,20 +146,22 @@
         </div>
 
         <div class="btn-group">
-          <p>Showing 1 to 3 of 50 entries</p>
+          <p id="showResult">
+            Showing <span class="qtyRecord" id="qtyStart">1</span> to
+            <span class="qtyRecord" id="qtyEnd">3</span> of
+            <span class="qtyRecord" id="qtyTotal"> 50</span> entries
+          </p>
 
-          <div class="list-btn">
-            <button>Previous</button>
-            <button>1</button>
-            <button>2</button>
-            <button>3</button>
-            <button>Next</button>
+          <div class="listButton">
+            <button id="btnPre">Previous</button>
+            <div id="listBtnPage"></div>
+            <button id="btnNext">Next</button>
           </div>
         </div>
       </div>
     </main>
 
-    <!-- Modal createTrademark -->
+    <!-- Modal Add Trademark -->
     <div
       class="modal fade"
       id="createTrademark"
