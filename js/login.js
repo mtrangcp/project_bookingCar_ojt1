@@ -1,10 +1,4 @@
-let accounts = [
-    {
-        email: "xuanvinhle@gmail.com",
-        password: "123456",
-    }
-];
-
+// Khi người dùng bấm nút Đăng nhập
 window.addEventListener("load", function () {
     const savedEmail = localStorage.getItem("rememberedEmail");
     const savedPassword = localStorage.getItem("rememberedPassword");
@@ -69,5 +63,11 @@ document.querySelector(".login").addEventListener("click", function (e) {
         });
     }
 });
-
+function checkIfUserLogin(){
+    const login = JSON.parse(localStorage.getItem("currentUser")) || [];
+    if(login.length == 0){
+        window.history.back();
+    }
+}
+    checkIfUserLogin();
 

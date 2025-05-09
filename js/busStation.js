@@ -47,10 +47,16 @@ if (currentPage < totalPages) {
 
 const listCoach = document.querySelector(".list-coach");
 showPage(1);
-const totalItem = document.querySelectorAll(".item");
-console.log(totalItem);
-totalItem.forEach(item => {
+const busItem = document.querySelectorAll(".list-coach .item");
+const busStationImage = document.querySelectorAll(".list-coach .item img");
+const busStationName = document.querySelectorAll(".list-coach .item .title-coach");
+busItem.forEach((item, index) => {
     item.addEventListener("click", function(){
+        const currentBusStation = {
+            busUrl: busStationImage[index].src,
+            busName: busStationName[index].innerHTML,
+        };
+        localStorage.setItem("currentBusStation",JSON.stringify(currentBusStation));
         window.location.href = "../pages/article.html";
     })
 })
