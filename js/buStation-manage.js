@@ -19,7 +19,7 @@ let btnPre = document.querySelector("#btnPre");
 let btnNext = document.querySelector("#btnNext");
 
 let currPage = 1;
-let totalPerPage = 3;
+let totalPerPage = 5;
 let totalRecord = busStationArray.length;
 let totalPages = Math.ceil(totalRecord / totalPerPage);
 
@@ -30,7 +30,58 @@ let qtyTotal = document.querySelector("#qtyTotal");
 // edit
 let currIndex = null;
 
+//search, sort
+let searchStation = document.querySelector("#searchStation");
+let nameSortSelect = document.querySelector("#nameSortSelect");
+let addressSortSelect = document.querySelector("#addressSortSelect");
+let resultSortArr = busStationArray;
+
 renderListBusstation(busStationArray);
+
+searchStation.addEventListener("input", function () {
+  applyFilterAndSort();
+});
+
+nameSortSelect.addEventListener("change", function () {
+  applyFilterAndSort();
+});
+
+addressSortSelect.addEventListener("change", function () {
+  applyFilterAndSort();
+});
+
+function applyFilterAndSort() {
+  const keyword = searchStation.value.trim().toLowerCase();
+  const nameSort = nameSortSelect.value;
+  const addressSort = addressSortSelect.value;
+
+  resultSortArr = busStationArray.filter((item) =>
+    item.name.toLowerCase().includes(keyword)
+  );
+
+  if (nameSort !== "all") {
+    resultSortArr.sort((a, b) => {
+      const nameA = a.name.toLowerCase();
+      const nameB = b.name.toLowerCase();
+      return nameSort === "asc"
+        ? nameA.localeCompare(nameB)
+        : nameB.localeCompare(nameA);
+    });
+  } else if (addressSort !== "all") {
+    resultSortArr.sort((a, b) => {
+      const addressA = a.address.toLowerCase();
+      const addressB = b.address.toLowerCase();
+      return addressSort === "asc"
+        ? addressA.localeCompare(addressB)
+        : addressB.localeCompare(addressA);
+    });
+  }
+
+  currPage = 1;
+  totalRecord = resultSortArr.length;
+  totalPages = Math.ceil(totalRecord / totalPerPage);
+  renderListBusstation(resultSortArr);
+}
 
 const modalCreate = document.querySelector("#createBusStation");
 modalCreate.addEventListener("show.bs.modal", function () {
@@ -83,39 +134,52 @@ imgInput.addEventListener("change", function () {
 
 btnAddBusStation.addEventListener("click", function () {
   if (nameInput.value.trim()) {
-    if (addressInput.value.trim()) {
-      if (describeInput.value.trim()) {
-        if (imgInput.files.length > 0) {
-          const file = imgInput.files[0];
-          const reader = new FileReader();
-          reader.onload = function (e) {
-            let newObj = {
-              name: nameInput.value.trim(),
-              address: addressInput.value.trim(),
-              description: describeInput.value.trim(),
-              image: e.target.result,
+    busStationArray = JSON.parse(localStorage.getItem("busStationArray")) || [];
+
+    nameArr = busStationArray.map((item) => item.name);
+    let check = false;
+    nameArr.forEach((element) => {
+      if (element === nameInput.value.trim()) {
+        check = true;
+      }
+    });
+    if (!check) {
+      if (addressInput.value.trim()) {
+        if (describeInput.value.trim()) {
+          if (imgInput.files.length > 0) {
+            const file = imgInput.files[0];
+            const reader = new FileReader();
+            reader.onload = function (e) {
+              let newObj = {
+                name: nameInput.value.trim(),
+                address: addressInput.value.trim(),
+                description: describeInput.value.trim(),
+                image: e.target.result,
+              };
+
+              busStationArray.push(newObj);
+              localStorage.setItem(
+                "busStationArray",
+                JSON.stringify(busStationArray)
+              );
+              totalRecord = busStationArray.length;
+              renderListBusstation(busStationArray);
+              document.querySelector("#btn-close").click();
+
+              showSuccessToast("Thêm thành công!");
             };
-
-            busStationArray.push(newObj);
-            localStorage.setItem(
-              "busStationArray",
-              JSON.stringify(busStationArray)
-            );
-            totalRecord = busStationArray.length;
-            renderListBusstation(busStationArray);
-            document.querySelector("#btn-close").click();
-
-            showSuccessToast("Thêm thành công!");
-          };
-          reader.readAsDataURL(file);
+            reader.readAsDataURL(file);
+          } else {
+            showCustomToast("Hình ảnh chưa được upload!");
+          }
         } else {
-          showCustomToast("Hình ảnh chưa được upload!");
+          showCustomToast("Mô tả không được để trống!");
         }
       } else {
-        showCustomToast("Mô tả không được để trống!");
+        showCustomToast("Địa chỉ không được để trống!");
       }
     } else {
-      showCustomToast("Địa chỉ không được để trống!");
+      showCustomToast("Tên không được trùng!");
     }
   } else {
     showCustomToast("Tên không được để trống!");
@@ -130,7 +194,7 @@ function renderListBusstation(array) {
   const end = totalPerPage * currPage;
   const result = array.slice(start, end);
 
-  qtyStart.textContent = start + 1;
+  qtyStart.textContent = busStationArray.length === 0 ? 0 : start + 1;
   qtyEnd.textContent = Math.min(end, totalRecord);
   qtyTotal.textContent = totalRecord;
 
@@ -171,7 +235,7 @@ function renderListBusstation(array) {
 
 function renderPages() {
   btnPerPages.innerHTML = "";
-  busStationArray = JSON.parse(localStorage.getItem("busStationArray"));
+  busStationArray = JSON.parse(localStorage.getItem("busStationArray")) || [];
   totalRecord = busStationArray.length;
   totalPages = Math.ceil(totalRecord / totalPerPage);
 

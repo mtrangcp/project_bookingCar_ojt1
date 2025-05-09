@@ -9,48 +9,6 @@
   <body>
     <div class="container">
       <div class="overlay"></div>
-      <div class="menu">
-        <div class="search">
-          <input type="text" placeholder="Tìm kiếm" />
-          <img
-            src="../assets/icons/search-normal.png"
-            width="16px"
-            height="16px"
-          />
-        </div>
-        <div class="pagination">
-          <span
-            ><a class="mobileLink" href="../pages/interface.html"
-              >Trang chủ</a
-            ></span
-          >
-          <span
-            ><a class="mobileLink" href="../pages/introduction.html"
-              >Giới thiệu</a
-            ></span
-          >
-          <span
-            ><a class="mobileLink" href="../pages/coach.html"
-              >Thông tin nhà xe</a
-            ></span
-          >
-          <span
-            ><a class="mobileLink" href="../pages/busStation.html"
-              >Bến xe</a
-            ></span
-          >
-          <span
-            ><a class="mobileLink" href="../pages/routes.html"
-              >Tuyến đường</a
-            ></span
-          >
-          <span
-            ><a class="mobileLink" href="../pages/ticker-check.html"
-              >Kiểm tra vé</a
-            ></span
-          >
-        </div>
-      </div>
       <header>
         <div class="header">
           <div class="left">
@@ -89,6 +47,12 @@
               </button>
             </li>
           </ul>
+          <div class="user-menu">
+            <img src="../assets/images/img.png " alt="Avatar" class="avatar" />
+            <div class="dropdown">
+              <a href="#" id="logout-link">Log out</a>
+            </div>
+          </div>
         </nav>
       </header>
       <div class="brand">
@@ -355,20 +319,66 @@
           <div class="leftPic">
             <div class="danang">
               <img
-                src="../assets/images/danang.png"
+                src="../assets/images/vungtau.png"
                 width="320px"
-                height="175px"
-              />
-            </div>
-            <div class="phanthiet">
-              <img
-                src="../assets/images/phanthiet.png"
-                width="320px"
-                height="175px"
+                height="360px"
               />
             </div>
           </div>
-        </div>
+          <div class="secondRow">
+            <div class="leftPic">
+              <div class="dalat">
+                <img
+                  src="../assets/images/dalat.png"
+                  width="320px"
+                  height="175px"
+                />
+              </div>
+              <div class="quynhon">
+                <img
+                  src="../assets/images/quynhon.png"
+                  width="320px"
+                  height="175px"
+                />
+              </div>
+            </div>
+            <div class="rightPic">
+              <div class="hanoi">
+                <img
+                  src="../assets/images/hanoi.png"
+                  width="825px"
+                  height="360px"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="thirdRow">
+            <div class="rightPic">
+              <div class="nhatrang">
+                <img
+                  src="../assets/images/nhatrang.png"
+                  width="825px"
+                  height="360px"
+                />
+              </div>
+            </div>
+            <div class="leftPic">
+              <div class="danang">
+                <img
+                  src="../assets/images/danang.png"
+                  width="320px"
+                  height="175px"
+                />
+              </div>
+              <div class="phanthiet">
+                <img
+                  src="../assets/images/phanthiet.png"
+                  width="320px"
+                  height="175px"
+                />
+              </div>
+            </div>
+          </div>
       </div>
       <div class="content-header">
         <span class="contentHeader">Bến Xe Phổ Biến</span>
@@ -624,7 +634,7 @@
         </div>
       </div>
     </footer>
-
     <script src="../js/interface.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   </body>
 </html>
