@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const filters = document.querySelectorAll('.booking-controls select');
     const addButton = document.querySelector('.btn-add');
     const pagination = document.querySelector('.pagination');
-    const rowsPerPage = 2;
+    const rowsPerPage = 5;
     let currentPage = 1;
   
     let passengers = JSON.parse(localStorage.getItem('passengers')) || [
