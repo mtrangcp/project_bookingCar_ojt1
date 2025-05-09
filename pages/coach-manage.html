@@ -188,32 +188,39 @@
               <input
                 type="text"
                 name="name"
-                id="name"
+                id="add-name-trademark"
                 placeholder="Nhập tên nhà xe"
               />
+              <small id="error-name-trademark">Tên không được để trống</small>
             </div>
 
             <div class="item">
               <label>Địa chỉ nhà xe</label>
               <input
                 type="text"
-                name="addresss"
-                id="addresss"
+                name="address"
+                id="add-address-trademark"
                 placeholder="Nhập địa chỉ nhà xe"
               />
+              <small id="error-address-trademark">
+                Địa chỉ không được để trống
+              </small>
             </div>
 
             <div class="item">
               <label>Mô tả nhà xe</label>
               <textarea
                 name="description"
-                id="descriptionTrademark"
+                id="add-describe-trademark"
                 placeholder="Nhập mô tả nhà xe"
               ></textarea>
+              <small id="error-describe-trademark">
+                Mô tả không được để trống
+              </small>
             </div>
 
             <div class="upload-area">
-              <label for="banner-upload">
+              <label for="add-img-trademark">
                 <img src="../assets/icons/upload-file.png" alt="upload" />
 
                 <p>Click to upload</p>
@@ -221,9 +228,18 @@
 
               <input
                 type="file"
-                id="banner-upload"
+                id="add-img-trademark"
                 accept=".svg,.png,.jpg,.jpeg,.gif"
                 hidden
+              />
+              <small style="color: red; display: none" id="error-img-trademark">
+                Ảnh không được để trống
+              </small>
+              <img
+                class="imgPreview"
+                id="imgPreviewtrademark"
+                src=""
+                alt="imgPreview"
               />
             </div>
           </div>
@@ -247,7 +263,7 @@
         <div class="modal-content">
           <div class="modal-header">
             <h1 class="modal-title fs-5" id="exampleModalLabel">
-              edit Trademark
+              Edit Trademark
             </h1>
             <button
               type="button"
@@ -259,35 +275,29 @@
           <div class="modal-body my-form">
             <div class="item">
               <label>Tên nhà xe</label>
-              <input
-                type="text"
-                name="name"
-                id="name"
-                placeholder="Nhập tên nhà xe"
-              />
+              <input type="text" name="name" id="nameUpdate" />
+              <small id="error-name-Update">Tên không được để trống</small>
             </div>
 
             <div class="item">
-              <label>Địa chỉ nhà xe</label>
-              <input
-                type="text"
-                name="addresss"
-                id="addresss"
-                placeholder="Nhập địa chỉ nhà xe"
-              />
+              <label>Địa chỉ bến xe</label>
+              <input type="text" name="address" id="addressUpdate" />
+              <small id="error-address-Update">
+                Địa chỉ không được để trống
+              </small>
             </div>
 
             <div class="item">
-              <label>Mô tả nhà xe</label>
-              <textarea
-                name="description"
-                id="descriptionTrademark"
-                placeholder="Nhập mô tả nhà xe"
-              ></textarea>
+              <label>Mô tả bến xe</label>
+              <textarea name="description" id="descriptionUpdate"></textarea>
+              <small id="error-describe-Update">
+                Mô tả không được để trống
+              </small>
             </div>
 
+            <!-- image -->
             <div class="upload-area">
-              <label for="banner-upload">
+              <label for="imgUpdate">
                 <img src="../assets/icons/upload-file.png" alt="upload" />
 
                 <p>Click to upload</p>
@@ -295,15 +305,59 @@
 
               <input
                 type="file"
-                id="banner-upload"
+                id="imgUpdate"
                 accept=".svg,.png,.jpg,.jpeg,.gif"
                 hidden
+              />
+              <small style="color: red; display: none" id="error-img-Update">
+                Ảnh không được để trống
+              </small>
+              <img
+                class="imgPreview"
+                id="imgPreviewUpdate"
+                src=""
+                alt="imgPreview"
               />
             </div>
           </div>
           <div class="modal-footer">
-            <button id="btn-close" data-bs-dismiss="modal">Close</button>
-            <button id="btn-edit-trademark">Save</button>
+            <button id="btn-close-edit" data-bs-dismiss="modal">Close</button>
+            <button class="bg-primary" id="btn-edit-trademark">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal del  Bus Station -->
+    <div class="modal fade" id="delTrademark" tabindex="-1">
+      <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header popular">
+            <img
+              src="../assets/icons/icon-confirm-close.png"
+              alt="icon-confirm"
+            />
+
+            <p class="question" id="questionConfirm">Are you sure?</p>
+            <p class="remind">You won't be able to revert this!</p>
+
+            <div class="d-flex justify-content-center list-btn">
+              <button
+                id="btnConfirmDelete"
+                type="button"
+                class="btn my-btn-create"
+              >
+                Yes, close it!
+              </button>
+              <button
+                id="btnCloseModalDel"
+                type="button"
+                class="btn my-btn-close"
+                data-bs-dismiss="modal"
+              >
+                Cancel
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -314,5 +368,12 @@
       integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq"
       crossorigin="anonymous"
     ></script>
+
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/toastify-js"
+    ></script>
+
+    <script src="../js/coach-manage.js"></script>
   </body>
 </html>
