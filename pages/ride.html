@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý Chuyến Xe</title>
+    <link rel="stylesheet" href="../css/ride.css" />
+  </head>
+  <body>
+    <div class="sidebar">
+      <h2>BusAdmin</h2>
+      <ul>
+        <li><a href="../pages/admin.html">Tổng quan</a></li>
+        <li><a href="../pages/passenger.html">Hành khách</a></li>
+        <li><a style="color: blue" href="../pages/ride.html">Chuyến xe</a></li>
+        <li><a href="../pages/ticker-booking.html">Đơn đặt vé</a></li>
+        <li><a href="../pages/Itinerary.html">Lịch trình xe</a></li>
+        <li><a href="../pages/revenue.html">Doanh thu</a></li>
+        <li><a href="../pages/coach-manage.html">Nhà xe </a></li>
+        <li><a href="../pages/busStation-manage.html">Bến xe </a></li>
+      </ul>
+    </div>
+    <div class="container">
+      <h1>Danh sách Chuyến Xe</h1>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Mã Chuyến</th>
+            <th>Điểm Đi</th>
+            <th>Điểm Đến</th>
+            <th>Thời Gian</th>
+            <th>Trạng Thái</th>
+            <th style="text-align: center">Thao tác</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <script src="../js/ride.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </body>
+</html>
