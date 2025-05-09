@@ -23,19 +23,24 @@ let totalPerPage = 5;
 let totalRecord = busStationArray.length;
 let totalPages = Math.ceil(totalRecord / totalPerPage);
 
-let qtyStart, qtyEnd, qtyTotal;
+let qtyStart = document.querySelector("#qtyStart");
+let qtyEnd = document.querySelector("#qtyEnd");
+let qtyTotal = document.querySelector("#qtyTotal");
 
 // edit
 let currIndex = null;
 
 //search, sort
-let searchTradeMark = document.querySelector("#searchTradeMark");
-let showResult = document.querySelector("#showResult");
+let searchStation = document.querySelector("#searchStation");
 let nameSortSelect = document.querySelector("#nameSortSelect");
 let addressSortSelect = document.querySelector("#addressSortSelect");
 let resultSortArr = busStationArray;
 
 renderListBusstation(busStationArray);
+
+searchStation.addEventListener("input", function () {
+  applyFilterAndSort();
+});
 
 nameSortSelect.addEventListener("change", function () {
   applyFilterAndSort();
@@ -46,7 +51,7 @@ addressSortSelect.addEventListener("change", function () {
 });
 
 function applyFilterAndSort() {
-  const keyword = searchTradeMark.value.trim().toLowerCase();
+  const keyword = searchStation.value.trim().toLowerCase();
   const nameSort = nameSortSelect.value;
   const addressSort = addressSortSelect.value;
 
@@ -189,11 +194,9 @@ function renderListBusstation(array) {
   const end = totalPerPage * currPage;
   const result = array.slice(start, end);
 
-  qtyStart = busStationArray.length === 0 ? 0 : start + 1;
-  qtyEnd = Math.min(end, totalRecord);
-  qtyTotal = totalRecord;
-
-  showResult.textContent = `Showing ${qtyStart} to ${qtyEnd} of ${qtyTotal} entries`;
+  qtyStart.textContent = busStationArray.length === 0 ? 0 : start + 1;
+  qtyEnd.textContent = Math.min(end, totalRecord);
+  qtyTotal.textContent = totalRecord;
 
   listBusStation.innerHTML = result
     .map((item, index) => {
