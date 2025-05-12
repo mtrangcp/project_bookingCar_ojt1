@@ -9,7 +9,12 @@ body {
   margin: 0;
   box-sizing: border-box;
 }
-
+.active{
+  display: flex !important;
+}
+.activeForBlockElement{
+  display: block !important;
+}
 /* header */
 .header {
   background-color: #1295db;
