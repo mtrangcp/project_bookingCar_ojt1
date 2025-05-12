@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <td>${car.busId}</td>
         <td>${car.start}</td>
         <td>${car.end}</td>
-        <td style="text-align: center;">${car.time}</td>
+        <td>${car.time}</td>
         <td class="status">${car.status}</td>
         <td class="option">
           <button class="action-btn edit">✏️</button>

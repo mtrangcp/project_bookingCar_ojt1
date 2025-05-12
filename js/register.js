@@ -2,7 +2,8 @@ const username = document.querySelector("#fullname");
 const email = document.querySelector("#email");
 const password = document.querySelector("#password");
 const confirmPassword = document.querySelector("#confirm_password");
-const accountLocals = JSON.parse(localStorage.getItem("account")) || [];
+const accountLocals = JSON.parse(localStorage.getItem("account")) || [{username: "admin", email: "admin@example.com", password: "admin123", role: "admin"}];
+localStorage.setItem("account", JSON.stringify(accountLocals));
 const registerButton = document.querySelector(".register");
 
 registerButton.addEventListener("click", function (event) {
@@ -42,6 +43,7 @@ registerButton.addEventListener("click", function (event) {
           username: username.value,
           email: email.value,
           password: password.value,
+          role: "user",
         };
         accountLocals.push(newAccount);
         localStorage.setItem("account", JSON.stringify(accountLocals));
@@ -59,6 +61,7 @@ registerButton.addEventListener("click", function (event) {
         username: username.value,
         email: email.value,
         password: password.value,
+        role: "user",
       };
       accountLocals.push(newAccount);
       localStorage.setItem("account", JSON.stringify(accountLocals));
@@ -73,3 +76,10 @@ registerButton.addEventListener("click", function (event) {
     }
   }
 });
+function checkIfUserLogin() {
+  const login = JSON.parse(localStorage.getItem("currentUser")) || [];
+  if (login.length != 0) {
+    window.history.back();
+  }
+}
+checkIfUserLogin();
