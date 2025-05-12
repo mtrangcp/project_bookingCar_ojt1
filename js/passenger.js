@@ -31,7 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function saveToLocalStorage() {
       localStorage.setItem('passengers', JSON.stringify(passengers));
     }
-  ];
 
   function saveToLocalStorage() {
     localStorage.setItem('passengers', JSON.stringify(passengers));
