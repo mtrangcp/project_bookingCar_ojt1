@@ -1,20 +1,23 @@
-const bottom = document.querySelectorAll(".bottom");
-const img = document.querySelectorAll(".img");
-const busAvailable = document.querySelectorAll(".busAvailable");
-const busImage = document.querySelectorAll(".imageOfBus");
-const cancelPrice = document.querySelectorAll(".cancelPrice");
-const cancelPeriod = document.querySelectorAll(".cancel");
+// const bottom = document.querySelectorAll(".bottom");
+// const img = document.querySelectorAll(".img");
+// const busAvailable = document.querySelectorAll(".busAvailable");
+// const busImage = document.querySelectorAll(".imageOfBus");
+// const cancelPrice = document.querySelectorAll(".cancelPrice");
+// const cancelPeriod = document.querySelectorAll(".cancel");
 let indexForShow = 0;
 const bookingArray = JSON.parse(localStorage.getItem("itineraries")) || [];
 const list = document.querySelector(".rightBoard");
+console.log(
+  bookingArray[0].departureTime[0] + bookingArray[0].departureTime[1]
+);
 
-function render(){
-    list.textContent = "";
-    bookingArray.forEach((item, index) => {
-        const eachItem = document.createElement("div");
-        eachItem.classList.add("busAvailable");
-        eachItem.setAttribute(`data-id`, index);
-        eachItem.innerHTML = `
+function render() {
+  list.textContent = "";
+  bookingArray.forEach((item, index) => {
+    const eachItem = document.createElement("div");
+    eachItem.classList.add("busAvailable");
+    eachItem.setAttribute(`data-id`, index);
+    eachItem.innerHTML = `
             <div class="slot">
               <div class="leftSide">
                 <img
@@ -31,14 +34,21 @@ function render(){
                   <span id="description">Limousine 9 chỗ</span>
                   <br />
                   <div class="align" id="timePeriod">
-                    <span id="timeStart">${bookingArray[index].departureTime}</span>
+                    <span id="timeStart">${
+                      bookingArray[index].departureTime
+                    }</span>
                     <span id="timeEstimate"
-                      >&ensp;1h30'<br /><img
+                      >&ensp;${
+                        bookingArray[index].arrivalTime -
+                        bookingArray[index].departureTime
+                      }'<br /><img
                         src="../assets/icons/from-to2.png.png"
                         width="43px"
                         height="16px"
                     /></span>
-                    <span id="timeArrived">${bookingArray[index].arrivalTime}</span>
+                    <span id="timeArrived">${
+                      bookingArray[index].arrivalTime
+                    }</span>
                   </div>
                   <div class="align">
                     <span id="startPlace">${bookingArray[index].start}</span>
@@ -100,39 +110,65 @@ function render(){
                 </span>
               </div>
             </div>
-        `
-        list.appendChild(eachItem);
-    })
+        `;
+    eachItem.addEventListener("click", function () {    
+      eachItem.querySelector(".bottom").classList.toggle("active");
+      eachItem.querySelector(".cancelPrice").classList.remove("choosing");
+      eachItem.querySelector(".imageOfBus").classList.remove("choosing");
+      eachItem
+        .querySelector(".cancelPeriod")
+        .classList.remove("activeForBlockElement");
+      eachItem.querySelector(".img").classList.remove("active");
+    });
+    eachItem.querySelector(".cancelPrice").addEventListener("click", function (e) {
+      e.stopPropagation();
+      eachItem.querySelector(".cancelPrice").classList.toggle("choosing");
+      eachItem.querySelector(".imageOfBus").classList.remove("choosing");
+      eachItem.querySelector(".img").classList.remove("active");
+      eachItem.querySelector(".cancel").classList.toggle("activeForBlockElement");
+    });
+    eachItem.querySelector(".imageOfBus").addEventListener("click", function (e) {
+      e.stopPropagation();
+      eachItem.querySelector(".cancelPrice").classList.remove("choosing");
+      eachItem.querySelector(".imageOfBus").classList.toggle("choosing");
+      eachItem.querySelector(".img").classList.toggle("active");
+      eachItem.querySelector(".cancel").classList.remove("activeForBlockElement");
+    });
+    list.appendChild(eachItem);
+  });
 }
 render();
-busAvailable.forEach(item => {
-    item.addEventListener("click", function(){
-        indexForShow = item.getAttribute("data-id");
-        bottom[indexForShow].classList.toggle("active");
-        cancelPrice[indexForShow].classList.remove("choosing");
-        busImage[indexForShow].classList.remove("choosing");
-        cancelPeriod[indexForShow].classList.remove("activeForBlockElement");
-        img[indexForShow].classList.remove("active");
-    })
-});
+// busAvailable.forEach((item) => {
+//   item.addEventListener("click", function () {
+//     indexForShow = item.getAttribute("data-id");
+//     bottom[indexForShow].classList.toggle("active");
+//     cancelPrice[indexForShow].classList.remove("choosing");
+//     busImage[indexForShow].classList.remove("choosing");
+//     cancelPeriod[indexForShow].classList.remove("activeForBlockElement");
+//     img[indexForShow].classList.remove("active");
+//   });
+// });
 
-busImage.forEach(bus => {
-    bus.addEventListener("click", function(e){
-        e.stopPropagation();
-        busImage[indexForShow].classList.toggle("choosing");
-        cancelPrice[indexForShow].classList.remove("choosing");
-        img[indexForShow].classList.toggle("active");
-        cancelPeriod[indexForShow].classList.remove("activeForBlockElement");
-    })
-})
+// busImage.forEach((bus) => {
+//   bus.addEventListener("click", function (e) {
+//     e.stopPropagation();
+//     eachItem.querySelector(".cancelPrice").classList.remove("choosing");
+//     eachItem.querySelector("#busImage").classList.toggle("choosing");
+//     eachItem
+//       .querySelector(".cancelPeriod")
+//       .classList.remove("activeForBlockElement");
+//     eachItem.querySelector(".img").classList.toggle("active");
+//   });
+// });
 
-cancelPrice.forEach(price => {
-    price.addEventListener("click", function(e){
-        e.stopPropagation();
-        busImage[indexForShow].classList.remove("choosing");
-        cancelPrice[indexForShow].classList.toggle("choosing");
-        img[indexForShow].classList.remove("active");
-        cancelPeriod[indexForShow].classList.toggle("activeForBlockElement");      
-    })
-})
-
+// cancelPrice.forEach((price) => {
+//   price.addEventListener("click", function (e) {
+//     e.stopPropagation();
+//     eachItem.querySelector(".cancelPrice").classList.toggle("choosing");
+//     eachItem.querySelector("#busImage").classList.remove("choosing");
+//     eachItem
+//       .querySelector(".cancelPeriod")
+//       .classList.toggle("activeForBlockElement");
+//     eachItem.querySelector(".img").classList.remove("active");
+//   });
+// });
