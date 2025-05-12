@@ -132,8 +132,22 @@ header {
   position: absolute;
   width: 32px;
   height: 32px;
-  bottom: -15px;
+  margin-left: 20px;
 }
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 50px; 
+    background: white;
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+.dropdown.active {
+    display: block;
+}
+
 
 .user-menu {
   position: relative;
