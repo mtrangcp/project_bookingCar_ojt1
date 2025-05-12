@@ -20,7 +20,7 @@ busAvailable.forEach(item => {
 busImage.forEach(bus => {
     bus.addEventListener("click", function(e){
         e.stopPropagation();
-        busImage[indexForShow].classList.add("choosing");
+        busImage[indexForShow].classList.toggle("choosing");
         cancelPrice[indexForShow].classList.remove("choosing");
         img[indexForShow].classList.toggle("active");
         cancelPeriod[indexForShow].classList.remove("activeForBlockElement");
@@ -31,7 +31,7 @@ cancelPrice.forEach(price => {
     price.addEventListener("click", function(e){
         e.stopPropagation();
         busImage[indexForShow].classList.remove("choosing");
-        cancelPrice[indexForShow].classList.add("choosing");
+        cancelPrice[indexForShow].classList.toggle("choosing");
         img[indexForShow].classList.remove("active");
         cancelPeriod[indexForShow].classList.toggle("activeForBlockElement");      
     })
