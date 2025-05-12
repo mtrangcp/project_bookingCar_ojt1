@@ -73,7 +73,7 @@
         cancelButtonText: 'Hủy'
     }).then((result) => {
         if (result.isConfirmed) {
-            localStorage.removeItem('userData'); // Xóa thông tin đăng nhập nếu có
+            localStorage.removeItem('currentUser'); // Xóa thông tin đăng nhập nếu có
 
             Swal.fire({
                 title: 'Đã đăng xuất!',

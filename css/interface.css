@@ -133,6 +133,7 @@ header {
   width: 32px;
   height: 32px;
   margin-left: 20px;
+  bottom: -15px;
 }
 
 .dropdown {
@@ -166,10 +167,6 @@ header {
   padding: 10px;
 }
 
-.user-menu:hover .dropdown {
-  display: block;
-}
-
 .dropdown p {
   margin: 5px 0;
   font-size: 14px;
@@ -185,7 +182,7 @@ header {
 }
 
 .dropdown a:hover {
-  text-decoration: underline;
+  transition: all 0.3s linear;
 }
 
 .modal {
