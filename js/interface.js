@@ -197,3 +197,43 @@ background.addEventListener("click", function(){
 bookingWeb.addEventListener("click", function(){
   window.location.replace("../pages/booking.html");
 })
+document.getElementById('logout-link').addEventListener('click', (event) => {
+    event.preventDefault(); // Ngăn chặn hành vi mặc định của liên kết
+
+    Swal.fire({
+        title: 'Bạn có chắc chắn muốn đăng xuất?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Đăng xuất',
+        cancelButtonText: 'Hủy'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            localStorage.removeItem('userData'); // Xóa thông tin đăng nhập
+
+            Swal.fire({
+                title: 'Đã đăng xuất!',
+                text: 'Bạn sẽ được chuyển đến trang đăng nhập.',
+                icon: 'success',
+                timer: 2000,
+                showConfirmButton: false
+            });
+
+            setTimeout(() => {
+                window.location.replace('../pages/login.html'); 
+            }, 2000);
+        }
+    });
+});
+document.querySelector('.avatar').addEventListener('click', () => {
+    const dropdown = document.querySelector('.dropdown');
+    dropdown.classList.toggle('active'); 
+});
+
+document.addEventListener('click', (event) => {
+    const avatar = document.querySelector('.avatar');
+    const dropdown = document.querySelector('.dropdown');
+
+    if (!avatar.contains(event.target) && !dropdown.contains(event.target)) {
+        dropdown.classList.remove('active'); 
+    }
+});
