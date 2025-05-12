@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <td><span class="badge ${passenger.status === 'Đã thanh toán' ? 'paid' : 'unpaid'}">${passenger.status}</span></td>
             <td>
               <button class="action-btn edit" data-id="${passenger.id}">✏️</button>
-              <button class="action-btn delete" data-id="${passenger.id}">🗑️</button>
+              <button class="action-btn block" data-id="${passenger.id}">${passenger.blocked ? '🔓' : '🔒'}</button>
             </td>
           </tr>
         `;
@@ -64,9 +64,28 @@ document.addEventListener('DOMContentLoaded', () => {
       });
   
       renderPagination();
-      attachEditDeleteEvents();
+     attachBlockEvents();
     }
   
+function attachBlockEvents() {
+        document.querySelectorAll('.action-btn.block').forEach(button => {
+            button.addEventListener('click', (event) => {
+                const id = parseInt(event.target.getAttribute('data-id'));
+                const passenger = passengers.find(p => p.id === id);
+
+                passenger.blocked = !passenger.blocked;
+
+                saveToLocalStorage();
+                renderTable();
+                Swal.fire(
+                    'Thành công!',
+                    `Khách hàng ${passenger.blocked ? 'đã bị khóa' : 'đã được mở khóa'}.`,
+                    'success'
+                );
+            });
+        });
+    }
+
     function renderPagination() {
       pagination.innerHTML = '';
       const totalPages = Math.ceil(passengers.length / rowsPerPage);

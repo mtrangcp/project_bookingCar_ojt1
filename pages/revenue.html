@@ -6,6 +6,7 @@
     <title>Quản lý Doanh Thu - BusAdmin</title>
     <link rel="stylesheet" href="../css/revenue.css" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   </head>
   <body>
     <div class="container">
@@ -33,6 +34,7 @@
               <th>Ngày</th>
               <th>Doanh Thu (VND)</th>
               <th>Số Vé Bán Ra</th>
+              <th>Hành Động</th>
             </tr>
           </thead>
           <tbody>
@@ -40,23 +42,35 @@
               <td>05/05/2025</td>
               <td>12,500,000</td>
               <td>120 vé</td>
+              <td>
+                <button class="btn-edit">Sửa</button>
+                <button class="btn-delete">Xóa</button>
+              </td>
             </tr>
             <tr>
               <td>04/05/2025</td>
               <td>10,200,000</td>
               <td>98 vé</td>
+              <td>
+                <button class="btn-edit">Sửa</button>
+                <button class="btn-delete">Xóa</button>
+              </td>
             </tr>
             <tr>
               <td>03/05/2025</td>
               <td>15,800,000</td>
               <td>135 vé</td>
+              <td>
+                <button class="btn-edit">Sửa</button>
+                <button class="btn-delete">Xóa</button>
+              </td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
 
-    <script>
+    <script src="../js/revenue.js">
       // Dữ liệu biểu đồ doanh thu
       const ctx = document.getElementById("revenueChart").getContext("2d");
       const revenueChart = new Chart(ctx, {
