@@ -5,6 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Quản lý Đơn Đặt Vé - BusAdmin</title>
     <link rel="stylesheet" href="../css/tiker-booking.css" />
+    <style>
+      .btn-add {
+        padding: 8px 12px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        margin-bottom: 10px;
+        cursor: pointer;
+      }
+
+      .btn-view,
+      .btn-edit,
+      .btn-delete {
+        margin: 0 4px;
+        padding: 4px 8px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      .btn-view {
+        background-color: #17a2b8;
+        color: white;
+      }
+
+      .btn-edit {
+        background-color: #ffc107;
+        color: black;
+      }
+
+      .btn-delete {
+        background-color: #dc3545;
+        color: white;
+      }
+
+      .confirmed {
+        color: green;
+        font-weight: bold;
+      }
+
+      .pending {
+        color: orange;
+        font-weight: bold;
+      }
+
+      .canceled {
+        color: red;
+        font-weight: bold;
+      }
+    </style>
   </head>
   <body>
     <div class="container">
@@ -26,9 +77,14 @@
           <li><a href="../pages/busStation-manage.html">Bến xe </a></li>
         </ul>
       </div>
+
+      <!-- Main Content -->
       <div class="main-content">
         <h1>Danh sách Đơn Đặt Vé</h1>
-        <table>
+
+        <!-- Nút thêm đơn sẽ được thêm bằng JS -->
+
+        <table class="ticket-table">
           <thead>
             <tr>
               <th>Mã Đơn</th>
@@ -40,35 +96,13 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>DK-101</td>
-              <td>Nguyễn Văn A</td>
-              <td>12</td>
-              <td>BX-001</td>
-              <td class="confirmed">Xác nhận</td>
-              <td><button class="btn-view">Xem chi tiết</button></td>
-            </tr>
-            <tr>
-              <td>DK-102</td>
-              <td>Trần Thị B</td>
-              <td>8</td>
-              <td>BX-003</td>
-              <td class="pending">Đang xử lý</td>
-              <td><button class="btn-view">Xem chi tiết</button></td>
-            </tr>
-            <tr>
-              <td>DK-103</td>
-              <td>Lê Văn C</td>
-              <td>5</td>
-              <td>BX-007</td>
-              <td class="canceled">Hủy bỏ</td>
-              <td><button class="btn-view">Xem chi tiết</button></td>
-            </tr>
+            <!-- Dữ liệu sẽ được render bằng JavaScript -->
           </tbody>
         </table>
       </div>
     </div>
-    <script src="../js/ticket-booking.js"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../js/ticket-booking.js"></script>
   </body>
 </html>

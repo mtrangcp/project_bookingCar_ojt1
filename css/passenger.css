@@ -176,5 +176,10 @@ body {
     cursor: not-allowed;
     background-color: #f5f5f5;
   }
-  
- 
+  .blocked-row {
+    opacity: 0.5;
+}
+.action-btn.edit:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
