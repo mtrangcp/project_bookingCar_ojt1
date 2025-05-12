@@ -1,143 +1,157 @@
-const carLocals = JSON.parse(localStorage.getItem("car")) || [
-  {
-    busId: "BX-001",
-    start: "Hà Nội",
-    end: "Hải Phòng",
-    time: "08:00",
-    status: "Đang chạy",
-  },
+document.addEventListener("DOMContentLoaded", () => {
+  const table = document.querySelector(".table tbody");
+  const addButton = document.querySelector(".btn-add");
 
-  {
-    busId: "BX-002",
-    start: "Hà Nội",
-    end: "Đà Nẵng",
-    time: "10:00",
-    status: "Chờ khởi hành",
-  },
+  let carLocals = JSON.parse(localStorage.getItem("car")) || [
+    {
+      busId: "BX-001",
+      start: "Hà Nội",
+      end: "Hải Phòng",
+      time: "08:00",
+      status: "Đang chạy",
+    },
+    {
+      busId: "BX-002",
+      start: "Hà Nội",
+      end: "Đà Nẵng",
+      time: "10:00",
+      status: "Chờ khởi hành",
+    },
+    {
+      busId: "BX-003",
+      start: "Vĩnh Phúc",
+      end: "TP-HCM",
+      time: "09:00",
+      status: "Đã hoàn thành",
+    },
+  ];
 
-  {
-    busId: "BX-003",
-    start: "Vĩnh Phúc",
-    end: "TP-HCM",
-    time: "09:00",
-    status: "Đã hoàn thành",
-  },
-];
-const busStatus = document.querySelectorAll(".status");
-busStatus.forEach((bus) => {
-  if (bus.textContent == "Đang chạy") {
-    bus.classList.add("ongoing");
-  } else if (bus.textContent == "Chờ khởi hành") {
-    bus.classList.add("waiting");
-  } else if (bus.textContent == "Đã hoàn thành") {
-    bus.classList.add("finish");
+  function saveToLocalStorage() {
+    localStorage.setItem("car", JSON.stringify(carLocals));
   }
-});
-document.querySelectorAll(".btn-view").forEach((link) => {
-  link.addEventListener("click", (event) => {
-    event.preventDefault();
-    const busId = link
-      .closest("tr")
-      .querySelector("td:nth-child(1)").textContent;
-    const start = link
-      .closest("tr")
-      .querySelector("td:nth-child(2)").textContent;
-    const arrival = link
-      .closest("tr")
-      .querySelector("td:nth-child(3)").textContent;
-    const timeStart = link
-      .closest("tr")
-      .querySelector("td:nth-child(4)").textContent;
-    const status = link
-      .closest("tr")
-      .querySelector("td:nth-child(5)").textContent;
-    Swal.fire({
-      title: "Chi tiết hành khách",
-      html: `<strong>Mã chuyến xe:</strong> ${busId}<br>
-                 <strong>Điểm khởi hành:</strong> ${start}<br>
-                 <strong>Điểm đến:</strong> ${arrival}<br>
-                 <strong>Thời gian:</strong> ${timeStart}<br>
-                 <strong>Trạng thái:</strong> ${status}`,
-      icon: "info",
-      confirmButtonText: "Đóng",
-    });
-  });
-});
-const table = document.querySelector(".table tbody");
-function render() {
-  table.textContent = "";
-  carLocals.forEach((car, index) => {
-    const row = document.createElement("tr");
-    row.innerHTML = `
+
+  function render() {
+    table.textContent = "";
+    carLocals.forEach((car, index) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
         <td>${car.busId}</td>
         <td>${car.start}</td>
         <td>${car.end}</td>
-        <td style="text-align: center;">${car.time}</td>
+        <td>${car.time}</td>
         <td class="status">${car.status}</td>
         <td class="option">
-        <button class="action-btn edit">✏️</button>
-        <button class="action-btn delete">🗑️</button>
-        <button class="btn-view">Xem chi tiết</button>
+          <button class="action-btn edit">✏️</button>
+          <button class="action-btn delete">🗑️</button>
+          <button class="btn-view">Xem chi tiết</button>
         </td>
-        `;
-    row
-      .querySelector(".edit")
-      .addEventListener("click", function () {        
+      `;
+      table.appendChild(row);
+
+      // Xoá chuyến xe
+      row.querySelector(".delete").addEventListener("click", () => {
         Swal.fire({
-          title: "Sửa chuyến xe",
-          html: `
-              <input id="busId" class="swal2-input" placeholder="Mã chuyến xe" value="${car.busId}">
-              <input id="start" class="swal2-input" placeholder="Điểm đi" value="${car.start}">
-              <input id="end" class="swal2-input" placeholder="Điểm đến" value="${car.end}">
-              <input id="time" class="swal2-input" placeholder="Thời gian" value="${car.time}">
-              <select id="status" class="swal2-input">
-                    <option value="Đang chạy">Đang chạy</option>
-                    <option value="Chờ khởi hành">Chờ khởi hành</option>
-                    <option value="Đã hoàn thành">Đã hoàn thành</option>
-              </select>
-            `,
-          confirmButtonText: "Sửa",
+          title: "Bạn có chắc muốn xoá?",
+          icon: "warning",
           showCancelButton: true,
-          preConfirm: () => {
-            const busId = document.getElementById("busId").value.trim();
-            const start = document
-              .getElementById("start")
-              .value.trim();
-            const end = document.getElementById("end").value.trim();
-            const time = document.getElementById("time").value.trim();
-            const status = document.getElementById("status").value;
-
-            if (!busId || !start || !end|| !time || !status) {
-              Swal.showValidationMessage("Vui lòng điền đầy đủ thông tin!");
-            }
-
-            return { busId, start, end, time, status };
-          },
+          confirmButtonText: "Xoá",
         }).then((result) => {
-          if (result.isConfirmed){
-            Object.assign(carLocals[index], result.value);
+          if (result.isConfirmed) {
+            carLocals.splice(index, 1);
             render();
-            Swal.fire("Thành công!", "Thông tin chuyến xe đã được sửa.", "success");
+            Swal.fire("Đã xoá!", "Chuyến xe đã bị xoá.", "success");
           }
         });
       });
-      row.querySelector('.delete').addEventListener('click', (event) => {
-          Swal.fire({
-            title: 'Xóa chuyến xe',
-            text: `Bạn có chắc chắn muốn xóa ${car.busId}?`,
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonText: 'Xóa',
-            cancelButtonText: 'Hủy'
-          }).then(result => {
-            if (result.isConfirmed) {
-              carLocals.splice(index, 1);
-              render();
-              Swal.fire('Thành công!', 'Khách hàng đã được xóa.', 'success');
-            }
+
+      // Chỉnh sửa chuyến xe
+      row.querySelector(".edit").addEventListener("click", () => {
+        Swal.fire({
+          title: "Chỉnh sửa chuyến xe",
+          html: `
+            <input id="busId" class="swal2-input" value="${car.busId}">
+            <input id="start" class="swal2-input" value="${car.start}">
+            <input id="end" class="swal2-input" value="${car.end}">
+            <input id="time" class="swal2-input" value="${car.time}">
+            <select id="status" class="swal2-input">
+              <option value="Đang chạy" ${car.status === "Đang chạy" ? "selected" : ""}>Đang chạy</option>
+              <option value="Chờ khởi hành" ${car.status === "Chờ khởi hành" ? "selected" : ""}>Chờ khởi hành</option>
+              <option value="Đã hoàn thành" ${car.status === "Đã hoàn thành" ? "selected" : ""}>Đã hoàn thành</option>
+            </select>
+          `,
+          confirmButtonText: "Lưu",
+          showCancelButton: true,
+          preConfirm: () => {
+            return {
+              busId: document.getElementById("busId").value.trim(),
+              start: document.getElementById("start").value.trim(),
+              end: document.getElementById("end").value.trim(),
+              time: document.getElementById("time").value.trim(),
+              status: document.getElementById("status").value,
+            };
+          },
+        }).then((result) => {
+          if (result.isConfirmed) {
+            carLocals[index] = result.value;
+            render();
+            Swal.fire("Thành công!", "Chuyến xe đã được cập nhật.", "success");
+          }
         });
       });
-    table.appendChild(row);
-  });
-}
-render();
+
+      // Xem chi tiết chuyến xe
+      row.querySelector(".btn-view").addEventListener("click", () => {
+        Swal.fire({
+          title: "Chi tiết chuyến xe",
+          html: `
+            <p><strong>Mã chuyến:</strong> ${car.busId}</p>
+            <p><strong>Điểm đi:</strong> ${car.start}</p>
+            <p><strong>Điểm đến:</strong> ${car.end}</p>
+            <p><strong>Thời gian:</strong> ${car.time}</p>
+            <p><strong>Trạng thái:</strong> ${car.status}</p>
+          `,
+          confirmButtonText: "Đóng"
+        });
+      });
+    });
+
+    saveToLocalStorage();
+  }
+
+  function addCar() {
+    Swal.fire({
+      title: "Thêm chuyến xe mới",
+      html: `
+        <input id="busId" class="swal2-input" placeholder="Mã chuyến xe">
+        <input id="start" class="swal2-input" placeholder="Điểm đi">
+        <input id="end" class="swal2-input" placeholder="Điểm đến">
+        <input id="time" class="swal2-input" placeholder="Thời gian">
+        <select id="status" class="swal2-input">
+          <option value="Đang chạy">Đang chạy</option>
+          <option value="Chờ khởi hành">Chờ khởi hành</option>
+          <option value="Đã hoàn thành">Đã hoàn thành</option>
+        </select>
+      `,
+      confirmButtonText: "Thêm",
+      showCancelButton: true,
+      preConfirm: () => {
+        return {
+          busId: document.getElementById("busId").value.trim(),
+          start: document.getElementById("start").value.trim(),
+          end: document.getElementById("end").value.trim(),
+          time: document.getElementById("time").value.trim(),
+          status: document.getElementById("status").value,
+        };
+      },
+    }).then((result) => {
+      if (result.isConfirmed) {
+        carLocals.push(result.value);
+        render();
+        Swal.fire("Thành công!", "Chuyến xe mới đã được thêm.", "success");
+      }
+    });
+  }
+
+  addButton.addEventListener("click", addCar);
+  render();
+});

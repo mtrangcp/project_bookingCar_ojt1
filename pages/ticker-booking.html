@@ -5,6 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Đơn Đặt Vé</title>
     <link rel="stylesheet" href="../css/tiker-booking.css" />
+    <style>
+      .btn-add {
+        padding: 8px 12px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        margin-bottom: 10px;
+        cursor: pointer;
+      }
+
+      .btn-view,
+      .btn-edit,
+      .btn-delete {
+        margin: 0 4px;
+        padding: 4px 8px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      .btn-view {
+        background-color: #17a2b8;
+        color: white;
+      }
+
+      .btn-edit {
+        background-color: #ffc107;
+        color: black;
+      }
+
+      .btn-delete {
+        background-color: #dc3545;
+        color: white;
+      }
+
+      .confirmed {
+        color: green;
+        font-weight: bold;
+      }
+
+      .pending {
+        color: orange;
+        font-weight: bold;
+      }
+
+      .canceled {
+        color: red;
+        font-weight: bold;
+      }
+    </style>
   </head>
   <body>
     <aside>
@@ -91,7 +142,7 @@
       </table>
     </div>
 
-    <script src="../js/ticket-booking.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../js/ticket-booking.js"></script>
   </body>
 </html>

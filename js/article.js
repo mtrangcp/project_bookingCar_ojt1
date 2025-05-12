@@ -7,3 +7,7 @@ busImg.src = currentBusStation.busUrl;
 allBusStationName.forEach(item => {
     item.textContent = `${currentBusStation.busName}`;
 })
+window.addEventListener('beforeunload', function (e) {
+  localStorage.removeItem("currentBusStation");
+});
+

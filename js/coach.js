@@ -7,6 +7,8 @@ const nextBtn = document.querySelector(".btn-group button:last-child");
 let currentPage = 1;
 const totalPages = Math.ceil(coachItems.length / itemsPerPage);
 
+const trademarkArray = JSON.parse(localStorage.getItem("trademarkArray")) || [];
+
 function showPage(page) {
 currentPage = page;
 // Ẩn tất cả
@@ -48,3 +50,26 @@ if (currentPage < totalPages) {
 const listCoach = document.querySelector(".list-coach");
 const items = document.querySelectorAll(".list-coach .item");
 showPage(1);
+const trademarkList = document.querySelector(".list-coach");
+
+function render(){
+    trademarkList.textContent = "";
+    trademarkArray.forEach((item, index) => {
+        const eachItem = document.createElement("div");
+        eachItem.classList.add("item");
+        eachItem.innerHTML = `
+          <img src="${trademarkArray[index].image}" alt="nha xe1" />
+          <div class="info">
+            <p class="title-coach">${trademarkArray[index].name}</p>
+            <div class="location">
+              <img src="../assets/icons/location.png" alt="location" />
+              <p>
+                ${trademarkArray[index].address}
+              </p>
+            </div>
+          </div>
+        `
+        trademarkList.appendChild(eachItem);
+    })
+}
+render();

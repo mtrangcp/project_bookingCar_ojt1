@@ -5,6 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chuyến Xe</title>
     <link rel="stylesheet" href="../css/ride.css" />
+    <style>
+      .btn-add {
+        padding: 8px 16px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        margin-bottom: 16px;
+        cursor: pointer;
+      }
+      .btn-add:hover {
+        background-color: #0056b3;
+      }
+    </style>
   </head>
   <body>
     <aside>
@@ -51,7 +65,8 @@
 
     <div class="container">
       <h1>Danh sách Chuyến Xe</h1>
-      <table class="table">
+      <button class="btn-add">➕ Thêm chuyến xe</button>
+      <table class="table" border="1" cellpadding="10" cellspacing="0">
         <thead>
           <tr>
             <th>Mã Chuyến</th>
@@ -62,10 +77,16 @@
             <th style="text-align: center">Thao tác</th>
           </tr>
         </thead>
-        <tbody></tbody>
+        <tbody>
+          <!-- Dữ liệu được JS thêm vào đây -->
+        </tbody>
       </table>
     </div>
-    <script src="../js/ride.js"></script>
+
+    <!-- Nhúng SweetAlert2 TRƯỚC -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Nhúng file JS xử lý chuyến xe -->
+    <script src="../js/ride.js"></script>
   </body>
 </html>
