@@ -1,32 +1,35 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const tbody = document.querySelector('.booking-table tbody');
-  const searchInput = document.querySelector('.booking-controls input');
-  const filters = document.querySelectorAll('.booking-controls select');
-  const addButton = document.querySelector('.btn-add');
-  const pagination = document.querySelector('.pagination');
-  const rowsPerPage = 2;
-  let currentPage = 1;
-
-  let passengers = JSON.parse(localStorage.getItem('passengers')) || [
-    {
-      id: 1,
-      name: 'Nguyễn Văn A',
-      phone: '0901234567',
-      ticket: '#VE12345',
-      route: 'TP HCM - Đà Lạt',
-      date: '2025-04-25',
-      status: 'Đã thanh toán',
-      blocked: false
-    },
-    {
-      id: 2,
-      name: 'Trần Thị B',
-      phone: '0987654321',
-      ticket: '#VE12346',
-      route: 'Hà Nội - Hải Phòng',
-      date: '2025-04-26',
-      status: 'Chưa thanh toán',
-      blocked: false
+    const tbody = document.querySelector('.booking-table tbody');
+    const searchInput = document.querySelector('.booking-controls input');
+    const filters = document.querySelectorAll('.booking-controls select');
+    const addButton = document.querySelector('.btn-add');
+    const pagination = document.querySelector('.pagination');
+    const rowsPerPage = 5;
+    let currentPage = 1;
+  
+    let passengers = JSON.parse(localStorage.getItem('passengers')) || [
+      {
+        id: 1,
+        name: 'Nguyễn Văn A',
+        phone: '0901234567',
+        ticket: '#VE12345',
+        route: 'TP HCM - Đà Lạt',
+        date: '2025-04-25',
+        status: 'Đã thanh toán'
+      },
+      {
+        id: 2,
+        name: 'Trần Thị B',
+        phone: '0987654321',
+        ticket: '#VE12346',
+        route: 'Hà Nội - Hải Phòng',
+        date: '2025-04-26',
+        status: 'Chưa thanh toán'
+      }
+    ];
+  
+    function saveToLocalStorage() {
+      localStorage.setItem('passengers', JSON.stringify(passengers));
     }
   ];
 

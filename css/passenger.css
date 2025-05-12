@@ -90,7 +90,7 @@ body {
   }
   
   .booking-table {
-    margin-left: 320px;
+    margin-left: 19.5%;
     width: 80%;
     background: white;
     border-collapse: collapse;
@@ -141,11 +141,13 @@ body {
     font-size: 16px;
     cursor: pointer;
     margin-right: 5px;
-  }.pagination {
+  }
+  .pagination {
     display: flex;
     justify-content: flex-end;
     gap: 8px;
     margin-top: 16px;
+    padding: 10px;
   }
   
   .page-btn {
