@@ -54,43 +54,65 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     saveToLocalStorage();
   }
-
-  function addItinerary() {
+function addItinerary() {
     Swal.fire({
-      title: "Thêm Lịch Trình Mới",
-      html: `
-        <input id="busId" class="swal2-input" placeholder="Mã chuyến">
-        <input id="start" class="swal2-input" placeholder="Điểm xuất phát">
-        <input id="end" class="swal2-input" placeholder="Điểm đến">
-        <input id="departureTime" class="swal2-input" placeholder="Thời gian khởi hành">
-        <input id="arrivalTime" class="swal2-input" placeholder="Thời gian đến dự kiến">
-        <select id="status" class="swal2-input">
-          <option value="Đang chạy">Đang chạy</option>
-          <option value="Chờ khởi hành">Chờ khởi hành</option>
-          <option value="Đã hoàn thành">Đã hoàn thành</option>
-        </select>
-      `,
-      confirmButtonText: "Thêm",
-      showCancelButton: true,
-      preConfirm: () => {
-        return {
-          busId: document.getElementById("busId").value.trim(),
-          start: document.getElementById("start").value.trim(),
-          end: document.getElementById("end").value.trim(),
-          departureTime: document.getElementById("departureTime").value.trim(),
-          arrivalTime: document.getElementById("arrivalTime").value.trim(),
-          status: document.getElementById("status").value,
-        };
-      },
-    }).then((result) => {
-      if (result.isConfirmed) {
-        itineraries.push(result.value);
-        render();
-        Swal.fire("Thành công!", "Lịch trình mới đã được thêm.", "success");
-      }
-    });
-  }
+        title: "Thêm Lịch Trình Mới",
+        html: `
+            <input id="busId" class="swal2-input" placeholder="Mã chuyến">
+            <input id="start" class="swal2-input" placeholder="Điểm xuất phát">
+            <input id="end" class="swal2-input" placeholder="Điểm đến">
+            <input id="departureTime" type="time" class="swal2-input" placeholder="Thời gian khởi hành">
+            <input id="arrivalTime" type="time" class="swal2-input" placeholder="Thời gian đến dự kiến">
+            <select id="status" class="swal2-input">
+                <option value="Đang chạy">Đang chạy</option>
+                <option value="Chờ khởi hành">Chờ khởi hành</option>
+                <option value="Đã hoàn thành">Đã hoàn thành</option>
+            </select>
+        `,
+        confirmButtonText: "Thêm",
+        showCancelButton: true,
+        preConfirm: () => {
+            const busId = document.getElementById("busId").value.trim();
+            const start = document.getElementById("start").value.trim();
+            const end = document.getElementById("end").value.trim();
+            const departureTime = document.getElementById("departureTime").value.trim();
+            const arrivalTime = document.getElementById("arrivalTime").value.trim();
+            const status = document.getElementById("status").value;
 
+            // Kiểm tra không để trống
+            if (!busId || !start || !end || !departureTime || !arrivalTime) {
+                Swal.showValidationMessage("Vui lòng điền đầy đủ thông tin!");
+                return false;
+            }
+
+            // Kiểm tra Mã chuyến chỉ chứa chữ cái và số
+            if (!/^[A-Za-z0-9_-]+$/.test(busId)) {
+                Swal.showValidationMessage("Mã chuyến chỉ được chứa chữ cái, số và dấu gạch ngang!");
+                return false;
+            }
+
+            // Kiểm tra Điểm xuất phát và Điểm đến không được giống nhau
+            if (start === end) {
+                Swal.showValidationMessage("Điểm xuất phát và Điểm đến không thể giống nhau!");
+                return false;
+            }
+
+            // Kiểm tra Thời gian đến phải lớn hơn Thời gian khởi hành
+            if (departureTime >= arrivalTime) {
+                Swal.showValidationMessage("Thời gian đến dự kiến phải lớn hơn Thời gian khởi hành!");
+                return false;
+            }
+
+            return { busId, start, end, departureTime, arrivalTime, status };
+        }
+    }).then((result) => {
+        if (result.isConfirmed) {
+            itineraries.push(result.value);
+            render();
+            Swal.fire("Thành công!", "Lịch trình mới đã được thêm.", "success");
+        }
+    });
+}
   function editItinerary(index) {
     const itinerary = itineraries[index];
     Swal.fire({
