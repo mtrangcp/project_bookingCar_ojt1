@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Grechen+Fuemen&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
 * {
   margin: 0;
   padding: 0;
@@ -5,11 +7,11 @@
 }
 
 .container {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
+  font-family: "Roboto", sans-serif;
 }
 
 header {
-  background-color: #1295DB;
+  background-color: #1295db;
   display: flex;
   justify-content: space-around;
   align-items: center;
@@ -19,14 +21,14 @@ header {
 .left-header {
   display: flex;
   align-items: center;
-  color: #FFFFFF80;
+  color: #ffffff80;
   gap: 5px;
 }
 
 .right-header {
   display: flex;
   align-items: center;
-  color: #FFFFFF80;
+  color: #ffffff80;
   gap: 5px;
 }
 
@@ -40,23 +42,33 @@ header {
   display: flex;
   align-items: center;
   text-decoration: none;
-  color: #1190D4;
+  color: #1190d4;
   gap: 90px;
+}
+
+#introduction{
+  color: #ffffff;
+  border: 1px solid #1190d4;
+  border-radius: 7px;
+  background: #1190d4;
+  padding: 10px;
 }
 
 .nav-bar nav a {
   gap: 20px;
   padding: 8px 8px;
   text-decoration: none;
-  color: #1190D4;
+  color: #1190d4;
   font-weight: bold;
 }
 
 .nav-bar nav a:hover {
-  background-color: #1190D4;
-  border-radius: 8px;
-  cursor: pointer;
-  color: white;
+  color: #ffffff;
+  border: 1px solid #1190d4;
+  border-radius: 7px;
+  background: #1190d4;
+  padding: 10px;
+  transition: all 0.2s linear;
 }
 
 .banner {
@@ -71,7 +83,7 @@ header {
   width: 100%;
   height: auto;
   display: block;
-  background-color: #D6FAFF;
+  background-color: #d6faff;
 }
 
 .text-banner {
@@ -241,7 +253,7 @@ header {
   display: flex;
   font-weight: bold;
   font-size: 36px;
-  color: #FF8D00;
+  color: #ff8d00;
   justify-content: center;
   line-height: 48px;
   vertical-align: middle;
@@ -278,7 +290,7 @@ header {
 }
 
 .contact-form input {
-  border: 1px solid #DDDDDD;
+  border: 1px solid #dddddd;
   width: 1100px;
   height: 48px;
 }
@@ -289,19 +301,18 @@ header {
   top: 2791px;
   left: 543px;
   font-size: 20px;
-  border: 1px solid #1295DB;
+  border: 1px solid #1295db;
   color: white;
-  background-color: #1295DB;
+  background-color: #1295db;
 }
 
 .center-button {
   display: flex;
   justify-content: center;
   padding-bottom: 100px;
-
 }
 
-.center-button button{
+.center-button button {
   cursor: pointer;
 }
 
@@ -393,7 +404,7 @@ header {
   left: -250px; /* Ẩn ra ngoài */
   width: 250px;
   height: 60%;
-  background-color: #1295DB;
+  background-color: #1295db;
   color: white;
   padding: 20px;
   z-index: 1000;
@@ -417,164 +428,160 @@ header {
   font-size: 18px;
 }
 
-
-
-
 /* Tablet Styles (768px) */
 @media (max-width: 768px) {
   header {
-      height: auto;
-      padding: 10px 20px;
+    height: auto;
+    padding: 10px 20px;
   }
-  
+
   .left-header {
-      display: flex;
-      justify-content: center;
-      align-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
-  .right-header{
-      display: none;
+  .right-header {
+    display: none;
   }
-  .menu-bar{
-      display: inline-block;
-      cursor: pointer;
+  .menu-bar {
+    display: inline-block;
+    cursor: pointer;
   }
-  .logo{
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+  .logo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
   .home-bar {
-      flex-direction: column;
-      gap: 20px;
-      padding: 15px 20px;
+    flex-direction: column;
+    gap: 20px;
+    padding: 15px 20px;
   }
 
   .nav-bar {
-      display: none;
+    display: none;
   }
 
   .nav-bar nav a {
-      padding: 8px 12px;
-      font-size: 14px;
+    padding: 8px 12px;
+    font-size: 14px;
   }
 
   .banner {
-      height: 400px;
+    height: 400px;
   }
 
   .text-banner {
-      max-width: 60%;
-      top: 10%;
+    max-width: 60%;
+    top: 10%;
   }
 
   .h1-text {
-      font-size: 48px;
-      line-height: 56px;
+    font-size: 48px;
+    line-height: 56px;
   }
 
   .contact {
-      gap: 10px;
+    gap: 10px;
   }
 
   .contact img {
-      width: 30px;
-      height: 30px;
+    width: 30px;
+    height: 30px;
   }
 
   .main-content {
-      padding-left: 40px;
-      padding-right: 40px;
+    padding-left: 40px;
+    padding-right: 40px;
   }
 
   .title {
-      font-size: 28px;
-      line-height: 36px;
+    font-size: 28px;
+    line-height: 36px;
   }
 
   .content2 {
-      width: 100%;
-      font-size: 16px;
-      line-height: 28px;
+    width: 100%;
+    font-size: 16px;
+    line-height: 28px;
   }
 
   .info-section {
-      flex-direction: column;
-      align-items: center;
-      
+    flex-direction: column;
+    align-items: center;
   }
-  
+
   .infor-box p {
-      justify-content: centers;
-      height: 100%;
-      width: 100%;
+    justify-content: centers;
+    height: 100%;
+    width: 100%;
   }
 
   .info-box {
-      width: 100%;
-      
-      min-width: 250px;
+    width: 100%;
+
+    min-width: 250px;
   }
-  .numbers{
-      display: flex;
-      gap: 200px;
+  .numbers {
+    display: flex;
+    gap: 200px;
   }
   .content3 {
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
   }
 
   .content3 > div {
-      width: 100%;
-      max-width: 350px;
+    width: 100%;
+    max-width: 350px;
   }
 
   .character-img {
-      order: 1;
-      width: 300px;
-      height: auto;
-      margin: 0 auto;
+    order: 1;
+    width: 300px;
+    height: auto;
+    margin: 0 auto;
   }
 
   .content3-1,
   .content3-2,
   .content3-3,
   .content3-4 {
-      width: 100%;
-      height: auto;
-      padding: 15px 0;
+    width: 100%;
+    height: auto;
+    padding: 15px 0;
   }
 
   .title2 {
-      font-size: 28px;
-      line-height: 36px;
+    font-size: 28px;
+    line-height: 36px;
   }
 
   .content3-5,
   .content3-5-1 {
-      font-size: 16px;
-      line-height: 28px;
+    font-size: 16px;
+    line-height: 28px;
   }
 
   .contact-form input {
-      width: 100%;
-      max-width: 100%;
+    width: 100%;
+    max-width: 100%;
   }
 
   .submit-button {
-      width: 100%;
-      max-width: 350px;
+    width: 100%;
+    max-width: 350px;
   }
 
   .footer {
-      padding-left: 40px;
-      padding-right: 40px;
+    padding-left: 40px;
+    padding-right: 40px;
   }
 
   .footer-content-1 {
-      flex-wrap: wrap;
-      gap: 20px;
+    flex-wrap: wrap;
+    gap: 20px;
   }
 
   .news,
@@ -583,95 +590,93 @@ header {
   .station2,
   .more-info,
   .certificate {
-      width: calc(50% - 20px);
-      padding: 10px 0;
+    width: calc(50% - 20px);
+    padding: 10px 0;
   }
 
   .certificate img {
-      width: 80px;
-      height: auto;
+    width: 80px;
+    height: auto;
   }
 }
-
-
 
 /* Mobile Styles (390px) */
 @media (max-width: 390px) {
   header {
-      flex-direction: column;
-      height: auto;
-      padding: 10px;
-      text-align: center;
+    flex-direction: column;
+    height: auto;
+    padding: 10px;
+    text-align: center;
   }
 
   .left-header,
   .right-header {
-      justify-content: center;
-      flex-wrap: wrap;
+    justify-content: center;
+    flex-wrap: wrap;
   }
 
   .home-bar {
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
   }
 
   .nav-bar {
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
   }
 
   .nav-bar nav a {
-      display: block;
-      padding: 10px;
+    display: block;
+    padding: 10px;
   }
 
   .banner-img {
-      height: auto;
+    height: auto;
   }
 
   .text-banner {
-      position: static;
-      max-width: 100%;
-      padding: 10px;
-      text-align: center;
+    position: static;
+    max-width: 100%;
+    padding: 10px;
+    text-align: center;
   }
 
   .h1-text {
-      font-size: 32px;
-      line-height: 42px;
+    font-size: 32px;
+    line-height: 42px;
   }
 
   .main-content {
-      padding-left: 20px;
-      padding-right: 20px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
 
   .content2 {
-      width: 100%;
-      font-size: 16px;
-      line-height: 28px;
+    width: 100%;
+    font-size: 16px;
+    line-height: 28px;
   }
 
   .info-section {
-      flex-direction: column;
-      align-items: center;
+    flex-direction: column;
+    align-items: center;
   }
 
   .info-box {
-      width: 100%;
+    width: 100%;
   }
 
   .content3 {
-      flex-direction: column;
-      gap: 20px;
-      align-items: center;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
   }
 
   .character-img {
-      width: 100%;
-      height: auto;
+    width: 100%;
+    height: auto;
   }
 
   .content3-1,
@@ -680,31 +685,31 @@ header {
   .content3-4,
   .content3-5,
   .content3-5-1 {
-      width: 100%;
+    width: 100%;
   }
 
   .contact-form {
-      flex-direction: column;
-      gap: 10px;
+    flex-direction: column;
+    gap: 10px;
   }
 
   .contact-form input {
-      width: 100%;
+    width: 100%;
   }
 
   .submit-button {
-      width: 100%;
+    width: 100%;
   }
 
   .footer {
-      flex-direction: column;
-      padding: 20px;
-      text-align: center;
+    flex-direction: column;
+    padding: 20px;
+    text-align: center;
   }
 
   .footer-content-1 {
-      flex-direction: column;
-      gap: 20px;
+    flex-direction: column;
+    gap: 20px;
   }
 
   .news,
@@ -713,7 +718,7 @@ header {
   .station2,
   .more-info,
   .certificate {
-      width: 100%;
-      padding: 10px 0;
+    width: 100%;
+    padding: 10px 0;
   }
 }

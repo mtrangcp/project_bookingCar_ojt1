@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard Quản lý Vé Xe</title>
+    <title>Dashboard</title>
     <link rel="stylesheet" href="../css/admin.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
@@ -11,17 +11,47 @@
     />
   </head>
   <body>
-    <div class="sidebar">
-      <h2>BusAdmin</h2>
-      <ul>
-        <li><a style="color: blue" href="../pages/admin.html">Tổng quan</a></li>
-          <li><a href="../pages/passenger.html">Hành khách</a></li>
-          <li><a href="../pages/ride.html">Chuyến xe</a></li>
-          <li><a href="../pages/ticker-booking.html">Đơn đặt vé</a></li>
-          <li><a href="../pages/Itinerary.html">Lịch trình xe</a></li>
-          <li><a href="../pages/revenue.html">Doanh thu</a></li>
-      </ul>
-    </div>
+    <aside>
+      <div class="logo-img">
+        <img src="../assets/icons/logo-web.png" alt="logo" />
+        <span style="color: #fff">BusAdmin</span>
+      </div>
+
+      <div class="menu">
+        <div class="item active">
+          <!-- <img src="../assets/icons/dashboard.svg" alt="dashboard" /> -->
+          <a href="admin.html">Tổng quan</a>
+        </div>
+
+        <div class="item">
+          <a href="passenger.html">Hành khách</a>
+        </div>
+
+        <div class="item">
+          <a href="ride.html">Chuyến xe</a>
+        </div>
+
+        <div class="item">
+          <a href="ticker-booking.html">Đơn đặt vé</a>
+        </div>
+
+        <div class="item">
+          <a href="Itinerary.html">Lịch trình xe</a>
+        </div>
+
+        <div class="item">
+          <a href="revenue.html">Doanh thu</a>
+        </div>
+
+        <div class="item">
+          <a href="coach-manage.html">Nhà xe</a>
+        </div>
+
+        <div class="item">
+          <a href="busStation-manage.html">Bến xe</a>
+        </div>
+      </div>
+    </aside>
 
     <div class="main">
       <div class="dashboard-header">
@@ -29,12 +59,12 @@
         <p>Chào mừng quay lại, Admin</p>
         <div class="dashboard-actions">
           <img src="../assets/icons/Frame.png" alt="" />
-          <img
-            class="avatar"
-            src="../assets/images/img.png"
-            alt="Avatar"
-            class="avatar"
-          />
+          <div class="user-menu">
+            <img class="avatar" src="../assets/images/img.png" alt="Avatar" />
+            <div class="dropdown">
+              <a href="#" id="logout-link">Đăng xuất</a>
+            </div>
+          </div>
         </div>
       </div>
 

@@ -3,24 +3,70 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Quản lý Chuyến Xe</title>
+    <title>Chuyến Xe</title>
     <link rel="stylesheet" href="../css/ride.css" />
+    <style>
+      .btn-add {
+        padding: 8px 16px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        margin-bottom: 16px;
+        cursor: pointer;
+      }
+      .btn-add:hover {
+        background-color: #0056b3;
+      }
+    </style>
   </head>
   <body>
-    <div class="sidebar">
-      <h2>BusAdmin</h2>
-      <ul>
-        <li><a href="../pages/admin.html">Tổng quan</a></li>
-        <li><a href="../pages/passenger.html">Hành khách</a></li>
-        <li><a style="color: blue" href="../pages/ride.html">Chuyến xe</a></li>
-        <li><a href="../pages/ticker-booking.html">Đơn đặt vé</a></li>
-        <li><a href="../pages/Itinerary.html">Lịch trình xe</a></li>
-        <li><a href="../pages/revenue.html">Doanh thu</a></li>
-      </ul>
-    </div>
+    <aside>
+      <div class="logo-img">
+        <img src="../assets/icons/logo-web.png" alt="logo" />
+        <span style="color: #fff">BusAdmin</span>
+      </div>
+
+      <div class="menu">
+        <div class="item">
+          <!-- <img src="../assets/icons/dashboard.svg" alt="dashboard" /> -->
+          <a href="admin.html">Tổng quan</a>
+        </div>
+
+        <div class="item">
+          <a href="passenger.html">Hành khách</a>
+        </div>
+
+        <div class="item active">
+          <a href="ride.html">Chuyến xe</a>
+        </div>
+
+        <div class="item">
+          <a href="ticker-booking.html">Đơn đặt vé</a>
+        </div>
+
+        <div class="item">
+          <a href="Itinerary.html">Lịch trình xe</a>
+        </div>
+
+        <div class="item">
+          <a href="revenue.html">Doanh thu</a>
+        </div>
+
+        <div class="item">
+          <a href="coach-manage.html">Nhà xe</a>
+        </div>
+
+        <div class="item">
+          <a href="busStation-manage.html">Bến xe</a>
+        </div>
+      </div>
+    </aside>
+
     <div class="container">
       <h1>Danh sách Chuyến Xe</h1>
-      <table class="table">
+      <button class="btn-add">➕ Thêm chuyến xe</button>
+      <table class="table" border="1" cellpadding="10" cellspacing="0">
         <thead>
           <tr>
             <th>Mã Chuyến</th>
@@ -28,15 +74,19 @@
             <th>Điểm Đến</th>
             <th>Thời Gian</th>
             <th>Trạng Thái</th>
-            <th style="text-align: center;">Thao tác</th>
+            <th style="text-align: center">Thao tác</th>
           </tr>
         </thead>
         <tbody>
+          <!-- Dữ liệu được JS thêm vào đây -->
         </tbody>
       </table>
     </div>
-    <script src="../js/ride.js"></script>
+
+    <!-- Nhúng SweetAlert2 TRƯỚC -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Nhúng file JS xử lý chuyến xe -->
+    <script src="../js/ride.js"></script>
   </body>
 </html>
-

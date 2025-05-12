@@ -2,13 +2,13 @@ const username = document.querySelector("#fullname");
 const email = document.querySelector("#email");
 const password = document.querySelector("#password");
 const confirmPassword = document.querySelector("#confirm_password");
-const accountLocals = JSON.parse(localStorage.getItem("account")) || [];
+const accountLocals = JSON.parse(localStorage.getItem("account")) || [{username: "admin", email: "admin@example.com", password: "admin123", role: "admin"}];
+localStorage.setItem("account", JSON.stringify(accountLocals));
 const registerButton = document.querySelector(".register");
 
 registerButton.addEventListener("click", function (event) {
   event.preventDefault();
-
-  if (!username.value || !email.value || !password.value || password.value !== confirmPassword.value) {
+  if (!username.value || !email.value || !password.value || password.value != confirmPassword.value) {
     Swal.fire({
       icon: "error",
       title: "Oops...",
@@ -27,22 +27,59 @@ registerButton.addEventListener("click", function (event) {
       text: "Tên đăng nhập hoặc email đã được sử dụng.",
     });
   } else {
-    const newAccount = {
-      username: username.value,
-      email: email.value,
-      password: password.value,
-    };
-
-    accountLocals.push(newAccount);
-    localStorage.setItem("account", JSON.stringify(accountLocals));
-
-    Swal.fire({
-      icon: "success",
-      title: "Đăng ký thành công!",
-      text: "Bạn sẽ được chuyển hướng đến trang đăng nhập.",
-      confirmButtonText: "OK",
-    }).then(() => {
-      window.location.href = "../pages/login.html";
-    });
+    if (accountLocals.length != 0) {
+      if (
+        accountLocals.some((account) => account.username == username.value) &&
+        accountLocals.some((account) => account.email == email.value) &&
+        accountLocals.some((account) => account.password == password.value)
+      ) {
+        Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: "Thông tin này đã được sử dụng",
+        });
+      } else {
+        const newAccount = {
+          username: username.value,
+          email: email.value,
+          password: password.value,
+          role: "user",
+        };
+        accountLocals.push(newAccount);
+        localStorage.setItem("account", JSON.stringify(accountLocals));
+        setTimeout(() => {
+            Swal.fire({
+              icon: "success",
+              title: "Đăng kí thành công",
+            }).then(() => {
+              window.location.replace("../pages/login.html");
+            });
+          }, 500);
+      }
+    } else {
+      const newAccount = {
+        username: username.value,
+        email: email.value,
+        password: password.value,
+        role: "user",
+      };
+      accountLocals.push(newAccount);
+      localStorage.setItem("account", JSON.stringify(accountLocals));
+      setTimeout(() => {
+        Swal.fire({
+          icon: "success",
+          title: "Đăng kí thành công",
+        }).then(() => {
+          window.location.replace("../pages/login.html");
+        });
+      }, 500);
+    }
   }
 });
+function checkIfUserLogin() {
+  const login = JSON.parse(localStorage.getItem("currentUser")) || [];
+  if (login.length != 0) {
+    window.history.back();
+  }
+}
+checkIfUserLogin();
