@@ -208,7 +208,7 @@ document.getElementById('logout-link').addEventListener('click', (event) => {
         cancelButtonText: 'Hủy'
     }).then((result) => {
         if (result.isConfirmed) {
-            localStorage.removeItem('userData'); // Xóa thông tin đăng nhập
+            localStorage.removeItem('currentUser'); // Xóa thông tin đăng nhập
 
             Swal.fire({
                 title: 'Đã đăng xuất!',
