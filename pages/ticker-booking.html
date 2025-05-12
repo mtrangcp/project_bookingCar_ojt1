@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Quản lý Đơn Đặt Vé - BusAdmin</title>
+    <title>Đơn Đặt Vé</title>
     <link rel="stylesheet" href="../css/tiker-booking.css" />
     <style>
       .btn-add {
@@ -58,48 +58,88 @@
     </style>
   </head>
   <body>
-    <div class="container">
-      <!-- Sidebar -->
-      <div class="sidebar">
-        <h2>BusAdmin</h2>
-        <ul>
-          <li><a href="../pages/admin.html">Tổng quan</a></li>
-          <li><a href="../pages/passenger.html">Hành khách</a></li>
-          <li><a href="../pages/ride.html">Chuyến xe</a></li>
-          <li>
-            <a style="color: blue" href="../pages/ticker-booking.html"
-              >Đơn đặt vé</a
-            >
-          </li>
-          <li><a href="../pages/Itinerary.html">Lịch trình xe</a></li>
-          <li><a href="../pages/revenue.html">Doanh thu</a></li>
-          <li><a href="../pages/coach-manage.html">Nhà xe </a></li>
-          <li><a href="../pages/busStation-manage.html">Bến xe </a></li>
-        </ul>
+    <aside>
+      <div class="logo-img">
+        <img src="../assets/icons/logo-web.png" alt="logo" />
+        <span style="color: #fff">BusAdmin</span>
       </div>
 
-      <!-- Main Content -->
-      <div class="main-content">
-        <h1>Danh sách Đơn Đặt Vé</h1>
+      <div class="menu">
+        <div class="item">
+          <!-- <img src="../assets/icons/dashboard.svg" alt="dashboard" /> -->
+          <a href="admin.html">Tổng quan</a>
+        </div>
 
-        <!-- Nút thêm đơn sẽ được thêm bằng JS -->
+        <div class="item">
+          <a href="passenger.html">Hành khách</a>
+        </div>
 
-        <table class="ticket-table">
-          <thead>
-            <tr>
-              <th>Mã Đơn</th>
-              <th>Khách Hàng</th>
-              <th>Số Ghế</th>
-              <th>Chuyến Xe</th>
-              <th>Trạng Thái</th>
-              <th>Hành Động</th>
-            </tr>
-          </thead>
-          <tbody>
-            <!-- Dữ liệu sẽ được render bằng JavaScript -->
-          </tbody>
-        </table>
+        <div class="item">
+          <a href="ride.html">Chuyến xe</a>
+        </div>
+
+        <div class="item active">
+          <a href="ticker-booking.html">Đơn đặt vé</a>
+        </div>
+
+        <div class="item">
+          <a href="Itinerary.html">Lịch trình xe</a>
+        </div>
+
+        <div class="item">
+          <a href="revenue.html">Doanh thu</a>
+        </div>
+
+        <div class="item">
+          <a href="coach-manage.html">Nhà xe</a>
+        </div>
+
+        <div class="item">
+          <a href="busStation-manage.html">Bến xe</a>
+        </div>
       </div>
+    </aside>
+
+    <div class="main-content">
+      <h1>Danh sách Đơn Đặt Vé</h1>
+      <table>
+        <thead>
+          <tr>
+            <th>Mã Đơn</th>
+            <th>Khách Hàng</th>
+            <th>Số Ghế</th>
+            <th>Chuyến Xe</th>
+            <th>Trạng Thái</th>
+            <th>Hành Động</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>DK-101</td>
+            <td>Nguyễn Văn A</td>
+            <td>12</td>
+            <td>BX-001</td>
+            <td class="confirmed">Xác nhận</td>
+            <td><button class="btn-view">Xem chi tiết</button></td>
+          </tr>
+          <tr>
+            <td>DK-102</td>
+            <td>Trần Thị B</td>
+            <td>8</td>
+            <td>BX-003</td>
+            <td class="pending">Đang xử lý</td>
+            <td><button class="btn-view">Xem chi tiết</button></td>
+          </tr>
+          <tr>
+            <td>DK-103</td>
+            <td>Lê Văn C</td>
+            <td>5</td>
+            <td>BX-007</td>
+            <td class="canceled">Hủy bỏ</td>
+            <td><button class="btn-view">Xem chi tiết</button></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

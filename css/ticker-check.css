@@ -1,9 +1,15 @@
+@import url("https://fonts.googleapis.com/css2?family=Grechen+Fuemen&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
 * {
-  padding: 0;
   margin: 0;
-  font-family: sans-serif;
+  padding: 0;
   box-sizing: border-box;
 }
+
+body {
+  font-family: "Roboto", sans-serif;
+}
+
 header {
   background-color: #1295db;
   width: 100%;
@@ -54,7 +60,7 @@ nav {
   align-items: center;
   gap: 90px;
   padding: 0px 11.8%;
-  background: rgba(255, 255, 255, 0.00);
+  background: rgba(255, 255, 255, 0);
   box-shadow: 1px 1px 10px 0px rgba(0, 0, 0, 0.15);
   border-bottom: 1px solid rgba(0, 0, 0, 0.15);
 }
@@ -364,13 +370,13 @@ footer {
     justify-content: center;
     align-items: center;
   }
-  .list{
+  .list {
     display: none;
   }
   .right {
     display: none;
   }
-  .ticket-banner img{
+  .ticket-banner img {
     width: 100%;
   }
 }
