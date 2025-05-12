@@ -3,77 +3,100 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Quản lý Lịch Trình Xe - BusAdmin</title>
+    <title>Lịch Trình Xe</title>
     <link rel="stylesheet" href="../css/lrinerary.css" />
   </head>
   <body>
-    <div class="container">
-      <!-- Sidebar -->
-      <div class="sidebar">
-        <h2>BusAdmin</h2>
-        <ul>
-          <li><a href="../pages/admin.html">Tổng quan</a></li>
-          <li><a href="../pages/passenger.html">Hành khách</a></li>
-          <li><a href="../pages/ride.html">Chuyến xe</a></li>
-          <li><a href="../pages/ticker-booking.html">Đơn đặt vé</a></li>
-          <li>
-            <a style="color: blue" href="../pages/Itinerary.html"
-              >Lịch trình xe</a
-            >
-          </li>
-          <li><a href="../pages/revenue.html">Doanh thu</a></li>
-          <li><a href="../pages/coach-manage.html">Nhà xe </a></li>
-          <li><a href="../pages/busStation-manage.html">Bến xe </a></li>
-        </ul>
+    <!-- Sidebar -->
+    <aside>
+      <div class="logo-img">
+        <img src="../assets/icons/logo-web.png" alt="logo" />
+        <span style="color: #fff">BusAdmin</span>
       </div>
 
-      <!-- Nội dung chính -->
-      <div class="main-content">
-        <h1>Danh sách Lịch Trình Xe</h1>
-        <table>
-          <thead>
-            <tr>
-              <th>Mã Chuyến</th>
-              <th>Điểm Xuất Phát</th>
-              <th>Điểm Đến</th>
-              <th>Thời Gian Khởi Hành</th>
-              <th>Thời Gian Đến Dự Kiến</th>
-              <th>Trạng Thái</th>
-              <th>Hành Động</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>BX-101</td>
-              <td>Hà Nội</td>
-              <td>Hải Phòng</td>
-              <td>08:00</td>
-              <td>10:30</td>
-              <td class="running">Đang chạy</td>
-              <td><button class="btn-view">Xem chi tiết</button></td>
-            </tr>
-            <tr>
-              <td>BX-203</td>
-              <td>Đà Nẵng</td>
-              <td>TP.HCM</td>
-              <td>09:45</td>
-              <td>21:30</td>
-              <td class="pending">Chờ khởi hành</td>
-              <td><button class="btn-view">Xem chi tiết</button></td>
-            </tr>
-            <tr>
-              <td>BX-305</td>
-              <td>Hà Nội</td>
-              <td>Cần Thơ</td>
-              <td>14:00</td>
-              <td>05:00</td>
-              <td class="completed">Đã hoàn thành</td>
-              <td><button class="btn-view">Xem chi tiết</button></td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="menu">
+        <div class="item">
+          <!-- <img src="../assets/icons/dashboard.svg" alt="dashboard" /> -->
+          <a href="admin.html">Tổng quan</a>
+        </div>
+
+        <div class="item">
+          <a href="passenger.html">Hành khách</a>
+        </div>
+
+        <div class="item">
+          <a href="ride.html">Chuyến xe</a>
+        </div>
+
+        <div class="item">
+          <a href="ticker-booking.html">Đơn đặt vé</a>
+        </div>
+
+        <div class="item active">
+          <a href="Itinerary.html">Lịch trình xe</a>
+        </div>
+
+        <div class="item">
+          <a href="revenue.html">Doanh thu</a>
+        </div>
+
+        <div class="item">
+          <a href="coach-manage.html">Nhà xe</a>
+        </div>
+
+        <div class="item">
+          <a href="busStation-manage.html">Bến xe</a>
+        </div>
       </div>
+    </aside>
+
+    <!-- Nội dung chính -->
+    <div class="main-content">
+      <h1>Danh sách Lịch Trình Xe</h1>
+      <table>
+        <thead>
+          <tr>
+            <th>Mã Chuyến</th>
+            <th>Điểm Xuất Phát</th>
+            <th>Điểm Đến</th>
+            <th>Thời Gian Khởi Hành</th>
+            <th>Thời Gian Đến Dự Kiến</th>
+            <th>Trạng Thái</th>
+            <th>Hành Động</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>BX-101</td>
+            <td>Hà Nội</td>
+            <td>Hải Phòng</td>
+            <td>08:00</td>
+            <td>10:30</td>
+            <td class="running">Đang chạy</td>
+            <td><button class="btn-view">Xem chi tiết</button></td>
+          </tr>
+          <tr>
+            <td>BX-203</td>
+            <td>Đà Nẵng</td>
+            <td>TP.HCM</td>
+            <td>09:45</td>
+            <td>21:30</td>
+            <td class="pending">Chờ khởi hành</td>
+            <td><button class="btn-view">Xem chi tiết</button></td>
+          </tr>
+          <tr>
+            <td>BX-305</td>
+            <td>Hà Nội</td>
+            <td>Cần Thơ</td>
+            <td>14:00</td>
+            <td>05:00</td>
+            <td class="completed">Đã hoàn thành</td>
+            <td><button class="btn-view">Xem chi tiết</button></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
+
     <script src="../js/itinerary.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   </body>
