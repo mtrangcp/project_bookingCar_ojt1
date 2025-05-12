@@ -46,6 +46,14 @@ header {
   gap: 90px;
 }
 
+#introduction{
+  color: #ffffff;
+  border: 1px solid #1190d4;
+  border-radius: 7px;
+  background: #1190d4;
+  padding: 10px;
+}
+
 .nav-bar nav a {
   gap: 20px;
   padding: 8px 8px;
@@ -55,10 +63,12 @@ header {
 }
 
 .nav-bar nav a:hover {
-  background-color: #1190d4;
-  border-radius: 8px;
-  cursor: pointer;
-  color: white;
+  color: #ffffff;
+  border: 1px solid #1190d4;
+  border-radius: 7px;
+  background: #1190d4;
+  padding: 10px;
+  transition: all 0.2s linear;
 }
 
 .banner {
