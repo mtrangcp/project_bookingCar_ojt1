@@ -1,9 +1,3 @@
-// const bottom = document.querySelectorAll(".bottom");
-// const img = document.querySelectorAll(".img");
-// const busAvailable = document.querySelectorAll(".busAvailable");
-// const busImage = document.querySelectorAll(".imageOfBus");
-// const cancelPrice = document.querySelectorAll(".cancelPrice");
-// const cancelPeriod = document.querySelectorAll(".cancel");
 let indexForShow = 0;
 let bookingArray = JSON.parse(localStorage.getItem("car")) || [];
 const list = document.querySelector(".rightBoard");
