@@ -5,7 +5,7 @@
 // const cancelPrice = document.querySelectorAll(".cancelPrice");
 // const cancelPeriod = document.querySelectorAll(".cancel");
 let indexForShow = 0;
-const bookingArray = JSON.parse(localStorage.getItem("itineraries")) || [];
+let bookingArray = JSON.parse(localStorage.getItem("itineraries")) || [];
 const list = document.querySelector(".rightBoard");
 
 function render() {
@@ -25,13 +25,12 @@ function render() {
     const diffHours = Math.floor(diffTime / (1000 * 60 * 60));
     const diffMinutes = Math.floor((diffTime / (1000 * 60)) % 60);
     let estimateTime = "";
-    console.log(diffHours.length);
-    
+
     if (diffMinutes == "0") {
       estimateTime = `${diffHours}:${diffMinutes}0`;
-    } else if(diffHours < 10){
+    } else if (diffHours < 10) {
       estimateTime = `0${diffHours}:${diffMinutes}`;
-    }else{
+    } else {
       estimateTime = `${diffHours}:${diffMinutes}`;
     }
 
@@ -157,22 +156,20 @@ function render() {
           .querySelector(".cancel")
           .classList.remove("activeForBlockElement");
       });
-    eachItem
-      .querySelector("#detail")
-      .addEventListener("click", function (e) {
-        e.stopPropagation();
-        Swal.fire({
-          title: `Chi tiết Xe `,
-          html: `
+    eachItem.querySelector("#detail").addEventListener("click", function (e) {
+      e.stopPropagation();
+      Swal.fire({
+        title: `Chi tiết Xe `,
+        html: `
         <p><strong>Tên xe:</strong> ${bookingArray[index].busId}</p>
         <p><strong>Điểm xuất phát:</strong> ${bookingArray[index].start}</p>
         <p><strong>Điểm đến:</strong> ${bookingArray[index].end}</p>
         <p><strong>Thời gian khởi hành:</strong> ${bookingArray[index].departureTime}</p>
         <p><strong>Thời gian đến dự kiến:</strong> ${bookingArray[index].arrivalTime}</p>
       `,
-          confirmButtonText: "Đóng",
-        });
+        confirmButtonText: "Đóng",
       });
+    });
     list.appendChild(eachItem);
   });
 }
@@ -182,5 +179,20 @@ const start = document.querySelector("#start");
 const end = document.querySelector("#end");
 start.textContent = `${sessionStorage.getItem("start")}`;
 end.textContent = `${sessionStorage.getItem("end")}`;
-document.querySelector("#departure").textContent = `${sessionStorage.getItem("start")}`;
-document.querySelector("#destination").textContent = `${sessionStorage.getItem("end")}`;
+document.querySelector("#departure").textContent = `${sessionStorage.getItem(
+  "start"
+)}`;
+document.querySelector("#destination").textContent = `${sessionStorage.getItem(
+  "end"
+)}`;
+window.addEventListener("beforeunload", function () {
+  sessionStorage.removeItem("start");
+  sessionStorage.removeItem("end");
+});
+  bookingArray = bookingArray.filter(
+    (item) =>
+      item.start == sessionStorage.getItem("start") &&
+      item.end == sessionStorage.getItem("end")
+  );
+
+  render();

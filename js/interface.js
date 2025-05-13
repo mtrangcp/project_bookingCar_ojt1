@@ -195,7 +195,11 @@ background.addEventListener("click", function(){
 })
 
 bookingWeb.addEventListener("click", function(){
-  window.location.replace("../pages/booking.html");
+  if(sessionStorage.getItem("start") == null || sessionStorage.getItem("end") == null){
+    window.location.href = "../pages/interface.html"
+  }else{
+    window.location.replace("../pages/booking.html");
+  }
 })
 document.getElementById('logout-link').addEventListener('click', (event) => {
     event.preventDefault(); // Ngăn chặn hành vi mặc định của liên kết
