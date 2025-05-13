@@ -280,6 +280,14 @@ b {
   line-height: 20px;
 }
 
+#interface {
+  color: #ffffff;
+  border: 1px solid #1190d4;
+  border-radius: 7px;
+  background: #1190d4;
+  padding: 10px;
+}
+
 .contentHeader {
   display: flex;
   gap: 24px;

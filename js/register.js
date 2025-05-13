@@ -7,12 +7,34 @@ localStorage.setItem("account", JSON.stringify(accountLocals));
 const registerButton = document.querySelector(".register");
 
 registerButton.addEventListener("click", function (event) {
-  event.preventDefault();
-  if (!username.value || !email.value || !password.value || password.value != confirmPassword.value) {
+  event.preventDefault(); 
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+
+  if (!username.value || !email.value || !password.value || password.value !== confirmPassword.value) {
     Swal.fire({
       icon: "error",
       title: "Oops...",
       text: "Vui lòng nhập đầy đủ thông tin và đảm bảo mật khẩu khớp nhau.",
+    });
+    return;
+  }
+
+  if (!emailRegex.test(email.value)) {
+    Swal.fire({
+      icon: "error",
+      title: "Email không hợp lệ",
+      text: "Email không đúng định dạng",
+    });
+    return;
+  }
+
+  if (!passwordRegex.test(password.value)) {
+    Swal.fire({
+      icon: "error",
+      title: "Mật khẩu không hợp lệ",
+      text: "Mật khẩu phải có ít nhất 8 ký tự, bao gồm cả chữ và số.",
     });
     return;
   }
@@ -26,6 +48,8 @@ registerButton.addEventListener("click", function (event) {
       title: "Oops...",
       text: "Tên đăng nhập hoặc email đã được sử dụng.",
     });
+    return;
+
   } else {
     if (accountLocals.length != 0) {
       if (
@@ -52,7 +76,7 @@ registerButton.addEventListener("click", function (event) {
               icon: "success",
               title: "Đăng kí thành công",
             }).then(() => {
-              window.location.replace("../pages/login.html");
+              window.location.href = "../pages/login.html";
             });
           }, 500);
       }
@@ -75,11 +99,6 @@ registerButton.addEventListener("click", function (event) {
       }, 500);
     }
   }
+
 });
-function checkIfUserLogin() {
-  const login = JSON.parse(localStorage.getItem("currentUser")) || [];
-  if (login.length != 0) {
-    window.history.back();
-  }
-}
-checkIfUserLogin();
+

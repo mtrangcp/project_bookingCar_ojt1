@@ -17,6 +17,14 @@ body {
   flex-direction: row;
 }
 
+
+.phenikaa{
+    width: 142px;
+    height: 60px;
+    display: flex;
+    flex-direction: column;
+}
+
 .header {
   width: 720px;
   height: 96px;
@@ -30,6 +38,7 @@ body {
   height: 50px;
   display: flex;
   flex-direction: column;
+
 }
 
 .main {
@@ -142,7 +151,6 @@ body {
   margin-left: 20px;
   font-size: 14px;
   line-height: 20px;
-  letter-spacing: 0%;
   color: #667085;
 }
 
