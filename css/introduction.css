@@ -6,69 +6,150 @@
   box-sizing: border-box;
 }
 
-.container {
+body {
+  width: 100%;
   font-family: "Roboto", sans-serif;
+  font-style: normal;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.heading-nav {
+  width: 100%;
+  height: fit-content;
+  position: fixed;
+  z-index: 9999;
 }
 
 header {
-  background-color: #1295db;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
+  width: 100%;
   height: 30px;
+  background-color: #1295db;
+  padding: 0 170px;
 }
 
-.left-header {
+header .heading {
+  height: 100%;
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  color: #ffffff80;
-  gap: 5px;
 }
 
-.right-header {
+header .heading .heading-left,
+header .heading .heading-right .item {
   display: flex;
+  gap: 4px;
   align-items: center;
-  color: #ffffff80;
-  gap: 5px;
 }
 
-.home-bar {
+header .heading .heading-left img,
+header .heading .heading-right .item img {
+  width: 16px;
+  height: 16px;
+}
+
+header .heading .heading-left span,
+header .heading .heading-right .item span {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+header .heading .heading-right {
   display: flex;
-  justify-content: center;
+  gap: 12px;
+}
+
+header .heading .heading-right .item span {
+  opacity: 0.6;
+}
+
+header .heading .heading-right .line-vertical {
+  height: 16px;
+  width: fit-content;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+header .heading .heading-left span:hover,
+header .heading .heading-left img:hover,
+header .heading .heading-right .item span:hover,
+header .heading .heading-right .item img:hover,
+nav .menu .item a:hover,
+a:hover {
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+nav {
+  width: 100%;
+  height: 60px;
+  background-color: #ffffff;
+  padding: 0 170px;
+  box-shadow: 0 2px 20px rgba(96, 96, 96, 0.3);
+
+  display: flex;
   gap: 90px;
 }
 
-.nav-bar {
+nav img {
+  width: 100px;
+  height: 100%;
+}
+
+nav .menu {
+  height: 100%;
   display: flex;
+  gap: 8px;
   align-items: center;
+}
+
+nav .menu .item {
+  border-radius: 7px;
+  padding: 0 10.5px;
+  width: fit-content;
+}
+nav .menu .item a {
   text-decoration: none;
   color: #1190d4;
-  gap: 90px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 41px;
+  letter-spacing: 0.28px;
+  text-transform: uppercase;
 }
 
-#introduction{
-  color: #ffffff;
-  border: 1px solid #1190d4;
-  border-radius: 7px;
+nav .menu .search {
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: #ffa901;
+  padding: 4.25px 8.2px 7.36px 8.2px;
+}
+
+nav .menu .search img {
+  width: 16.37px;
+  height: 16px;
+}
+
+nav .menu-bar {
+  display: none;
+  width: 27px;
+  height: 27px;
+}
+
+/* click vao item trong menu */
+.link-active {
   background: #1190d4;
-  padding: 10px;
 }
 
-.nav-bar nav a {
-  gap: 20px;
-  padding: 8px 8px;
-  text-decoration: none;
-  color: #1190d4;
-  font-weight: bold;
+.link-active a {
+  color: #fff !important;
 }
 
-.nav-bar nav a:hover {
-  color: #ffffff;
-  border: 1px solid #1190d4;
-  border-radius: 7px;
-  background: #1190d4;
-  padding: 10px;
-  transition: all 0.2s linear;
+/*  */
+.container {
+  margin-top: 90px;
 }
 
 .banner {
@@ -316,157 +397,268 @@ header {
   cursor: pointer;
 }
 
-.footer {
+/*  */
+/* footer */
+footer {
+  background: #fff7f5;
+  padding: 48px 170px 0px 170px;
+}
+
+footer .info-coach {
+  width: 100%;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #fdf8f6;
-  color: #333;
-  font-family: Arial, sans-serif;
-  padding-left: 15px;
-  padding-right: 150px;
+  flex-direction: column;
 }
 
-.footer .container {
-  max-width: 1400px;
-  margin: 0 auto;
+footer .contact,
+footer .info-coach .info-1,
+footer .info-coach .info-2 {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
 }
 
-.footer-content-1 {
+footer .info-coach .info-1 .news {
+  flex: 2;
+  height: fit-content;
+}
+
+footer .info-coach .info-1 .roads,
+footer .info-coach .info-1 .limousine {
+  flex: 1;
+}
+
+footer .info-coach .info-1 .news,
+footer .info-coach .info-1 .roads,
+footer .info-coach .info-1 .limousine {
+  height: 359.5px;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 30px 16px;
+  gap: 12px;
+}
+
+footer .contact .about-us,
+footer .info-coach .info-2 .bus-station {
+  width: calc(100% / 4);
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 30px 16px;
+  gap: 12px;
+}
+
+footer .info-coach .info-2 .list-title-coach {
+  height: fit-content;
   display: flex;
   flex: 1;
 }
 
-.footer-content-1 ul li {
-  list-style: none;
-  color: #767676;
-}
-
-.news {
-  width: 550px;
-  height: 359px;
-  right: 16px;
-  bottom: 30px;
-  left: 16px;
+.list-title-coach .coach {
+  width: calc(100% / 3);
+  display: flex;
+  flex-direction: column;
   gap: 12px;
+  padding: 0 16px 30px 16px;
 }
 
-.route {
-  width: 275px;
-  height: 359px;
-  padding-right: 16px;
-  padding-bottom: 30px;
-  padding-left: 16px;
-  gap: 12px;
+footer .info-coach .info-1 .news p,
+footer .info-coach .info-1 .roads p,
+footer .info-coach .info-1 .limousine p,
+footer .info-coach .info-2 .bus-station p,
+footer .info-coach .info-2 .coach p,
+footer .contact .about-us p {
+  color: #000;
+  font-size: 14.766px;
+  font-weight: 700;
 }
 
-.station {
-  width: 275px;
-  height: 269px;
-  padding-right: 16px;
-  padding-bottom: 30px;
-  padding-left: 16px;
-  gap: 12px;
-}
-
-.station2 {
-  width: 275px;
-  height: 306px;
-  padding-right: 16px;
-  padding-bottom: 30px;
-  padding-left: 12px;
-  gap: 12px;
-}
-
-.more-info {
-  width: 275px;
-  height: 229px;
-  padding-right: 16px;
-  padding-bottom: 30px;
-  padding-left: 16px;
-  gap: 12px;
-}
-
-.certificate {
-  width: 275px;
-  height: 229px;
-  padding-right: 16px;
-  padding-bottom: 30px;
-  padding-left: 16px;
-}
-.menu-bar {
-  display: none;
-}
-
-.side-menu {
-  position: fixed;
-  top: 0;
-  left: -250px; /* Ẩn ra ngoài */
-  width: 250px;
-  height: 60%;
-  background-color: #1295db;
-  color: white;
-  padding: 20px;
-  z-index: 1000;
-}
-
-.side-menu.open {
-  left: 0;
-}
-.side-menu ul {
-  list-style: none;
-  padding: 0;
-}
-
-.side-menu ul li {
-  margin: 15px 0;
-}
-
-.side-menu ul li a {
-  color: white;
+footer .info-coach .info-1 .news a,
+footer .info-coach .info-1 .roads a,
+footer .info-coach .info-1 .limousine a,
+footer .info-coach .info-2 .bus-station a,
+.list-title-coach .coach a,
+footer .contact .about-us a {
   text-decoration: none;
-  font-size: 18px;
+  color: #767676;
+  font-size: 15px;
+  font-weight: 400;
 }
 
-/* Tablet Styles (768px) */
-@media (max-width: 768px) {
-  header {
-    height: auto;
-    padding: 10px 20px;
+.about-us .item-phone .p-1 {
+  color: #000;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.about-us .img1 {
+  height: 55.06px;
+  max-width: 98px;
+  object-fit: cover;
+}
+.about-us .img2 {
+  height: 44.53px;
+  max-width: 98px;
+  object-fit: cover;
+}
+.about-us .img3 {
+  height: 37.06px;
+  max-width: 98px;
+  object-fit: cover;
+}
+
+.about-us .item-phone .p-2 {
+  color: rgba(0, 0, 0, 0.54);
+  font-size: 11.3px;
+  font-weight: 400;
+}
+
+/*  */
+
+@media screen and (min-width: 991px) and (max-width: 1279px) {
+  header,
+  nav {
+    padding: 0 70px;
   }
 
-  .left-header {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  nav {
+    gap: 10px;
   }
-  .right-header {
+
+  /*  */
+  footer {
+    padding: 48px 100px 0px 100px;
+  }
+
+  footer .info-coach {
+    flex-direction: row;
+  }
+
+  footer .info-coach .info-1,
+  footer .info-coach .info-2 {
+    flex-direction: column;
+  }
+
+  footer .contact {
+    gap: 0;
+  }
+  footer .contact .about-us {
+    width: calc(100% / 2);
+  }
+
+  footer .info-coach .info-1 .news,
+  footer .info-coach .info-1 .roads,
+  footer .info-coach .info-1 .limousine {
+    height: fit-content;
+    flex: initial;
+  }
+
+  footer .info-coach .info-2 .bus-station {
+    width: 100%;
+  }
+
+  footer .info-coach .info-2 .list-title-coach {
+    flex-direction: column;
+    width: 100%;
+  }
+  .list-title-coach .coach {
+    width: 100%;
+  }
+}
+
+@media screen and (min-width: 869px) and (max-width: 990px) {
+  header,
+  nav {
+    padding: 0 10px;
+  }
+
+  nav {
+    gap: 10px;
+  }
+
+  main .list-coach .item {
+    width: calc((100% - 40px) / 3);
+  }
+
+  main {
+    padding: 0 100px 80px 100px;
+  }
+
+  /*  */
+  footer {
+    padding: 48px 40px 0px 40px;
+  }
+  footer .info-coach {
+    flex-direction: row;
+  }
+
+  footer .info-coach .info-1,
+  footer .info-coach .info-2 {
+    flex-direction: column;
+  }
+
+  footer .contact {
+    gap: 0;
+  }
+  footer .contact .about-us {
+    width: calc(100% / 2);
+  }
+
+  footer .info-coach .info-1 .news,
+  footer .info-coach .info-1 .roads,
+  footer .info-coach .info-1 .limousine {
+    height: fit-content;
+    flex: initial;
+  }
+
+  footer .info-coach .info-2 .bus-station {
+    width: 100%;
+  }
+
+  footer .info-coach .info-2 .list-title-coach {
+    flex-direction: column;
+    width: 100%;
+  }
+  .list-title-coach .coach {
+    width: 100%;
+  }
+}
+
+/* Tablet Styles (868px) */
+@media screen and (max-width: 868px) {
+  header .heading .heading-right {
     display: none;
   }
-  .menu-bar {
-    display: inline-block;
-    cursor: pointer;
+
+  header .heading {
+    justify-content: center;
   }
-  .logo {
+
+  header {
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  nav {
+    padding: 0 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
-  .home-bar {
-    flex-direction: column;
-    gap: 20px;
-    padding: 15px 20px;
+
+  nav .menu-bar {
+    display: block;
+    width: 27px;
+    height: 27px;
   }
 
-  .nav-bar {
+  nav .menu {
     display: none;
   }
 
-  .nav-bar nav a {
-    padding: 8px 12px;
-    font-size: 14px;
-  }
-
+  /*  */
   .banner {
     height: 400px;
   }
@@ -481,7 +673,7 @@ header {
     line-height: 56px;
   }
 
-  .contact {
+  .text-banner .contact {
     gap: 10px;
   }
 
@@ -574,64 +766,81 @@ header {
     max-width: 350px;
   }
 
-  .footer {
-    padding-left: 40px;
-    padding-right: 40px;
+  /*  */
+  footer {
+    padding: 48px 16px 0px 16px;
+  }
+  footer .info-coach {
+    flex-direction: row;
   }
 
-  .footer-content-1 {
-    flex-wrap: wrap;
-    gap: 20px;
+  footer .info-coach .info-1,
+  footer .info-coach .info-2 {
+    flex-direction: column;
   }
 
-  .news,
-  .route,
-  .station,
-  .station2,
-  .more-info,
-  .certificate {
-    width: calc(50% - 20px);
-    padding: 10px 0;
+  footer .contact {
+    gap: 0;
+  }
+  footer .contact .about-us {
+    width: calc(100% / 2);
   }
 
-  .certificate img {
-    width: 80px;
-    height: auto;
+  footer .info-coach .info-1 .news,
+  footer .info-coach .info-1 .roads,
+  footer .info-coach .info-1 .limousine {
+    height: fit-content;
+    flex: initial;
+  }
+
+  footer .info-coach .info-2 .bus-station {
+    width: 100%;
+  }
+
+  footer .info-coach .info-2 .list-title-coach {
+    flex-direction: column;
+    width: 100%;
+  }
+  .list-title-coach .coach {
+    width: 100%;
   }
 }
 
-/* Mobile Styles (390px) */
-@media (max-width: 390px) {
+/* Mobile Styles (400px) */
+@media (max-width: 400px) {
+  header .heading .heading-right {
+    display: none;
+  }
+
   header {
-    flex-direction: column;
-    height: auto;
-    padding: 10px;
-    text-align: center;
-  }
-
-  .left-header,
-  .right-header {
+    padding: 0;
+    display: flex;
+    align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
   }
 
-  .home-bar {
-    flex-direction: column;
+  header .heading {
+    justify-content: center;
+  }
+
+  nav {
+    padding: 0 16px;
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 20px;
   }
 
-  .nav-bar {
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .nav-bar nav a {
+  nav .menu-bar {
     display: block;
-    padding: 10px;
+    width: 27px;
+    height: 27px;
   }
 
+  nav .menu {
+    display: none;
+  }
+
+  /*  */
   .banner-img {
     height: auto;
   }
@@ -701,24 +910,47 @@ header {
     width: 100%;
   }
 
-  .footer {
-    flex-direction: column;
-    padding: 20px;
-    text-align: center;
+  footer {
+    padding: 48px 16px 0px 16px;
   }
 
-  .footer-content-1 {
+  footer .info-coach .info-1,
+  footer .info-coach {
     flex-direction: column;
+  }
+
+  footer .info-coach .info-2 {
+    display: flex;
+    flex-direction: row !important;
+    flex-wrap: nowrap;
     gap: 20px;
   }
 
-  .news,
-  .route,
-  .station,
-  .station2,
-  .more-info,
-  .certificate {
+  footer .contact {
+    gap: 0;
+  }
+  footer .contact .about-us {
+    width: calc(100% / 2);
+  }
+
+  footer .info-coach .info-1 .news,
+  footer .info-coach .info-1 .roads,
+  footer .info-coach .info-1 .limousine {
+    height: fit-content;
+    flex: initial;
+  }
+
+  footer .info-coach .info-2 .bus-station {
+    width: 45%;
+    height: fit-content;
+  }
+
+  footer .info-coach .info-2 .list-title-coach {
+    flex-direction: row;
+    flex-wrap: wrap;
     width: 100%;
-    padding: 10px 0;
+  }
+  .list-title-coach .coach {
+    width: 100%;
   }
 }
