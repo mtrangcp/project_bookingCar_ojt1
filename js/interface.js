@@ -237,3 +237,29 @@ document.addEventListener('click', (event) => {
         dropdown.classList.remove('active'); 
     }
 });
+
+const departure = document.querySelector("#start");
+const destination = document.querySelector("#end");
+const departureList = document.querySelectorAll("#city");
+
+departure.addEventListener("click", function(){
+  departure.style.display = "none";
+  departureList[0].style.display = "block";
+});
+destination.addEventListener("click", function(){
+  destination.style.display = "none";
+  departureList[1].style.display = "block";
+});
+function getSelectedStart(){
+  departure.style.display = "block";
+  departure.textContent = `${departureList[0].value}`;
+  departureList[0].style.display = "none";
+  sessionStorage.setItem("start", departureList[0].value);
+}
+
+function getSelectedEnd(){
+  destination.style.display = "block";
+  destination.textContent = `${departureList[1].value}`;
+  departureList[1].style.display = "none";
+  sessionStorage.setItem("end", departureList[1].value);
+}

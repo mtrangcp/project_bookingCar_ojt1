@@ -25,10 +25,13 @@ function render() {
     const diffHours = Math.floor(diffTime / (1000 * 60 * 60));
     const diffMinutes = Math.floor((diffTime / (1000 * 60)) % 60);
     let estimateTime = "";
-
+    console.log(diffHours.length);
+    
     if (diffMinutes == "0") {
       estimateTime = `${diffHours}:${diffMinutes}0`;
-    } else {
+    } else if(diffHours < 10){
+      estimateTime = `0${diffHours}:${diffMinutes}`;
+    }else{
       estimateTime = `${diffHours}:${diffMinutes}`;
     }
 
@@ -173,3 +176,10 @@ function render() {
   });
 }
 render();
+
+const start = document.querySelector("#start");
+const end = document.querySelector("#end");
+start.textContent = `${sessionStorage.getItem("start")}`;
+end.textContent = `${sessionStorage.getItem("end")}`;
+document.querySelector("#departure").textContent = `${sessionStorage.getItem("start")}`;
+document.querySelector("#destination").textContent = `${sessionStorage.getItem("end")}`;
