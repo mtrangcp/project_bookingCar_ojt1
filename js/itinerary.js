@@ -1,3 +1,26 @@
+
+document.querySelectorAll(".btn-view").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    const busId = link
+    .closest("tr")
+    .querySelector("td:nth-child(1)").textContent;
+    const start = link
+    .closest("tr")
+    .querySelector("td:nth-child(2)").textContent;
+    const arrival = link
+      .closest("tr")
+      .querySelector("td:nth-child(3)").textContent;
+    const timeStart = link
+      .closest("tr") 
+      .querySelector("td:nth-child(4)").textContent;
+    const timeEnd = link
+      .closest("tr")
+      .querySelector("td:nth-child(5)").textContent;
+    const status = link
+      .closest("tr")
+      .querySelector("td:nth-child(6)").textContent;
+
 document.addEventListener("DOMContentLoaded", () => {
   const table = document.querySelector(".itinerary-table tbody");
   const addButton = document.querySelector(".btn-add");
