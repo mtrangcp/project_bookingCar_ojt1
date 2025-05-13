@@ -7,7 +7,7 @@ localStorage.setItem("account", JSON.stringify(accountLocals));
 const registerButton = document.querySelector(".register");
 
 registerButton.addEventListener("click", function (event) {
-  event.preventDefault();
+  event.preventDefault(); 
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
@@ -76,7 +76,7 @@ registerButton.addEventListener("click", function (event) {
               icon: "success",
               title: "Đăng kí thành công",
             }).then(() => {
-              window.location.replace("../pages/login.html");
+              window.location.href = "../pages/login.html";
             });
           }, 500);
       }
@@ -100,27 +100,5 @@ registerButton.addEventListener("click", function (event) {
     }
   }
 
-  const newAccount = {
-    username: username.value,
-    email: email.value,
-    password: password.value,
-  };
-  accountLocals.push(newAccount);
-  localStorage.setItem("account", JSON.stringify(accountLocals));
-
-  setTimeout(() => {
-    Swal.fire({
-      icon: "success",
-      title: "Đăng kí thành công",
-    }).then(() => {
-      window.location.replace("../pages/login.html");
-    });
-  }, 500);
 });
-function checkIfUserLogin() {
-  const login = JSON.parse(localStorage.getItem("currentUser")) || [];
-  if (login.length != 0) {
-    window.history.back();
-  }
-}
-checkIfUserLogin();
+
