@@ -132,6 +132,7 @@ imgInput.addEventListener("change", function () {
   }
 });
 
+// ban ghi moi nhat
 btnAddTrademark.addEventListener("click", function () {
   if (nameInput.value.trim()) {
     trademarkArray = JSON.parse(localStorage.getItem("trademarkArray")) || [];
