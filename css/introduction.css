@@ -437,7 +437,9 @@ footer .info-coach .info-1 .limousine {
   padding: 0 16px 30px 16px;
   gap: 12px;
 }
-
+footer .contact {
+  gap: 0;
+}
 footer .contact .about-us,
 footer .info-coach .info-2 .bus-station {
   width: calc(100% / 4);

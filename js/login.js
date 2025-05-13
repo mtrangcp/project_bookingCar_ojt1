@@ -7,6 +7,16 @@ const userAccount = JSON.parse(localStorage.getItem("account")) || [
     role: "admin",
   },
 ];
+
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+if (currentUser) {
+  if (currentUser.role === "admin") {
+    window.location.replace("../pages/admin.html");
+  } else {
+    window.location.replace("../pages/interface.html");
+  }
+}
+
 localStorage.setItem("account", JSON.stringify(userAccount));
 window.addEventListener("load", function () {
   const savedEmail = localStorage.getItem("rememberedEmail");
@@ -20,7 +30,6 @@ window.addEventListener("load", function () {
 
 document.querySelector(".login").addEventListener("click", function (e) {
   e.preventDefault();
-
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value.trim();
   const remember = document.getElementById("rememberMe").checked;
@@ -75,10 +84,6 @@ document.querySelector(".login").addEventListener("click", function (e) {
     });
   }
 });
-function checkIfUserLogin() {
-  const login = JSON.parse(localStorage.getItem("currentUser")) || [];
-  if (login.length != 0) {
-    window.history.back();
-  }
-}
-checkIfUserLogin();
+
+
+

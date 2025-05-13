@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", () => {
   const table = document.querySelector(".itinerary-table tbody");
   const addButton = document.querySelector(".btn-add");

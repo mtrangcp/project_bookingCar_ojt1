@@ -188,6 +188,7 @@ btnAddTrademark.addEventListener("click", function () {
 });
 
 function renderListTrademark(array) {
+
   let listTrademark = document.querySelector("#listData");
   listTrademark.innerHTML = "";
 

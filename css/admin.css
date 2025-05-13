@@ -241,9 +241,16 @@ aside .menu .item span {
   background: white;
   border: 1px solid #ccc;
   padding: 10px;
+  right: 30px;
+  width: 240%;
 }
 
 .dropdown.active {
+  display: block;
+}
+
+.dropdown a{
+  width: 200%;
   display: block;
 }
 
@@ -252,3 +259,8 @@ aside .menu .item span {
   display: inline-block;
 }
 
+#logout-link{
+  display: block;
+ text-decoration: none;
+
+}
