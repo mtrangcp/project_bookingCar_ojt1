@@ -10,41 +10,42 @@ const totalPages = Math.ceil(coachItems.length / itemsPerPage);
 const trademarkArray = JSON.parse(localStorage.getItem("trademarkArray")) || [];
 
 function showPage(page) {
-currentPage = page;
-// Ẩn tất cả
-coachItems.forEach((item, index) => {
-    item.style.display = (index >= (page - 1) * itemsPerPage && index < page * itemsPerPage)
-    ? "flex"
-    : "none";
-});
-pageButtons.forEach((btn) => btn.classList.remove("btn-active"));
-pageButtons.forEach((btn) => {
+  currentPage = page;
+  // Ẩn tất cả
+  coachItems.forEach((item, index) => {
+    item.style.display =
+      index >= (page - 1) * itemsPerPage && index < page * itemsPerPage
+        ? "flex"
+        : "none";
+  });
+  pageButtons.forEach((btn) => btn.classList.remove("btn-active"));
+  pageButtons.forEach((btn) => {
     if (btn.textContent === page.toString()) {
-    btn.classList.add("btn-active");
+      btn.classList.add("btn-active");
     }
-});
+  });
 }
 pageButtons.forEach((btn) => {
-btn.addEventListener("click", () => {
+  btn.addEventListener("click", () => {
     const pageNum = parseInt(btn.textContent);
     if (!isNaN(pageNum)) {
-    showPage(pageNum);
+      showPage(pageNum);
     }
-});
+  });
 });
 
 // Nút prev
 prevBtn.addEventListener("click", () => {
-if (currentPage > 1) {
+  if (currentPage > 1) {
     showPage(currentPage - 1);
-}
+  }
 });
 
 // Nút next
 nextBtn.addEventListener("click", () => {
-if (currentPage < totalPages) {
+  if (currentPage < totalPages) {
     showPage(currentPage + 1);
-}
+  }
 });
 
 const listCoach = document.querySelector(".list-coach");
