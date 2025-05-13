@@ -253,3 +253,8 @@ aside .menu .item span {
   display: inline-block;
 }
 
+#logout-link{
+  display: block;
+ text-decoration: none;
+
+}
