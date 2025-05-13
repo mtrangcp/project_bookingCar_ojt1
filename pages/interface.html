@@ -65,13 +65,147 @@
         <div class="optionBookTicketListOverLay">
           <div class="optionBookTicketList">
             <span class="optionBookTicket"
-              >Điểm Khởi Hành <br /><span class="text2"
+              >Điểm Khởi Hành <br /><span class="text2" id="start"
                 >Chọn Điểm Khởi Hành</span
-              ></span
-            >
+              >
+              <select name="city" id="city" onchange="getSelectedStart()">
+                <option value="">-- Chọn tỉnh/thành phố --</option>
+                <option value="Hà Nội">Hà Nội</option>
+                <option value="Hồ Chí Minh">Hồ Chí Minh</option>
+                <option value="Hải Phòng">Hải Phòng</option>
+                <option value="Đà Nẵng">Đà Nẵng</option>
+                <option value="Cần Thơ">Cần Thơ</option>
+                <option value="An Giang">An Giang</option>
+                <option value="Bà Rịa - Vũng Tàu">Bà Rịa - Vũng Tàu</option>
+                <option value="Bắc Giang">Bắc Giang</option>
+                <option value="Bắc Kạn">Bắc Kạn</option>
+                <option value="Bạc Liêu">Bạc Liêu</option>
+                <option value="Bắc Ninh">Bắc Ninh</option>
+                <option value="Bến Tre">Bến Tre</option>
+                <option value="Bình Định">Bình Định</option>
+                <option value="Bình Dương">Bình Dương</option>
+                <option value="Bình Phước">Bình Phước</option>
+                <option value="Bình Thuận">Bình Thuận</option>
+                <option value="Cà Mau">Cà Mau</option>
+                <option value="Cao Bằng">Cao Bằng</option>
+                <option value="Đắk Lắk">Đắk Lắk</option>
+                <option value="Đắk Nông">Đắk Nông</option>
+                <option value="Điện Biên">Điện Biên</option>
+                <option value="Đồng Nai">Đồng Nai</option>
+                <option value="Đồng Tháp">Đồng Tháp</option>
+                <option value="Gia Lai">Gia Lai</option>
+                <option value="Hà Giang">Hà Giang</option>
+                <option value="Hà Nam">Hà Nam</option>
+                <option value="Hà Tĩnh">Hà Tĩnh</option>
+                <option value="Hải Dương">Hải Dương</option>
+                <option value="Hậu Giang">Hậu Giang</option>
+                <option value="Hòa Bình">Hòa Bình</option>
+                <option value="Hưng Yên">Hưng Yên</option>
+                <option value="Khánh Hòa">Khánh Hòa</option>
+                <option value="Kiên Giang">Kiên Giang</option>
+                <option value="Kon Tum">Kon Tum</option>
+                <option value="Lai Châu">Lai Châu</option>
+                <option value="Lâm Đồng">Lâm Đồng</option>
+                <option value="Lạng Sơn">Lạng Sơn</option>
+                <option value="Lào Cai">Lào Cai</option>
+                <option value="Long An">Long An</option>
+                <option value="Nam Định">Nam Định</option>
+                <option value="Nghệ An">Nghệ An</option>
+                <option value="Ninh Bình">Ninh Bình</option>
+                <option value="Ninh Thuận">Ninh Thuận</option>
+                <option value="Phú Thọ">Phú Thọ</option>
+                <option value="Phú Yên">Phú Yên</option>
+                <option value="Quảng Bình">Quảng Bình</option>
+                <option value="Quảng Nam">Quảng Nam</option>
+                <option value="Quảng Ngãi">Quảng Ngãi</option>
+                <option value="Quảng Ninh">Quảng Ninh</option>
+                <option value="Quảng Trị">Quảng Trị</option>
+                <option value="Sóc Trăng">Sóc Trăng</option>
+                <option value="Sơn La">Sơn La</option>
+                <option value="Tây Ninh">Tây Ninh</option>
+                <option value="Thái Bình">Thái Bình</option>
+                <option value="Thái Nguyên">Thái Nguyên</option>
+                <option value="Thanh Hóa">Thanh Hóa</option>
+                <option value="Thừa Thiên Huế">Thừa Thiên Huế</option>
+                <option value="Tiền Giang">Tiền Giang</option>
+                <option value="Trà Vinh">Trà Vinh</option>
+                <option value="Tuyên Quang">Tuyên Quang</option>
+                <option value="Vĩnh Long">Vĩnh Long</option>
+                <option value="Vĩnh Phúc">Vĩnh Phúc</option>
+                <option value="Yên Bái">Yên Bái</option>
+              </select>
+            </span>
+
             <span class="optionBookTicket"
-              >Điểm Đến <br /><span class="text2">Chọn Điểm Đến</span></span
-            >
+              >Điểm Đến <br /><span class="text2" id="end">Chọn Điểm Đến</span>
+              <select name="city" id="city" onchange="getSelectedEnd()">
+                <option value="">-- Chọn tỉnh/thành phố --</option>
+                <option value="Hà Nội">Hà Nội</option>
+                <option value="Hồ Chí Minh">Hồ Chí Minh</option>
+                <option value="Hải Phòng">Hải Phòng</option>
+                <option value="Đà Nẵng">Đà Nẵng</option>
+                <option value="Cần Thơ">Cần Thơ</option>
+                <option value="An Giang">An Giang</option>
+                <option value="Bà Rịa - Vũng Tàu">Bà Rịa - Vũng Tàu</option>
+                <option value="Bắc Giang">Bắc Giang</option>
+                <option value="Bắc Kạn">Bắc Kạn</option>
+                <option value="Bạc Liêu">Bạc Liêu</option>
+                <option value="Bắc Ninh">Bắc Ninh</option>
+                <option value="Bến Tre">Bến Tre</option>
+                <option value="Bình Định">Bình Định</option>
+                <option value="Bình Dương">Bình Dương</option>
+                <option value="Bình Phước">Bình Phước</option>
+                <option value="Bình Thuận">Bình Thuận</option>
+                <option value="Cà Mau">Cà Mau</option>
+                <option value="Cao Bằng">Cao Bằng</option>
+                <option value="Đắk Lắk">Đắk Lắk</option>
+                <option value="Đắk Nông">Đắk Nông</option>
+                <option value="Điện Biên">Điện Biên</option>
+                <option value="Đồng Nai">Đồng Nai</option>
+                <option value="Đồng Tháp">Đồng Tháp</option>
+                <option value="Gia Lai">Gia Lai</option>
+                <option value="Hà Giang">Hà Giang</option>
+                <option value="Hà Nam">Hà Nam</option>
+                <option value="Hà Tĩnh">Hà Tĩnh</option>
+                <option value="Hải Dương">Hải Dương</option>
+                <option value="Hậu Giang">Hậu Giang</option>
+                <option value="Hòa Bình">Hòa Bình</option>
+                <option value="Hưng Yên">Hưng Yên</option>
+                <option value="Khánh Hòa">Khánh Hòa</option>
+                <option value="Kiên Giang">Kiên Giang</option>
+                <option value="Kon Tum">Kon Tum</option>
+                <option value="Lai Châu">Lai Châu</option>
+                <option value="Lâm Đồng">Lâm Đồng</option>
+                <option value="Lạng Sơn">Lạng Sơn</option>
+                <option value="Lào Cai">Lào Cai</option>
+                <option value="Long An">Long An</option>
+                <option value="Nam Định">Nam Định</option>
+                <option value="Nghệ An">Nghệ An</option>
+                <option value="Ninh Bình">Ninh Bình</option>
+                <option value="Ninh Thuận">Ninh Thuận</option>
+                <option value="Phú Thọ">Phú Thọ</option>
+                <option value="Phú Yên">Phú Yên</option>
+                <option value="Quảng Bình">Quảng Bình</option>
+                <option value="Quảng Nam">Quảng Nam</option>
+                <option value="Quảng Ngãi">Quảng Ngãi</option>
+                <option value="Quảng Ninh">Quảng Ninh</option>
+                <option value="Quảng Trị">Quảng Trị</option>
+                <option value="Sóc Trăng">Sóc Trăng</option>
+                <option value="Sơn La">Sơn La</option>
+                <option value="Tây Ninh">Tây Ninh</option>
+                <option value="Thái Bình">Thái Bình</option>
+                <option value="Thái Nguyên">Thái Nguyên</option>
+                <option value="Thanh Hóa">Thanh Hóa</option>
+                <option value="Thừa Thiên Huế">Thừa Thiên Huế</option>
+                <option value="Tiền Giang">Tiền Giang</option>
+                <option value="Trà Vinh">Trà Vinh</option>
+                <option value="Tuyên Quang">Tuyên Quang</option>
+                <option value="Vĩnh Long">Vĩnh Long</option>
+                <option value="Vĩnh Phúc">Vĩnh Phúc</option>
+                <option value="Yên Bái">Yên Bái</option>
+              </select>
+            </span>
+
             <span class="optionBookTicket"
               >Ngày Khởi Hành <br /><span class="text2"
                 ><img
@@ -377,262 +511,306 @@
               </div>
             </div>
           </div>
-      </div>
-      <div class="content-header">
-        <span class="contentHeader">Bến Xe Phổ Biến</span>
-      </div>
-      <div class="placeFirstList">
-        <img src="../assets/icons/back.png" width="26.67px" height="26.67px" id="busStationBackButton"/>
-        <div class="busList">
-          <img src="../assets/images/BX-1.jpg.png" width="272px" height="159px" />
-          <br />
-          <span class="busOwner">Bến xe Miền Đông Mới</span>
         </div>
-        <div class="busList">
-          <img src="../assets/images/BX-2.png" width="272px" height="159px" />
-          <br />
-          <span class="busOwner">Bến xe Miền Tây</span>
+        <div class="content-header">
+          <span class="contentHeader">Bến Xe Phổ Biến</span>
         </div>
-        <div class="busList">
-          <img src="../assets/images/BX-3.png" width="272px" height="159px" />
-          <br />
-          <span class="busOwner">Bến xe Giáp Bát</span>
-        </div>
-        <div class="busList">
-          <img src="../assets/images/BX-4.png" width="272px" height="159px" />
-          <br />
-          <span class="busOwner">Bến xe Mỹ Đình</span>
-        </div>
-        <img
-          src="../assets/icons/continue.png"
-          width="26.67px"
-          height="26.67px"
-          id="busStationContinueButton"
-        />
-      </div>
-      <div class="hiddenButton">
-        <img src="../assets/icons/back.png" width="26.67px" height="26.67px" id="busStationBackButton2"/>
-        <img
-          src="../assets/icons/continue.png"
-          width="26.67px"
-          height="26.67px"
-          id="busStationContinueButton2"
-        />
-      </div>
-      <div class="content-header">
-        <span class="contentHeader">Nền Tảng Kết Nối Người Dùng Và Nhà xe</span>
-      </div>
-      <div class="famousPlatform">
-        <div class="firstPlatformRow">
-          <div class="platform">
+        <div class="placeFirstList">
+          <img
+            src="../assets/icons/back.png"
+            width="26.67px"
+            height="26.67px"
+            id="busStationBackButton"
+          />
+          <div class="busList">
             <img
-              src="../assets/icons/satisfaction.png.png"
-              width="64px"
-              height="64px"
+              src="../assets/images/BX-1.jpg.png"
+              width="272px"
+              height="159px"
             />
-            <div>
-              <span class="highlightText">ĐÁP ỨNG MỌI NHU CẦU TÌM KIẾM</span>
-              <br />
-              <span class="normalText"
-                >Với hơn 5000+ tuyến đường và 1500+ nhà xe trên khắp cả
-                nước</span
-              >
-            </div>
+            <br />
+            <span class="busOwner">Bến xe Miền Đông Mới</span>
           </div>
-          <div class="platform">
-            <img
-              src="../assets/icons/ribbon.png.png"
-              width="64px"
-              height="64px"
-            />
-            <div>
-              <span class="highlightText">ĐẢM BẢO CÓ VÉ</span>
-              <br />
-              <span class="normalText"
-                >Hoàn ngay 150% nếu không có vé, mang đến hành trình trọn
-                vẹn</span
-              >
-            </div>
+          <div class="busList">
+            <img src="../assets/images/BX-2.png" width="272px" height="159px" />
+            <br />
+            <span class="busOwner">Bến xe Miền Tây</span>
           </div>
+          <div class="busList">
+            <img src="../assets/images/BX-3.png" width="272px" height="159px" />
+            <br />
+            <span class="busOwner">Bến xe Giáp Bát</span>
+          </div>
+          <div class="busList">
+            <img src="../assets/images/BX-4.png" width="272px" height="159px" />
+            <br />
+            <span class="busOwner">Bến xe Mỹ Đình</span>
+          </div>
+          <img
+            src="../assets/icons/continue.png"
+            width="26.67px"
+            height="26.67px"
+            id="busStationContinueButton"
+          />
         </div>
-        <div class="secondPlatformRow">
-          <div class="platform">
-            <img
-              src="../assets/icons/cooperate.png.png"
-              width="64px"
-              height="64px"
-            />
-            <div>
-              <span class="highlightText">CAM KẾT GIỮ VÉ</span>
-              <br />
-              <span class="normalText"
-                >Vivutoday cam kết hoàn 150% nếu nhà xe không giữ vé</span
-              >
-            </div>
-          </div>
-          <div class="platform">
-            <img
-              src="../assets/icons/telephone.png.png"
-              width="64px"
-              height="64px"
-            />
-            <div>
-              <span class="highlightText">TỔNG ĐÀI HỖ TRỢ KHÁCH HÀNG 24/7</span>
-              <br />
-              <span class="normalText"
-                >Giải quyết kịp thời vấn đề của khách hàng một cách nhanh
-                chóng</span
-              >
-            </div>
-          </div>
+        <div class="hiddenButton">
+          <img
+            src="../assets/icons/back.png"
+            width="26.67px"
+            height="26.67px"
+            id="busStationBackButton2"
+          />
+          <img
+            src="../assets/icons/continue.png"
+            width="26.67px"
+            height="26.67px"
+            id="busStationContinueButton2"
+          />
         </div>
-      </div>
-      <div class="content-header">
-        <span class="contentHeader">Vivutoday Được Nhắc Tên Trên</span>
-      </div>
-      <div class="logoDonator">
-        <img src="../assets/icons/24h-logo.png.png" width="10%" height="50vh" class="logoItem" />
-        <img src="../assets/icons/vtc-news.png.png" width="10%" height="50vh" class="logoItem" />
-        <img src="../assets/icons/Eva-Logo.png.png" width="10%" height="50vh" class="logoItem" />
-        <img src="../assets/icons/Afamily.png.png" width="10%" height="50vh" class="logoItem" />
-        <img
-          src="../assets/icon/logo-bao-ba-ria-vung-tau.png.png"
-          width="10%"
-          height="50vh" class="logoItem"
-        />
-        <img
-          src="../assets/icon/logo-bao-da-nang-online.png.png"
-          width="10%"
-          height="50vh" class="logoItem"
-        />
-      </div>
-    </content>
-    <footer class="footer">
-      <div class="footer-top">
-        <div class="footer-column">
-          <h4>Tin tức</h4>
-          <a href="#">Xe Limousine – Đẳng cấp hạng thương gia thời đại mới</a>
-          <a href="#"
-            >Tổng quan các bến xe Vũng Tàu – Giới thiệu thông tin lịch trình nhà
-            xe</a
+        <div class="content-header">
+          <span class="contentHeader"
+            >Nền Tảng Kết Nối Người Dùng Và Nhà xe</span
           >
-          <a href="#">Top 31 nhà xe limousine, xe giường nằm đi Đà Lạt</a>
         </div>
-        <div class="footer-column">
-          <h4>Tuyến đường</h4>
-          <a href="#">Xe đi Buôn Mê Thuột từ Sài Gòn</a>
-          <a href="#">Xe đi Vũng Tàu từ Sài Gòn</a>
-          <a href="#">Xe đi Nha Trang từ Sài Gòn</a>
-          <a href="#">Xe đi Đà Lạt từ Sài Gòn</a>
-          <a href="#">Xe đi Sapa từ Hà Nội</a>
-          <a href="#">Xe đi Hải Phòng từ Hà Nội</a>
-          <a href="#">Xe đi Vinh từ Hà Nội</a>
+        <div class="famousPlatform">
+          <div class="firstPlatformRow">
+            <div class="platform">
+              <img
+                src="../assets/icons/satisfaction.png.png"
+                width="64px"
+                height="64px"
+              />
+              <div>
+                <span class="highlightText">ĐÁP ỨNG MỌI NHU CẦU TÌM KIẾM</span>
+                <br />
+                <span class="normalText"
+                  >Với hơn 5000+ tuyến đường và 1500+ nhà xe trên khắp cả
+                  nước</span
+                >
+              </div>
+            </div>
+            <div class="platform">
+              <img
+                src="../assets/icons/ribbon.png.png"
+                width="64px"
+                height="64px"
+              />
+              <div>
+                <span class="highlightText">ĐẢM BẢO CÓ VÉ</span>
+                <br />
+                <span class="normalText"
+                  >Hoàn ngay 150% nếu không có vé, mang đến hành trình trọn
+                  vẹn</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="secondPlatformRow">
+            <div class="platform">
+              <img
+                src="../assets/icons/cooperate.png.png"
+                width="64px"
+                height="64px"
+              />
+              <div>
+                <span class="highlightText">CAM KẾT GIỮ VÉ</span>
+                <br />
+                <span class="normalText"
+                  >Vivutoday cam kết hoàn 150% nếu nhà xe không giữ vé</span
+                >
+              </div>
+            </div>
+            <div class="platform">
+              <img
+                src="../assets/icons/telephone.png.png"
+                width="64px"
+                height="64px"
+              />
+              <div>
+                <span class="highlightText"
+                  >TỔNG ĐÀI HỖ TRỢ KHÁCH HÀNG 24/7</span
+                >
+                <br />
+                <span class="normalText"
+                  >Giải quyết kịp thời vấn đề của khách hàng một cách nhanh
+                  chóng</span
+                >
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="footer-column">
-          <h4>Xe Limousine</h4>
-          <a href="#">Xe Limousine đi Đà Lạt từ Sài Gòn</a>
-          <a href="#">Xe Limousine đi Vũng Tàu từ Sài Gòn</a>
-          <a href="#">Xe Limousine đi Nha Trang từ Sài Gòn</a>
-          <a href="#">Xe Limousine đi Hải Phòng từ Hà Nội</a>
-          <a href="#">Xe Limousine đi Hạ Long từ Hà Nội</a>
-          <a href="#">Xe Limousine đi Sapa từ Hà Nội</a>
-          <a href="#">Xe Limousine đi Quảng Ninh từ Hà Nội</a>
+        <div class="content-header">
+          <span class="contentHeader">Vivutoday Được Nhắc Tên Trên</span>
         </div>
-      </div>
+        <div class="logoDonator">
+          <img
+            src="../assets/icons/24h-logo.png.png"
+            width="10%"
+            height="50vh"
+            class="logoItem"
+          />
+          <img
+            src="../assets/icons/vtc-news.png.png"
+            width="10%"
+            height="50vh"
+            class="logoItem"
+          />
+          <img
+            src="../assets/icons/Eva-Logo.png.png"
+            width="10%"
+            height="50vh"
+            class="logoItem"
+          />
+          <img
+            src="../assets/icons/Afamily.png.png"
+            width="10%"
+            height="50vh"
+            class="logoItem"
+          />
+          <img
+            src="../assets/icon/logo-bao-ba-ria-vung-tau.png.png"
+            width="10%"
+            height="50vh"
+            class="logoItem"
+          />
+          <img
+            src="../assets/icon/logo-bao-da-nang-online.png.png"
+            width="10%"
+            height="50vh"
+            class="logoItem"
+          />
+        </div>
+      </content>
+      <footer class="footer">
+        <div class="footer-top">
+          <div class="footer-column">
+            <h4>Tin tức</h4>
+            <a href="#">Xe Limousine – Đẳng cấp hạng thương gia thời đại mới</a>
+            <a href="#"
+              >Tổng quan các bến xe Vũng Tàu – Giới thiệu thông tin lịch trình
+              nhà xe</a
+            >
+            <a href="#">Top 31 nhà xe limousine, xe giường nằm đi Đà Lạt</a>
+          </div>
+          <div class="footer-column">
+            <h4>Tuyến đường</h4>
+            <a href="#">Xe đi Buôn Mê Thuột từ Sài Gòn</a>
+            <a href="#">Xe đi Vũng Tàu từ Sài Gòn</a>
+            <a href="#">Xe đi Nha Trang từ Sài Gòn</a>
+            <a href="#">Xe đi Đà Lạt từ Sài Gòn</a>
+            <a href="#">Xe đi Sapa từ Hà Nội</a>
+            <a href="#">Xe đi Hải Phòng từ Hà Nội</a>
+            <a href="#">Xe đi Vinh từ Hà Nội</a>
+          </div>
+          <div class="footer-column">
+            <h4>Xe Limousine</h4>
+            <a href="#">Xe Limousine đi Đà Lạt từ Sài Gòn</a>
+            <a href="#">Xe Limousine đi Vũng Tàu từ Sài Gòn</a>
+            <a href="#">Xe Limousine đi Nha Trang từ Sài Gòn</a>
+            <a href="#">Xe Limousine đi Hải Phòng từ Hà Nội</a>
+            <a href="#">Xe Limousine đi Hạ Long từ Hà Nội</a>
+            <a href="#">Xe Limousine đi Sapa từ Hà Nội</a>
+            <a href="#">Xe Limousine đi Quảng Ninh từ Hà Nội</a>
+          </div>
+        </div>
 
-      <div class="footer-middle">
-        <div class="footer-list">
-          <h4>Bến xe</h4>
-          <a href="#">Bến xe Miền Đông</a>
-          <a href="#">Bến xe Trung tâm Đà Nẵng</a>
-          <a href="#">Bến xe Gia Lâm</a>
-          <a href="#">Bến xe Mỹ Đình</a>
-          <a href="#">Bến xe An Sương</a>
-          <a href="#">Bến xe Nước Ngầm</a>
-          <a href="#">Bến xe Miền Tây</a>
+        <div class="footer-middle">
+          <div class="footer-list">
+            <h4>Bến xe</h4>
+            <a href="#">Bến xe Miền Đông</a>
+            <a href="#">Bến xe Trung tâm Đà Nẵng</a>
+            <a href="#">Bến xe Gia Lâm</a>
+            <a href="#">Bến xe Mỹ Đình</a>
+            <a href="#">Bến xe An Sương</a>
+            <a href="#">Bến xe Nước Ngầm</a>
+            <a href="#">Bến xe Miền Tây</a>
+          </div>
+          <div class="footer-list">
+            <h4>Nhà xe</h4>
+            <a href="#">Xe Sao Việt</a>
+            <a href="#">Xe Hoa Mai</a>
+            <a href="#">Xe Hạ Long Travel</a>
+            <a href="#">Xe Quốc Đạt</a>
+            <a href="#">Xe Thanh Bình Xanh</a>
+            <a href="#">Xe Thiện Thành Limousine</a>
+            <a href="#">Xe Hồng Sơn Phú Yên</a>
+            <a href="#">Xe Tiến Oanh</a>
+          </div>
+          <div class="footer-list">
+            <h4></h4>
+            <a href="#">Xe Hải Âu</a>
+            <a href="#">Xe Chín Nghĩa</a>
+            <a href="#">Xe Hưng Long</a>
+            <a href="#">Xe Kim Mạnh Hùng</a>
+            <a href="#">Xe Tuấn Hưng</a>
+            <a href="#">Xe Khanh Phong</a>
+            <a href="#">Xe An Anh (Quê Hương)</a>
+            <a href="#">Xe Minh Quốc</a>
+          </div>
+          <div class="footer-list">
+            <h4></h4>
+            <a href="#">Xe Văn Minh</a>
+            <a href="#">Xe Anh Tuyến</a>
+            <a href="#">Xe Điền Linh</a>
+            <a href="#">Xe Hạnh Cafe</a>
+            <a href="#">Xe Tuấn Nga</a>
+            <a href="#">Xe Ngọc Ánh Sài Gòn</a>
+            <a href="#">Xe Hùng Cường</a>
+            <a href="#">Xe Thuận Tiến</a>
+          </div>
         </div>
-        <div class="footer-list">
-          <h4>Nhà xe</h4>
-          <a href="#">Xe Sao Việt</a>
-          <a href="#">Xe Hoa Mai</a>
-          <a href="#">Xe Hạ Long Travel</a>
-          <a href="#">Xe Quốc Đạt</a>
-          <a href="#">Xe Thanh Bình Xanh</a>
-          <a href="#">Xe Thiện Thành Limousine</a>
-          <a href="#">Xe Hồng Sơn Phú Yên</a>
-          <a href="#">Xe Tiến Oanh</a>
-        </div>
-        <div class="footer-list">
-          <h4></h4>
-          <a href="#">Xe Hải Âu</a>
-          <a href="#">Xe Chín Nghĩa</a>
-          <a href="#">Xe Hưng Long</a>
-          <a href="#">Xe Kim Mạnh Hùng</a>
-          <a href="#">Xe Tuấn Hưng</a>
-          <a href="#">Xe Khanh Phong</a>
-          <a href="#">Xe An Anh (Quê Hương)</a>
-          <a href="#">Xe Minh Quốc</a>
-        </div>
-        <div class="footer-list">
-          <h4></h4>
-          <a href="#">Xe Văn Minh</a>
-          <a href="#">Xe Anh Tuyến</a>
-          <a href="#">Xe Điền Linh</a>
-          <a href="#">Xe Hạnh Cafe</a>
-          <a href="#">Xe Tuấn Nga</a>
-          <a href="#">Xe Ngọc Ánh Sài Gòn</a>
-          <a href="#">Xe Hùng Cường</a>
-          <a href="#">Xe Thuận Tiến</a>
-        </div>
-      </div>
 
-      <div class="footer-bottom">
-        <div class="footer-info">
-          <div>
-            <h4>Về Chúng Tôi</h4>
-            <a href="#">Giới Thiệu Vevutoday</a>
-            <a href="#">Liên Hệ</a>
-            <a href="#">Giá trị cốt lõi</a>
-          </div>
-          <div>
-            <h4>Hỗ Trợ</h4>
-            <a href="#">Chính sách bảo mật</a>
-            <a href="#">Chính sách điều khoản và giao dịch chung</a>
-            <a href="#">Chính sách đổi trả và hoàn tiền</a>
-            <a href="#">Chính sách thanh toán</a>
-            <a href="#">Quy chế hoạt động</a>
-          </div>
-          <div>
-            <h4>Liên hệ</h4>
-            <a href="#"
-              ><strong>Hotline: 1900 0152 </strong><br /><small
-                >(Cước phí: 3.000 đồng/phút)</small
-              ></a
-            >
-            <a href="#"
-              ><strong>Hotline: 1900.996.678</strong><br /><small
-                >(Cước phí: 1.000 đồng/phút)</small
-              ></a
-            >
-            <a href="#"
-              ><strong>Hotline: 1900.0179</strong><br /><small
-                >Cước phí: 8000đ/phút (dịch vụ đặt vé nhanh 24/7)</small
-              ></a
-            >
-          </div>
-          <div>
-            <h4>Chứng nhận</h4>
-            <img
-              src="../assets/icon/dmca_protected_15_120.png.png"
-              alt="DMCA"
-            />
-            <img src="../assets/icon/handle_cert.png.png" alt="NCSC" />
-            <img src="../assets/icon/BCT-LOGO.webp.png" alt="Bộ Công Thương" />
+        <div class="footer-bottom">
+          <div class="footer-info">
+            <div>
+              <h4>Về Chúng Tôi</h4>
+              <a href="#">Giới Thiệu Vevutoday</a>
+              <a href="#">Liên Hệ</a>
+              <a href="#">Giá trị cốt lõi</a>
+            </div>
+            <div>
+              <h4>Hỗ Trợ</h4>
+              <a href="#">Chính sách bảo mật</a>
+              <a href="#">Chính sách điều khoản và giao dịch chung</a>
+              <a href="#">Chính sách đổi trả và hoàn tiền</a>
+              <a href="#">Chính sách thanh toán</a>
+              <a href="#">Quy chế hoạt động</a>
+            </div>
+            <div>
+              <h4>Liên hệ</h4>
+              <a href="#"
+                ><strong>Hotline: 1900 0152 </strong><br /><small
+                  >(Cước phí: 3.000 đồng/phút)</small
+                ></a
+              >
+              <a href="#"
+                ><strong>Hotline: 1900.996.678</strong><br /><small
+                  >(Cước phí: 1.000 đồng/phút)</small
+                ></a
+              >
+              <a href="#"
+                ><strong>Hotline: 1900.0179</strong><br /><small
+                  >Cước phí: 8000đ/phút (dịch vụ đặt vé nhanh 24/7)</small
+                ></a
+              >
+            </div>
+            <div>
+              <h4>Chứng nhận</h4>
+              <img
+                src="../assets/icon/dmca_protected_15_120.png.png"
+                alt="DMCA"
+              />
+              <img src="../assets/icon/handle_cert.png.png" alt="NCSC" />
+              <img
+                src="../assets/icon/BCT-LOGO.webp.png"
+                alt="Bộ Công Thương"
+              />
+            </div>
           </div>
         </div>
-      </div>
-    </footer>
-    <script src="../js/interface.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+      </footer>
+      <script src="../js/interface.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    </div>
   </body>
 </html>
