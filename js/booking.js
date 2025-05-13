@@ -129,9 +129,7 @@ function render() {
         .querySelector(".cancelPeriod")
         .classList.remove("activeForBlockElement");
       eachItem.querySelector(".img").classList.remove("active");
-      eachItem
-        .querySelector(".cancel")
-        .classList.remove("activeForBlockElement");
+      eachItem.querySelector(".cancel").classList.remove("activeForBlockElement");
     });
     eachItem
       .querySelector(".cancelPrice")
