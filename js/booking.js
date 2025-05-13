@@ -7,13 +7,34 @@
 let indexForShow = 0;
 const bookingArray = JSON.parse(localStorage.getItem("itineraries")) || [];
 const list = document.querySelector(".rightBoard");
-console.log(
-  bookingArray[0].departureTime[0] + bookingArray[0].departureTime[1]
-);
 
 function render() {
   list.textContent = "";
   bookingArray.forEach((item, index) => {
+    const start = new Date(
+      `2025-04-16T${bookingArray[index].departureTime}:00`
+    );
+    const end = new Date(`2025-04-16T${bookingArray[index].arrivalTime}:00`);
+    if (end < start) {
+      end.setDate(end.getDate() + 1);
+    }
+    const diffTime = Math.abs(end - start);
+    //diffTime trả về milisec
+    //để lấy thành giờ bth thì chia cho 1000 là số milisec per sec nhân với 60 giây 60 phút
+    //để lấy thành phút thì lấy tổng số phút chia cho số giây r lấy dư
+    const diffHours = Math.floor(diffTime / (1000 * 60 * 60));
+    const diffMinutes = Math.floor((diffTime / (1000 * 60)) % 60);
+    let estimateTime = "";
+    console.log(diffHours.length);
+    
+    if (diffMinutes == "0") {
+      estimateTime = `${diffHours}:${diffMinutes}0`;
+    } else if(diffHours < 10){
+      estimateTime = `0${diffHours}:${diffMinutes}`;
+    }else{
+      estimateTime = `${diffHours}:${diffMinutes}`;
+    }
+
     const eachItem = document.createElement("div");
     eachItem.classList.add("busAvailable");
     eachItem.setAttribute(`data-id`, index);
@@ -34,21 +55,14 @@ function render() {
                   <span id="description">Limousine 9 chỗ</span>
                   <br />
                   <div class="align" id="timePeriod">
-                    <span id="timeStart">${
-                      bookingArray[index].departureTime
-                    }</span>
+                    <span id="timeStart">${bookingArray[index].departureTime}</span>
                     <span id="timeEstimate"
-                      >&ensp;${
-                        bookingArray[index].arrivalTime -
-                        bookingArray[index].departureTime
-                      }'<br /><img
+                      >&ensp;${estimateTime}'<br /><img
                         src="../assets/icons/from-to2.png.png"
                         width="43px"
                         height="16px"
                     /></span>
-                    <span id="timeArrived">${
-                      bookingArray[index].arrivalTime
-                    }</span>
+                    <span id="timeArrived">${bookingArray[index].arrivalTime}</span>
                   </div>
                   <div class="align">
                     <span id="startPlace">${bookingArray[index].start}</span>
@@ -111,7 +125,7 @@ function render() {
               </div>
             </div>
         `;
-    eachItem.addEventListener("click", function () {    
+    eachItem.addEventListener("click", function () {
       eachItem.querySelector(".bottom").classList.toggle("active");
       eachItem.querySelector(".cancelPrice").classList.remove("choosing");
       eachItem.querySelector(".imageOfBus").classList.remove("choosing");
@@ -119,56 +133,54 @@ function render() {
         .querySelector(".cancelPeriod")
         .classList.remove("activeForBlockElement");
       eachItem.querySelector(".img").classList.remove("active");
-    });
-    eachItem.querySelector(".cancelPrice").addEventListener("click", function (e) {
-      e.stopPropagation();
-      eachItem.querySelector(".cancelPrice").classList.toggle("choosing");
-      eachItem.querySelector(".imageOfBus").classList.remove("choosing");
-      eachItem.querySelector(".img").classList.remove("active");
-      eachItem.querySelector(".cancel").classList.toggle("activeForBlockElement");
-    });
-    eachItem.querySelector(".imageOfBus").addEventListener("click", function (e) {
-      e.stopPropagation();
-      eachItem.querySelector(".cancelPrice").classList.remove("choosing");
-      eachItem.querySelector(".imageOfBus").classList.toggle("choosing");
-      eachItem.querySelector(".img").classList.toggle("active");
       eachItem.querySelector(".cancel").classList.remove("activeForBlockElement");
     });
+    eachItem
+      .querySelector(".cancelPrice")
+      .addEventListener("click", function (e) {
+        e.stopPropagation();
+        eachItem.querySelector(".cancelPrice").classList.toggle("choosing");
+        eachItem.querySelector(".imageOfBus").classList.remove("choosing");
+        eachItem.querySelector(".img").classList.remove("active");
+        eachItem
+          .querySelector(".cancel")
+          .classList.toggle("activeForBlockElement");
+      });
+    eachItem
+      .querySelector(".imageOfBus")
+      .addEventListener("click", function (e) {
+        e.stopPropagation();
+        eachItem.querySelector(".cancelPrice").classList.remove("choosing");
+        eachItem.querySelector(".imageOfBus").classList.toggle("choosing");
+        eachItem.querySelector(".img").classList.toggle("active");
+        eachItem
+          .querySelector(".cancel")
+          .classList.remove("activeForBlockElement");
+      });
+    eachItem
+      .querySelector("#detail")
+      .addEventListener("click", function (e) {
+        e.stopPropagation();
+        Swal.fire({
+          title: `Chi tiết Xe `,
+          html: `
+        <p><strong>Tên xe:</strong> ${bookingArray[index].busId}</p>
+        <p><strong>Điểm xuất phát:</strong> ${bookingArray[index].start}</p>
+        <p><strong>Điểm đến:</strong> ${bookingArray[index].end}</p>
+        <p><strong>Thời gian khởi hành:</strong> ${bookingArray[index].departureTime}</p>
+        <p><strong>Thời gian đến dự kiến:</strong> ${bookingArray[index].arrivalTime}</p>
+      `,
+          confirmButtonText: "Đóng",
+        });
+      });
     list.appendChild(eachItem);
   });
 }
 render();
-// busAvailable.forEach((item) => {
-//   item.addEventListener("click", function () {
-//     indexForShow = item.getAttribute("data-id");
-//     bottom[indexForShow].classList.toggle("active");
-//     cancelPrice[indexForShow].classList.remove("choosing");
-//     busImage[indexForShow].classList.remove("choosing");
-//     cancelPeriod[indexForShow].classList.remove("activeForBlockElement");
-//     img[indexForShow].classList.remove("active");
-//   });
-// });
 
-// busImage.forEach((bus) => {
-//   bus.addEventListener("click", function (e) {
-//     e.stopPropagation();
-//     eachItem.querySelector(".cancelPrice").classList.remove("choosing");
-//     eachItem.querySelector("#busImage").classList.toggle("choosing");
-//     eachItem
-//       .querySelector(".cancelPeriod")
-//       .classList.remove("activeForBlockElement");
-//     eachItem.querySelector(".img").classList.toggle("active");
-//   });
-// });
-
-// cancelPrice.forEach((price) => {
-//   price.addEventListener("click", function (e) {
-//     e.stopPropagation();
-//     eachItem.querySelector(".cancelPrice").classList.toggle("choosing");
-//     eachItem.querySelector("#busImage").classList.remove("choosing");
-//     eachItem
-//       .querySelector(".cancelPeriod")
-//       .classList.toggle("activeForBlockElement");
-//     eachItem.querySelector(".img").classList.remove("active");
-//   });
-// });
+const start = document.querySelector("#start");
+const end = document.querySelector("#end");
+start.textContent = `${sessionStorage.getItem("start")}`;
+end.textContent = `${sessionStorage.getItem("end")}`;
+document.querySelector("#departure").textContent = `${sessionStorage.getItem("start")}`;
+document.querySelector("#destination").textContent = `${sessionStorage.getItem("end")}`;
