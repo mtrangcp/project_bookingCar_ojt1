@@ -10,6 +10,14 @@ body {
   box-sizing: border-box;
 }
 
+.active{
+  display: flex !important;
+}
+
+.activeForBlockElement{
+  display: block !important;
+}
+
 /* header */
 .header {
   background-color: #1295db;
@@ -20,6 +28,7 @@ body {
   justify-content: space-between;
   flex-wrap: wrap;
 }
+
 header {
   position: fixed;
   top: 0;
@@ -255,6 +264,10 @@ article {
   font-weight: 700;
   line-height: 24px; 
   border-bottom: 1px solid #0060C4;
+}
+
+#detail{
+  cursor: pointer;
 }
 
 .cancelPeriod span strong,

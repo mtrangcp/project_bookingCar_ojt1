@@ -3,60 +3,86 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Quản lý Doanh Thu - BusAdmin</title>
+    <title>Doanh Thu</title>
     <link rel="stylesheet" href="../css/revenue.css" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   </head>
   <body>
-    <div class="container">
-      <div class="sidebar">
-        <h2>BusAdmin</h2>
-        <ul>
-          <li><a href="../pages/admin.html">Tổng quan</a></li>
-          <li><a href="../pages/passenger.html">Hành khách</a></li>
-          <li><a href="../pages/ride.html">Chuyến xe</a></li>
-          <li><a href="../pages/ticker-booking.html">Đơn đặt vé</a></li>
-          <li><a href="../pages/Itinerary.html">Lịch trình xe</a></li>
-          <li>
-            <a style="color: blue" href="../pages/revenue.html">Doanh thu</a>
-          </li>
-          <li><a href="../pages/coach-manage.html">Nhà xe </a></li>
-          <li><a href="../pages/busStation-manage.html">Bến xe </a></li>
-        </ul>
+    <aside>
+      <div class="logo-img">
+        <img src="../assets/icons/logo-web.png" alt="logo" />
+        <span style="color: #fff">BusAdmin</span>
       </div>
-      <div class="main-content">
-        <h1>Thống kê Doanh Thu</h1>
-        <canvas id="revenueChart"></canvas>
-        <table>
-          <thead>
-            <tr>
-              <th>Ngày</th>
-              <th>Doanh Thu (VND)</th>
-              <th>Số Vé Bán Ra</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>05/05/2025</td>
-              <td>12,500,000</td>
-              <td>120 vé</td>
-            </tr>
-            <tr>
-              <td>04/05/2025</td>
-              <td>10,200,000</td>
-              <td>98 vé</td>
-            </tr>
-            <tr>
-              <td>03/05/2025</td>
-              <td>15,800,000</td>
-              <td>135 vé</td>
-            </tr>
-          </tbody>
-        </table>
+
+      <div class="menu">
+        <div class="item">
+          <!-- <img src="../assets/icons/dashboard.svg" alt="dashboard" /> -->
+          <a href="admin.html">Tổng quan</a>
+        </div>
+
+        <div class="item">
+          <a href="passenger.html">Hành khách</a>
+        </div>
+
+        <div class="item">
+          <a href="ride.html">Chuyến xe</a>
+        </div>
+
+        <div class="item">
+          <a href="ticker-booking.html">Đơn đặt vé</a>
+        </div>
+
+        <div class="item">
+          <a href="Itinerary.html">Lịch trình xe</a>
+        </div>
+
+        <div class="item active">
+          <a href="revenue.html">Doanh thu</a>
+        </div>
+
+        <div class="item">
+          <a href="coach-manage.html">Nhà xe</a>
+        </div>
+
+        <div class="item">
+          <a href="busStation-manage.html">Bến xe</a>
+        </div>
       </div>
+    </aside>
+
+    <div class="main-content">
+      <h1>Thống kê Doanh Thu</h1>
+      <canvas id="revenueChart"></canvas>
+      <table>
+        <thead>
+          <tr>
+            <th>Ngày</th>
+            <th>Doanh Thu (VND)</th>
+            <th>Số Vé Bán Ra</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>05/05/2025</td>
+            <td>12,500,000</td>
+            <td>120 vé</td>
+          </tr>
+          <tr>
+            <td>04/05/2025</td>
+            <td>10,200,000</td>
+            <td>98 vé</td>
+          </tr>
+          <tr>
+            <td>03/05/2025</td>
+            <td>15,800,000</td>
+            <td>135 vé</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
-    <script>
+    <script src="../js/revenue.js">
       // Dữ liệu biểu đồ doanh thu
       const ctx = document.getElementById("revenueChart").getContext("2d");
       const revenueChart = new Chart(ctx, {

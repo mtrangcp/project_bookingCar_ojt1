@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Quản lý nhà xe</title>
+    <title>Nhà xe</title>
     <link rel="stylesheet" href="../css/coach-manage.css" />
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css"
@@ -21,24 +21,46 @@
       type="text/css"
       href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
     />
-
   </head>
   <body>
     <aside>
       <div class="logo-img">
         <img src="../assets/icons/logo-web.png" alt="logo" />
-        <span>Admin</span>
+        <span style="color: #fff">BusAdmin</span>
       </div>
 
       <div class="menu">
-        <div class="item active">
-          <img src="../assets/icons/dashboard.svg" alt="dashboard" />
-          <a href="coach-manage.html">Quản lý nhà xe</a>
+        <div class="item">
+          <!-- <img src="../assets/icons/dashboard.svg" alt="dashboard" /> -->
+          <a href="admin.html">Tổng quan</a>
         </div>
 
         <div class="item">
-          <img src="../assets/icons/dashboard.svg" alt="dashboard" />
-          <a href="busStation-manage.html">Quản lý bến xe</a>
+          <a href="passenger.html">Hành khách</a>
+        </div>
+
+        <div class="item">
+          <a href="ride.html">Chuyến xe</a>
+        </div>
+
+        <div class="item">
+          <a href="ticker-booking.html">Đơn đặt vé</a>
+        </div>
+
+        <div class="item">
+          <a href="Itinerary.html">Lịch trình xe</a>
+        </div>
+
+        <div class="item">
+          <a href="revenue.html">Doanh thu</a>
+        </div>
+
+        <div class="item active">
+          <a href="coach-manage.html">Nhà xe</a>
+        </div>
+
+        <div class="item">
+          <a href="busStation-manage.html">Bến xe</a>
         </div>
       </div>
     </aside>
@@ -50,7 +72,9 @@
           <p class="p-2">Manage your trademark</p>
         </div>
 
-        <button>&#43; &#160; Add Student</button>
+        <button data-bs-toggle="modal" data-bs-target="#createTrademark">
+          &#43; &#160; Add Trademark
+        </button>
       </div>
 
       <div class="search">
@@ -86,31 +110,10 @@
                 <th scope="col">Tên</th>
                 <th scope="col">Địa chỉ</th>
                 <th scope="col">Mô tả</th>
+                <th scope="col">Action</th>
               </tr>
             </thead>
-            <tbody id="listData">
-              <tr>
-                <th scope="row">1</th>
-                <td>Mark</td>
-                <td>Otto</td>
-                <td>@mdo</td>
-                <td>@mdo</td>
-              </tr>
-              <tr>
-                <th scope="row">2</th>
-                <td>Jacob</td>
-                <td>Thornton</td>
-                <td>@fat</td>
-                <td>@mdo</td>
-              </tr>
-              <tr>
-                <th scope="row">3</th>
-                <td>John</td>
-                <td>Doe</td>
-                <td>@social</td>
-                <td>@mdo</td>
-              </tr>
-            </tbody>
+            <tbody id="listData"></tbody>
           </table>
         </div>
 

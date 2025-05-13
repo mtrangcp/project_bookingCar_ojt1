@@ -1,56 +1,122 @@
-body {
-  font-family: Arial, sans-serif;
-  background-color: #f4f4f4;
+@import url("https://fonts.googleapis.com/css2?family=Grechen+Fuemen&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+* {
   margin: 0;
-  padding: 20px;
-}
-
-.sidebar {
-  width: 250px;
-  height: 100vh;
-  background-color: #2c3e50;
-  color: white;
-  padding: 20px;
-  position: fixed;
-  top: 0;
-  left: 0;
-  overflow-y: auto;
-}
-
-.sidebar h2 {
-  font-size: 22px;
-  margin-bottom: 20px;
-  text-align: center;
-}
-
-.sidebar ul {
-  list-style: none;
   padding: 0;
-  margin: 0;
+  box-sizing: border-box;
 }
 
-.sidebar ul li {
-  margin: 15px 0;
+body {
+  font-family: "Roboto", sans-serif;
+  margin: 0;
+  background-color: #f4f6f8;
+  color: #333;
+
+  display: flex;
+  min-height: 100vh;
+}
+
+aside {
+  width: 19.44%;
+  padding: 20px;
+  background-color: #2c3e50;
+
+  border-right: 1px solid #e4e7ec;
+  box-shadow: 6px 0 15px 0 rgba(155, 155, 155, 0.2);
+}
+
+.menu .active {
+  background-color: #eff6ff !important;
+  color: #2563eb !important;
+}
+
+.menu .active a {
+  color: #2563eb !important;
+}
+
+aside .menu .item {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  align-items: center;
+  border-radius: 8px;
+}
+
+aside .menu .item:hover {
+  background-color: #eff6ff;
   cursor: pointer;
 }
 
-.sidebar ul li a {
+aside .menu .item a {
   text-decoration: none;
   color: white;
-  display: block;
-  padding: 10px 15px;
-  border-radius: 4px;
-  transition: background 0.3s;
+  line-height: 16px;
 }
 
-.sidebar ul li a:hover {
-  background-color: #34495e;
+.menu .item:hover a {
+  color: #2563eb !important;
+}
+
+aside .menu .item img {
+  width: 16px;
+  height: 16px;
+}
+
+aside .logo-img {
+  margin-bottom: 32px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+aside .logo-img img {
+  width: fit-content;
+  height: 24px;
+  object-fit: cover;
+}
+
+aside .logo-img span {
+  color: #000;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+aside .menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+aside .menu .item {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  align-items: center;
+  border-radius: 8px;
+}
+
+aside .menu .item:hover {
+  background-color: #eff6ff;
+  cursor: pointer;
+}
+.menu .item:hover span {
+  color: #2563eb !important;
+}
+
+aside .menu .item img {
+  width: 16px;
+  height: 16px;
+}
+
+aside .menu .item span {
+  color: #374151;
+  line-height: 16px;
 }
 
 .container {
-  width: 75%;
- margin-left: 290px;
-  background: #fff;
+  flex: 1;
+  background-color: #f9fafb;
   padding: 20px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   margin-right: 80px;
@@ -121,19 +187,19 @@ tr:hover {
 }
 
 .btn-view {
-    background: #28a745;
-    color: white;
-    padding: 8px 12px;
-    border: none;
-    cursor: pointer;
-    border-radius: 5px;
-    font-weight: bold;
-    transition: background 0.3s;
+  background: #28a745;
+  color: white;
+  padding: 8px 12px;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background 0.3s;
 }
 
-.option{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+.option {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
 }
