@@ -81,7 +81,6 @@ a:hover {
   opacity: 0.6;
 }
 
-
 nav .menu .item1 {
   border-radius: 7px;
   padding: 0 10.5px;
@@ -96,7 +95,6 @@ nav .menu .item1 a {
   letter-spacing: 0.28px;
   text-transform: uppercase;
 }
-
 
 nav {
   width: 100%;
@@ -120,7 +118,6 @@ nav .menu {
   gap: 8px;
   align-items: center;
 }
-
 
 nav .menu .item1 {
   border-radius: 7px;
@@ -148,7 +145,6 @@ nav .menu .search img {
   width: 16.37px;
   height: 16px;
 }
-
 
 nav .menu-bar {
   display: none;
@@ -310,7 +306,7 @@ main .list-coach .item .info .location p {
   text-overflow: ellipsis;
 }
 
-main .list-coach .item2 {
+/* main .list-coach .item2 {
   width: calc((100% - 60px) / 4);
   height: 286px;
   border-radius: 12px;
@@ -367,7 +363,7 @@ main .list-coach .item2 .info .location p {
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-}
+} */
 
 main .btn-group {
   width: fit-content;
@@ -378,7 +374,7 @@ main .btn-group {
   align-items: center;
 }
 
-main .btn-group .list-btn {
+main .btn-group .listBtnPage {
   display: flex;
   gap: 8px;
 }
@@ -396,7 +392,7 @@ main .btn-group button {
   line-height: 20px;
 }
 
-main .btn-group .list-btn .btn-active {
+main .btn-group .listBtnPage .btn-active {
   border-radius: 99px;
   border: 2px solid #1295db;
   padding: 6px 11.5px;
@@ -407,6 +403,16 @@ main .btn-group .list-btn .btn-active {
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
+}
+
+main .btn-group button:hover {
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+button.disabled {
+  pointer-events: none !important;
+  opacity: 0.5 !important;
 }
 
 main .describe {

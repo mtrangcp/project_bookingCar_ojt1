@@ -1,76 +1,81 @@
-const itemsPerPage = 8;
-const coachItems = Array.from(document.querySelectorAll(".list-coach .item"));
-const pageButtons = document.querySelectorAll(".list-btn button");
-const prevBtn = document.querySelector(".btn-group button:first-child");
-const nextBtn = document.querySelector(".btn-group button:last-child");
+let trademarkArray = JSON.parse(localStorage.getItem("trademarkArray")) || [];
+let btnPerPages = document.querySelector(".listBtnPage");
+let btnPre = document.querySelector("#btnPre");
+let btnNext = document.querySelector("#btnNext");
 
-let currentPage = 1;
-const totalPages = Math.ceil(coachItems.length / itemsPerPage);
+let currPage = 1;
+let totalPerPage = 8;
+let totalRecord = trademarkArray.length;
+let totalPages = Math.ceil(totalRecord / totalPerPage);
 
-const trademarkArray = JSON.parse(localStorage.getItem("trademarkArray")) || [];
+renderListData(trademarkArray);
 
-function showPage(page) {
-  currentPage = page;
-  // Ẩn tất cả
-  coachItems.forEach((item, index) => {
-    item.style.display =
-      index >= (page - 1) * itemsPerPage && index < page * itemsPerPage
-        ? "flex"
-        : "none";
-  });
-  pageButtons.forEach((btn) => btn.classList.remove("btn-active"));
-  pageButtons.forEach((btn) => {
-    if (btn.textContent === page.toString()) {
-      btn.classList.add("btn-active");
-    }
-  });
-}
-pageButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const pageNum = parseInt(btn.textContent);
-    if (!isNaN(pageNum)) {
-      showPage(pageNum);
-    }
-  });
-});
+function renderListData(array) {
+  let listTrademark = document.querySelector(".list-coach");
+  listTrademark.innerHTML = "";
 
-// Nút prev
-prevBtn.addEventListener("click", () => {
-  if (currentPage > 1) {
-    showPage(currentPage - 1);
-  }
-});
+  const start = (currPage - 1) * totalPerPage;
+  const end = totalPerPage * currPage;
+  const result = array.slice(start, end);
 
-// Nút next
-nextBtn.addEventListener("click", () => {
-  if (currentPage < totalPages) {
-    showPage(currentPage + 1);
-  }
-});
-
-const listCoach = document.querySelector(".list-coach");
-const items = document.querySelectorAll(".list-coach .item");
-showPage(1);
-const trademarkList = document.querySelector(".list-coach");
-
-function render(){
-    trademarkList.textContent = "";
-    trademarkArray.forEach((item, index) => {
-        const eachItem = document.createElement("div");
-        eachItem.classList.add("item");
-        eachItem.innerHTML = `
-          <img src="${trademarkArray[index].image}" alt="nha xe1" />
-          <div class="info">
-            <p class="title-coach">${trademarkArray[index].name}</p>
-            <div class="location">
-              <img src="../assets/icons/location.png" alt="location" />
-              <p>
-                ${trademarkArray[index].address}
-              </p>
+  listTrademark.innerHTML = result
+    .map((item) => {
+      return `
+            <div class="item">
+              <img src="${item.image}" alt="nha xe1" />
+              <div class="info">
+                <p class="title-coach">${item.name}</p>
+                <div class="location">
+                  <img src="../assets/icons/location.png" alt="location" />
+                  <p>${item.address}</p>
+                </div>
+              </div>
             </div>
-          </div>
-        `
-        trademarkList.appendChild(eachItem);
+        `;
     })
+    .join("");
+
+  renderPages();
 }
-render();
+
+function renderPages() {
+  btnPerPages.innerHTML = "";
+  trademarkArray = JSON.parse(localStorage.getItem("trademarkArray")) || [];
+  totalRecord = trademarkArray.length;
+  totalPages = Math.ceil(totalRecord / totalPerPage);
+
+  for (let i = 1; i <= totalPages; i++) {
+    const btnElement = document.createElement("button");
+    btnElement.textContent = i;
+
+    if (currPage === i) {
+      btnElement.classList.add("btn-active");
+    }
+
+    btnElement.addEventListener("click", function () {
+      currPage = i;
+      renderListData(trademarkArray);
+    });
+
+    btnPerPages.appendChild(btnElement);
+  }
+  btnPre.disabled = currPage === 1;
+  btnPre.classList.toggle("disabled", currPage === 1);
+
+  btnNext.disabled = currPage === totalPages;
+  btnNext.classList.toggle("disabled", currPage === totalPages);
+}
+
+btnPre.addEventListener("click", function () {
+  if (currPage > 1) {
+    currPage--;
+    renderListData(trademarkArray);
+  }
+});
+
+btnNext.addEventListener("click", function () {
+  if (currPage < totalPages) {
+    currPage++;
+    renderListData(trademarkArray);
+  }
+});
