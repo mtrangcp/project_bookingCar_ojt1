@@ -11,7 +11,7 @@ document.querySelectorAll(".btn-view").forEach((link) => {
       .closest("tr")
       .querySelector("td:nth-child(3)").textContent;
     const timeStart = link
-      .closest("tr")
+      .closest("tr") 
       .querySelector("td:nth-child(4)").textContent;
     const timeEnd = link
       .closest("tr")
