@@ -176,3 +176,8 @@ section {
   height: 15px;
   display: block;
 }
+@media only screen and (max-width: 768px) {
+  section{
+    display: none;
+  }
+}

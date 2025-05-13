@@ -135,37 +135,56 @@ document.addEventListener("DOMContentLoaded", () => {
 
   btnAdd.addEventListener("click", () => {
     Swal.fire({
-      title: "Thêm đơn đặt vé",
-      html: `
-        <input id="id" class="swal2-input" placeholder="Mã đơn">
-        <input id="name" class="swal2-input" placeholder="Tên khách hàng">
-        <input id="seat" type="number" class="swal2-input" placeholder="Số ghế">
-        <input id="ride" class="swal2-input" placeholder="Mã chuyến xe">
-        <select id="status" class="swal2-input">
-          <option value="Xác nhận">Xác nhận</option>
-          <option value="Đang xử lý">Đang xử lý</option>
-          <option value="Hủy bỏ">Hủy bỏ</option>
-        </select>
-      `,
-      confirmButtonText: "Thêm",
-      showCancelButton: true,
-      preConfirm: () => {
-        return {
-          id: document.getElementById("id").value.trim(),
-          name: document.getElementById("name").value.trim(),
-          seat: parseInt(document.getElementById("seat").value),
-          ride: document.getElementById("ride").value.trim(),
-          status: document.getElementById("status").value,
-        };
-      },
-    }).then((result) => {
-      if (result.isConfirmed) {
-        bookings.push(result.value);
-        render();
-        Swal.fire("Thêm thành công!", "", "success");
-      }
-    });
-  });
+        title: "Thêm đơn đặt vé",
+        html: `
+            <input id="id" class="swal2-input" placeholder="Mã đơn">
+            <input id="name" class="swal2-input" placeholder="Tên khách hàng">
+            <input id="seat" type="number" class="swal2-input" placeholder="Số ghế">
+            <input id="ride" class="swal2-input" placeholder="Mã chuyến xe">
+            <select id="status" class="swal2-input">
+                <option value="Xác nhận">Xác nhận</option>
+                <option value="Đang xử lý">Đang xử lý</option>
+                <option value="Hủy bỏ">Hủy bỏ</option>
+            </select>
+        `,
+        confirmButtonText: "Thêm",
+        showCancelButton: true,
+        preConfirm: () => {
+            const id = document.getElementById("id").value.trim();
+            const name = document.getElementById("name").value.trim();
+            const seat = parseInt(document.getElementById("seat").value);
+            const ride = document.getElementById("ride").value.trim();
+            const status = document.getElementById("status").value;
 
-  render();
+            // Kiểm tra không để trống
+            if (!id || !name || !seat || !ride) {
+                Swal.showValidationMessage("Vui lòng điền đầy đủ thông tin!");
+                return false;
+            }
+
+            // Kiểm tra Mã đơn chỉ chứa chữ cái và số
+            if (!/^[A-Za-z0-9_-]+$/.test(id)) {
+                Swal.showValidationMessage("Mã đơn chỉ được chứa chữ cái, số, dấu gạch ngang!");
+                return false;
+            }
+
+            // Kiểm tra Số ghế phải là số nguyên dương
+            if (isNaN(seat) || seat <= 0) {
+                Swal.showValidationMessage("Số ghế phải là một số nguyên dương!");
+                return false;
+            }
+
+            return { id, name, seat, ride, status };
+        }
+    }).then((result) => {
+        if (result.isConfirmed) {
+            bookings.push(result.value);
+            render();
+            Swal.fire("Thêm thành công!", "Đơn đặt vé đã được tạo!", "success");
+        }
+    });
+});
+
+render();
+
 });

@@ -117,41 +117,59 @@ document.addEventListener("DOMContentLoaded", () => {
 
     saveToLocalStorage();
   }
-
-  function addCar() {
+function addCar() {
     Swal.fire({
-      title: "Thêm chuyến xe mới",
-      html: `
-        <input id="busId" class="swal2-input" placeholder="Mã chuyến xe">
-        <input id="start" class="swal2-input" placeholder="Điểm đi">
-        <input id="end" class="swal2-input" placeholder="Điểm đến">
-        <input id="time" class="swal2-input" placeholder="Thời gian">
-        <select id="status" class="swal2-input">
-          <option value="Đang chạy">Đang chạy</option>
-          <option value="Chờ khởi hành">Chờ khởi hành</option>
-          <option value="Đã hoàn thành">Đã hoàn thành</option>
-        </select>
-      `,
-      confirmButtonText: "Thêm",
-      showCancelButton: true,
-      preConfirm: () => {
-        return {
-          busId: document.getElementById("busId").value.trim(),
-          start: document.getElementById("start").value.trim(),
-          end: document.getElementById("end").value.trim(),
-          time: document.getElementById("time").value.trim(),
-          status: document.getElementById("status").value,
-        };
-      },
-    }).then((result) => {
-      if (result.isConfirmed) {
-        carLocals.push(result.value);
-        render();
-        Swal.fire("Thành công!", "Chuyến xe mới đã được thêm.", "success");
-      }
-    });
-  }
+        title: "Thêm chuyến xe mới",
+        html: `
+            <input id="busId" class="swal2-input" placeholder="Mã chuyến xe">
+            <input id="start" class="swal2-input" placeholder="Điểm đi">
+            <input id="end" class="swal2-input" placeholder="Điểm đến">
+            <input id="time" class="swal2-input" type="time" placeholder="Thời gian">
+            <select id="status" class="swal2-input">
+                <option value="Đang chạy">Đang chạy</option>
+                <option value="Chờ khởi hành">Chờ khởi hành</option>
+                <option value="Đã hoàn thành">Đã hoàn thành</option>
+            </select>
+        `,
+        confirmButtonText: "Thêm",
+        showCancelButton: true,
+        preConfirm: () => {
+            const busId = document.getElementById("busId").value.trim();
+            const start = document.getElementById("start").value.trim();
+            const end = document.getElementById("end").value.trim();
+            const time = document.getElementById("time").value.trim();
+            const status = document.getElementById("status").value;
 
-  addButton.addEventListener("click", addCar);
-  render();
+            // Kiểm tra các trường không được để trống
+            if (!busId || !start || !end || !time) {
+                Swal.showValidationMessage("Vui lòng điền đầy đủ thông tin!");
+                return false;
+            }
+
+            // Kiểm tra Mã chuyến xe chỉ chứa chữ cái và số
+            if (!/^[A-Za-z0-9_-]+$/.test(busId)) {
+                Swal.showValidationMessage("Mã chuyến xe chỉ được chứa chữ cái và số!");
+                return false;
+            }
+
+            // Kiểm tra Điểm đi và Điểm đến không được trùng nhau
+            if (start === end) {
+                Swal.showValidationMessage("Điểm đi và Điểm đến không thể giống nhau!");
+                return false;
+            }
+
+            return { busId, start, end, time, status };
+        }
+    }).then((result) => {
+        if (result.isConfirmed) {
+            carLocals.push(result.value);
+            render();
+            Swal.fire("Thành công!", "Chuyến xe mới đã được thêm.", "success");
+        }
+    });
+}
+
+addButton.addEventListener("click", addCar);
+render();
+
 });
