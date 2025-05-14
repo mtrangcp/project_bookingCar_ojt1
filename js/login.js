@@ -40,18 +40,6 @@ function handleCredentialResponse(response) {
     });
 }
 
-// Hiển thị nút đăng nhập Google
-window.onload = function () {
-    google.accounts.id.initialize({
-        client_id: "YOUR_CLIENT_ID", // Thay thế bằng Client ID thực tế
-        callback: handleCredentialResponse
-    });
-    google.accounts.id.renderButton(
-        document.querySelector(".social"),
-        { theme: "outline", size: "large" }
-    );
-};
-
 
 document.querySelector(".login").addEventListener("click", function (e) {
   e.preventDefault();
