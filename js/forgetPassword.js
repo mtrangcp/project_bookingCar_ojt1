@@ -64,31 +64,23 @@ document.addEventListener("DOMContentLoaded", function () {
         accountList[userIndex].password = newPassword;
         localStorage.setItem("account", JSON.stringify(accountList));
 
-        // Ghi nhớ nếu có chọn
-        if (rememberMeCheckbox.checked) {
-            const dataToSave = {
-                email: emailInput.value.trim(),
-                newPassword: newPasswordInput.value,
-                confirmPassword: confirmPasswordInput.value
-            };
-            localStorage.setItem("rememberedResetData", JSON.stringify(dataToSave));
-        } else {
-            localStorage.removeItem("rememberedResetData");
-        }
+       
 
         // Xoá OTP
         localStorage.removeItem("otp");
         localStorage.removeItem("resetEmail");
 
         Swal.fire({
-            icon: "success",
-            title: "Thành công",
-            text: "Mật khẩu đã được cập nhật!",
-            confirmButtonText: "Đăng nhập"
-        }).then((result) => {
-            if (result.isConfirmed) {
-                window.location.href = "../pages/login.html";
-            }
-        });
+    icon: "success",
+    title: "Thành công",
+    text: "Mật khẩu đã được cập nhật!",
+    confirmButtonText: "Đăng nhập"
+}).then((result) => {
+    if (result.isConfirmed) {
+        window.location.href = "../pages/login.html";
+    }
+});
+
+
     });
 });
