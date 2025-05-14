@@ -6,6 +6,7 @@ let carLocals = JSON.parse(localStorage.getItem("car")) || [
     time: "08:00",
     expectedTime: "10:00",
     price: "200.000",
+    slot: 10,
   },
   {
     busId: "Vip Phương Huy",
@@ -14,6 +15,7 @@ let carLocals = JSON.parse(localStorage.getItem("car")) || [
     time: "10:00",
     expectedTime: "17:00",
     price: "200.000",
+    slot: 10,
   },
   {
     busId: "Vip Phương Huy",
@@ -22,52 +24,14 @@ let carLocals = JSON.parse(localStorage.getItem("car")) || [
     time: "09:00",
     expectedTime: "02:00",
     price: "200.000",
+    slot: 10,
   },
 ];
-const busStatus = document.querySelectorAll(".status");
-busStatus.forEach((bus) => {
-  if (bus.textContent == "Đang chạy") {
-    bus.classList.add("ongoing");
-  } else if (bus.textContent == "Chờ khởi hành") {
-    bus.classList.add("waiting");
-  } else if (bus.textContent == "Đã hoàn thành") {
-    bus.classList.add("finish");
-  }
-});
-function saveToLocalStorage() {
-    localStorage.setItem("car", JSON.stringify(carLocals));
-  }
 
-document.querySelectorAll(".btn-view").forEach((link) => {
-  link.addEventListener("click", (event) => {
-    event.preventDefault();
-    const busId = link
-      .closest("tr")
-      .querySelector("td:nth-child(1)").textContent;
-    const start = link
-      .closest("tr")
-      .querySelector("td:nth-child(2)").textContent;
-    const arrival = link
-      .closest("tr")
-      .querySelector("td:nth-child(3)").textContent;
-    const timeStart = link
-      .closest("tr")
-      .querySelector("td:nth-child(4)").textContent;
-    const status = link
-      .closest("tr")
-      .querySelector("td:nth-child(5)").textContent;
-    Swal.fire({
-      title: "Chi tiết hành khách",
-      html: `<strong>Mã chuyến xe:</strong> ${busId}<br>
-                 <strong>Điểm khởi hành:</strong> ${start}<br>
-                 <strong>Điểm đến:</strong> ${arrival}<br>
-                 <strong>Thời gian:</strong> ${timeStart}<br>
-                 <strong>Trạng thái:</strong> ${status}`,
-      icon: "info",
-      confirmButtonText: "Đóng",
-    });
-  });
-});
+function saveToLocalStorage() {
+  localStorage.setItem("car", JSON.stringify(carLocals));
+}
+
 const table = document.querySelector(".table tbody");
 function render() {
   table.textContent = "";
@@ -80,6 +44,7 @@ function render() {
         <td>${car.time}</td>
         <td>${car.expectedTime}</td>
         <td>${car.price}</td>
+        <td>${car.slot}</td>
         <td class="option">
         <button class="action-btn edit">✏️</button>
         <button class="action-btn delete">🗑️</button>
@@ -96,7 +61,7 @@ function render() {
             <input id="time" class="swal2-input" value="${car.time}">
             <input id="expectedTime" class="swal2-input" value="${car.expectedTime}">
             <input id="price" class="swal2-input" value="${car.price}">
-            
+            <input id="slot" class="swal2-input" value="${car.slot}">
           `,
         confirmButtonText: "Lưu",
         showCancelButton: true,
@@ -106,6 +71,9 @@ function render() {
             start: document.getElementById("start").value.trim(),
             end: document.getElementById("end").value.trim(),
             time: document.getElementById("time").value.trim(),
+            expectedTime: document.getElementById("expectedTime").value.trim(),
+            price: document.getElementById("price").value.trim(),
+            slot: document.getElementById("slot").value.trim(),
           };
         },
       }).then((result) => {
@@ -128,12 +96,12 @@ function render() {
             <p><strong>Thời gian:</strong> ${car.time}</p>
             <p><strong>Thời gian kết thúc:</strong> ${car.expectedTime}</p>
             <p><strong>Giá:</strong> ${car.price} đ</p>
+            <p><strong>Chỗ trống:</strong> ${car.slot}</p>
           `,
         confirmButtonText: "Đóng",
       });
     });
     table.appendChild(row);
-
   });
 
   saveToLocalStorage();
@@ -278,6 +246,7 @@ function addCar() {
             <input id="time" class="swal2-input" type="time" placeholder="Thời gian khởi hành">
             <input id="expectedTime" class="swal2-input" type="time" placeholder="Thời gian kết thúc">
             <input id ="price" class="swal2-input" type="number">
+            <input id ="slot" class="swal2-input" type="number">
         `,
     confirmButtonText: "Thêm",
     showCancelButton: true,
@@ -288,9 +257,18 @@ function addCar() {
       const time = document.getElementById("time").value.trim();
       const expectedTime = document.getElementById("expectedTime").value.trim();
       const price = document.getElementById("price").value.trim();
+      const slot = document.getElementById("slot").value.trim();
 
       // Kiểm tra các trường không được để trống
-      if (!busId || !start || !end || !time || !expectedTime || !price) {
+      if (
+        !busId ||
+        !start ||
+        !end ||
+        !time ||
+        !expectedTime ||
+        !price ||
+        !slot
+      ) {
         Swal.showValidationMessage("Vui lòng điền đầy đủ thông tin!");
         return false;
       }
@@ -307,7 +285,7 @@ function addCar() {
         return false;
       }
 
-      return { busId, start, end, time, expectedTime, price };
+      return { busId, start, end, time, expectedTime, price, slot };
     },
   }).then((result) => {
     if (result.isConfirmed) {

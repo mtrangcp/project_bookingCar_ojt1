@@ -56,9 +56,7 @@ const list = document.querySelector(".rightBoard");
 function render() {
   list.textContent = "";
   bookingArray.forEach((item, index) => {
-    const start = new Date(
-      `2025-04-16T${bookingArray[index].time}:00`
-    );
+    const start = new Date(`2025-04-16T${bookingArray[index].time}:00`);
     const end = new Date(`2025-04-16T${bookingArray[index].expectedTime}:00`);
     if (end < start) {
       end.setDate(end.getDate() + 1);
@@ -72,10 +70,11 @@ function render() {
     let estimateTime = "";
     diffHours = diffHours.toString();
     diffMinutes = diffMinutes.toString();
-    
-    estimateTime = `${diffHours < 10 ? '0' + diffHours : diffHours}:${diffMinutes < 10 ? '0' + diffMinutes : diffMinutes}`;
 
-    
+    estimateTime = `${diffHours < 10 ? "0" + diffHours : diffHours}:${
+      diffMinutes < 10 ? "0" + diffMinutes : diffMinutes
+    }`;
+
     const eachItem = document.createElement("div");
     eachItem.classList.add("busAvailable");
     eachItem.setAttribute(`data-id`, index);
@@ -120,7 +119,7 @@ function render() {
               <div class="rightSide">
                 <div class="price">
                   <span>Từ ${bookingArray[index].price} đ</span>
-                  <span>10 chỗ trống</span>
+                  <span>${bookingArray[index].slot} chỗ trống</span>
                 </div>
                 <div>
                   <span class="carChoosing"
@@ -166,6 +165,23 @@ function render() {
               </div>
             </div>
         `;
+    eachItem
+      .querySelector(".carChoosing")
+      .addEventListener("click", function (e) {
+        e.stopPropagation();
+        Swal.fire({
+          title: "Bạn có chắc muốn đặt vé này không?",
+          showCancelButton: true,
+          confirmButtonText: "Đặt vé",
+        }).then((result) => {
+          if (result.isConfirmed) {
+            Swal.fire("Saved!", "", "success");
+            bookingArray[index].slot -= 1;
+            localStorage.setItem("car", JSON.stringify(bookingArray));
+            render();
+          } 
+        });
+      });
     eachItem.addEventListener("click", function () {
       eachItem.querySelector(".bottom").classList.toggle("active");
       eachItem.querySelector(".cancelPrice").classList.remove("choosing");
@@ -174,7 +190,9 @@ function render() {
         .querySelector(".cancelPeriod")
         .classList.remove("activeForBlockElement");
       eachItem.querySelector(".img").classList.remove("active");
-      eachItem.querySelector(".cancel").classList.remove("activeForBlockElement");
+      eachItem
+        .querySelector(".cancel")
+        .classList.remove("activeForBlockElement");
     });
     eachItem
       .querySelector(".cancelPrice")
@@ -209,6 +227,7 @@ function render() {
         <p><strong>Thời gian khởi hành:</strong> ${bookingArray[index].time}</p>
         <p><strong>Thời gian đến dự kiến:</strong> ${bookingArray[index].expectedTime}</p>
         <p><strong>Giá tiền:</strong> ${bookingArray[index].price} đ</p>
+        <p><strong>Chỗ trống:</strong> ${bookingArray[index].slot}</p>
       `,
         confirmButtonText: "Đóng",
       });
@@ -233,10 +252,10 @@ window.addEventListener("beforeunload", function () {
   sessionStorage.removeItem("start");
   sessionStorage.removeItem("end");
 });
-  bookingArray = bookingArray.filter(
-    (item) =>
-      item.start == sessionStorage.getItem("start") &&
-      item.end == sessionStorage.getItem("end")
-  );
+bookingArray = bookingArray.filter(
+  (item) =>
+    item.start == sessionStorage.getItem("start") &&
+    item.end == sessionStorage.getItem("end")
+);
 
-  render();
+render();
