@@ -236,3 +236,4 @@ function filterHeader() {
 filterHeader();
 
 render();
+

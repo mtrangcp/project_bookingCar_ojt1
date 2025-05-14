@@ -184,8 +184,19 @@ section {
   height: 15px;
   display: block;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   section{
     display: none;
+  }
+  .container{
+    width: 62%;
+  }
+
+  footer{
+  margin-left: -600px;
+  }
+
+  .content{
+    margin-left: 50px;
   }
 }
