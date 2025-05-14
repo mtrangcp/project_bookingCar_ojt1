@@ -6,6 +6,9 @@ const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
 const ticketLocal = JSON.parse(localStorage.getItem("ticket")) || {};
 
+if (!ticketLocal[currentUser.email]) {
+  ticketLocal[currentUser.email] = [];
+}
 function render() {
   list.textContent = "";
   bookingArray.forEach((item, index) => {
@@ -137,19 +140,17 @@ function render() {
             );
             bookingArray[indexItem].slot -= 1;
             localStorage.setItem("car", JSON.stringify(bookingArray));
-            const ticketForUser = {
-              ticketId: `DK-${Math.floor(Math.random()* 100)}`,
-              start:  `${sessionStorage.getItem("start")}`,
-              end:  `${sessionStorage.getItem("end")}`,
+            ticketLocal[currentUser.email].push({
+              ticketId: `DK-${Math.floor(Math.random() * 100)}`,
+              start: `${sessionStorage.getItem("start")}`,
+              end: `${sessionStorage.getItem("end")}`,
               time: `${bookingArray[indexItem].time}`,
               expectedTime: `${bookingArray[indexItem].expectedTime}`,
-              slot: `${Math.floor(Math.random()* bookingArray[indexItem].slot)}`
-            }
-            if(!ticketLocal[currentUser.email]){
-              ticketLocal[currentUser.email] = [];
-            }
-            ticketLocal[currentUser.email].push(ticketForUser);
-            console.log(ticketLocal);
+              slot: `${Math.floor(
+                Math.random(1) * bookingArray[indexItem].slot
+              )}`,
+              username: `${currentUser.username}`,
+            });
             localStorage.setItem("ticket", JSON.stringify(ticketLocal));
             filterHeader();
             render();
