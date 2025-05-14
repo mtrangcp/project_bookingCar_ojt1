@@ -53,6 +53,10 @@ let indexForShow = 0;
 let bookingArray = JSON.parse(localStorage.getItem("car")) || [];
 const list = document.querySelector(".rightBoard");
 
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+const ticketLocal = JSON.parse(localStorage.getItem("ticket")) || {};
+
 function render() {
   list.textContent = "";
   bookingArray.forEach((item, index) => {
@@ -175,11 +179,32 @@ function render() {
           confirmButtonText: "Đặt vé",
         }).then((result) => {
           if (result.isConfirmed) {
-            Swal.fire("Saved!", "", "success");
-            bookingArray[index].slot -= 1;
+            Swal.fire("Đặt vé thành công!", "", "success");
+            bookingArray = JSON.parse(localStorage.getItem("car"));
+            const indexItem = bookingArray.findIndex(
+              (item) =>
+                item.start == sessionStorage.getItem("start") &&
+                item.end == sessionStorage.getItem("end")
+            );
+            bookingArray[indexItem].slot -= 1;
             localStorage.setItem("car", JSON.stringify(bookingArray));
+            const ticketForUser = {
+              ticketId: `DK-${Math.floor(Math.random()* 100)}`,
+              start:  `${sessionStorage.getItem("start")}`,
+              end:  `${sessionStorage.getItem("end")}`,
+              time: `${bookingArray[indexItem].time}`,
+              expectedTime: `${bookingArray[indexItem].expectedTime}`,
+              slot: `${Math.floor(Math.random()* bookingArray[indexItem].slot)}`
+            }
+            if(!ticketLocal[currentUser.email]){
+              ticketLocal[currentUser.email] = [];
+            }
+            ticketLocal[currentUser.email].push(ticketForUser);
+            console.log(ticketLocal);
+            localStorage.setItem("ticket", JSON.stringify(ticketLocal));
+            filterHeader();
             render();
-          } 
+          }
         });
       });
     eachItem.addEventListener("click", function () {
@@ -252,10 +277,13 @@ window.addEventListener("beforeunload", function () {
   sessionStorage.removeItem("start");
   sessionStorage.removeItem("end");
 });
-bookingArray = bookingArray.filter(
-  (item) =>
-    item.start == sessionStorage.getItem("start") &&
-    item.end == sessionStorage.getItem("end")
-);
+function filterHeader() {
+  bookingArray = bookingArray.filter(
+    (item) =>
+      item.start == sessionStorage.getItem("start") &&
+      item.end == sessionStorage.getItem("end")
+  );
+}
+filterHeader();
 
 render();
