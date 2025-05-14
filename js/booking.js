@@ -149,6 +149,7 @@ function render() {
               slot: `${Math.floor(
                 Math.random(1) * bookingArray[indexItem].slot
               )}`,
+              username: `${currentUser.username}`,
             });
             localStorage.setItem("ticket", JSON.stringify(ticketLocal));
             filterHeader();
