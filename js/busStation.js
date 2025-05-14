@@ -38,9 +38,11 @@ function renderListData(array) {
   const busItem = document.querySelectorAll("#listData .item");
   busItem.forEach((item) => {
     item.addEventListener("click", function () {
+      console.log(item.innerHTML);
+      
       const currentBusStation = {
-        busUrl: item.src,
-        busName: item.innerHTML,
+        busUrl: item.querySelector("img").src,
+        busName: item.querySelector(".title-coach").textContent,
       };
       localStorage.setItem(
         "currentBusStation",

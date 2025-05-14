@@ -4,6 +4,7 @@ const userAccount = JSON.parse(localStorage.getItem("account")) || [
     username: "admin",
     email: "admin@example.com",
     password: "admin123",
+    phone: "0123456789",
     role: "admin",
   },
 ];
