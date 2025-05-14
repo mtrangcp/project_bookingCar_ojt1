@@ -1,36 +1,41 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const tbody = document.querySelector('.booking-table tbody');
-  const searchInput = document.querySelector('.booking-controls input');
-  const filters = document.querySelectorAll('.booking-controls select');
-  const addButton = document.querySelector('.btn-add');
-  const pagination = document.querySelector('.pagination');
-  const rowsPerPage = 2;
-  let currentPage = 1;
-
-  let passengers = JSON.parse(localStorage.getItem('passengers')) || [
-    {
-      id: 1,
-      name: 'Nguyễn Văn A',
-      phone: '0901234567',
-      ticket: '#VE12345',
-      route: 'TP HCM - Đà Lạt',
-      date: '2025-04-25',
-      status: 'Đã thanh toán'
-    },
-    {
-      id: 2,
-      name: 'Trần Thị B',
-      phone: '0987654321',
-      ticket: '#VE12346',
-      route: 'Hà Nội - Hải Phòng',
-      date: '2025-04-26',
-      status: 'Chưa thanh toán'
+    const tbody = document.querySelector('.booking-table tbody');
+    const searchInput = document.querySelector('.booking-controls input');
+    const filters = document.querySelectorAll('.booking-controls select');
+    const addButton = document.querySelector('.btn-add');
+    const pagination = document.querySelector('.pagination');
+    const rowsPerPage = 5;
+    let currentPage = 1;
+  
+    let passengers = JSON.parse(localStorage.getItem('passengers')) || [
+      {
+        id: 1,
+        name: 'Nguyễn Văn A',
+        phone: '0901234567',
+        ticket: '#VE12345',
+        route: 'TP HCM - Đà Lạt',
+        date: '2025-04-25',
+        status: 'Đã thanh toán'
+      },
+      {
+        id: 2,
+        name: 'Trần Thị B',
+        phone: '0987654321',
+        ticket: '#VE12346',
+        route: 'Hà Nội - Hải Phòng',
+        date: '2025-04-26',
+        status: 'Chưa thanh toán'
+      }
+    ];
+  
+    function saveToLocalStorage() {
+      localStorage.setItem('passengers', JSON.stringify(passengers));
     }
-  ];
 
   function saveToLocalStorage() {
     localStorage.setItem('passengers', JSON.stringify(passengers));
   }
+
   function renderTable() {
     tbody.innerHTML = '';
     const start = (currentPage - 1) * rowsPerPage;
@@ -38,8 +43,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const paginatedPassengers = passengers.slice(start, end);
 
     paginatedPassengers.forEach(passenger => {
+      const isBlocked = passenger.blocked === true;
       const row = `
-        <tr>
+        <tr ${isBlocked ? 'style="opacity: 0.5;"' : ''}>
           <td>${passenger.id}</td>
           <td>
             <div class="customer-info">
@@ -56,15 +62,37 @@ document.addEventListener('DOMContentLoaded', () => {
           <td><span class="badge ${passenger.status === 'Đã thanh toán' ? 'paid' : 'unpaid'}">${passenger.status}</span></td>
           <td>
             <button class="action-btn edit" data-id="${passenger.id}">✏️</button>
-            <button class="action-btn delete" data-id="${passenger.id}">🗑️</button>
+            <button class="action-btn block" data-id="${passenger.id}">
+              ${isBlocked ? '🔓' : '🔒'}
+            </button>
           </td>
         </tr>
       `;
       tbody.insertAdjacentHTML('beforeend', row);
     });
 
+    attachEditEvents();
+    attachBlockEvents();
     renderPagination();
-    attachEditDeleteEvents();
+  }
+
+  function attachBlockEvents() {
+    document.querySelectorAll('.action-btn.block').forEach(button => {
+      button.addEventListener('click', (event) => {
+        const id = parseInt(event.target.getAttribute('data-id'));
+        const passenger = passengers.find(p => p.id === id);
+
+        passenger.blocked = !passenger.blocked;
+
+        saveToLocalStorage();
+        renderTable();
+        Swal.fire(
+          'Thành công!',
+          `Khách hàng ${passenger.blocked ? 'đã bị khóa' : 'đã được mở khóa'}.`,
+          'success'
+        );
+      });
+    });
   }
 
   function renderPagination() {
@@ -115,6 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   });
+
   addButton.addEventListener("click", () => {
     Swal.fire({
       title: "Thêm khách hàng mới",
@@ -138,28 +167,28 @@ document.addEventListener('DOMContentLoaded', () => {
         const route = document.getElementById("route").value.trim();
         const date = document.getElementById("travel-date").value;
         const status = document.getElementById("status").value;
-  
+
         if (!name || !phone || !ticket || !route || !date) {
           Swal.showValidationMessage("Vui lòng điền đầy đủ thông tin!");
         }
-  
+
         return { name, phone, ticket, route, date, status };
       }
     }).then((result) => {
       if (result.isConfirmed) {
-        passengers.unshift(result.value);
+        passengers.unshift({ ...result.value, blocked: false }); // ✅ thêm thuộc tính blocked
         passengers.forEach((item, index) => {
-          item.id = index + 1; 
+          item.id = index + 1;
         });
-  
+
         saveToLocalStorage();
         renderTable();
         Swal.fire("Thành công!", "Khách hàng mới đã được thêm vào đầu danh sách và STT đã được cập nhật.", "success");
       }
     });
   });
-  
-  function attachEditDeleteEvents() {
+
+  function attachEditEvents() {
     document.querySelectorAll('.action-btn.edit').forEach(button => {
       button.addEventListener('click', (event) => {
         const id = parseInt(event.target.getAttribute('data-id'));
@@ -204,30 +233,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       });
     });
-
-    document.querySelectorAll('.action-btn.delete').forEach(button => {
-      button.addEventListener('click', (event) => {
-        const id = parseInt(event.target.getAttribute('data-id'));
-        const passenger = passengers.find(p => p.id === id);
-
-        Swal.fire({
-          title: 'Xóa khách hàng',
-          text: `Bạn có chắc chắn muốn xóa ${passenger.name}?`,
-          icon: 'warning',
-          showCancelButton: true,
-          confirmButtonText: 'Xóa',
-          cancelButtonText: 'Hủy'
-        }).then(result => {
-          if (result.isConfirmed) {
-            passengers = passengers.filter(p => p.id !== id);
-            saveToLocalStorage();
-            renderTable();
-            Swal.fire('Thành công!', 'Khách hàng đã được xóa.', 'success');
-          }
-        });
-      });
-    });
   }
 
   renderTable();
 });
+

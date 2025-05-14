@@ -28,6 +28,38 @@ window.addEventListener("load", function () {
   }
 });
 
+function handleCredentialResponse(response) {
+    const token = response.credential;
+    console.log("Token đăng nhập:", token);
+    fetch('/verify-token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert("Đăng nhập thành công!");
+            window.location.href = "/dashboard"; 
+        } else {
+            alert("Đăng nhập thất bại!");
+        }
+    });
+}
+
+// Hiển thị nút đăng nhập Google
+window.onload = function () {
+    google.accounts.id.initialize({
+        client_id: "YOUR_CLIENT_ID", // Thay thế bằng Client ID thực tế
+        callback: handleCredentialResponse
+    });
+    google.accounts.id.renderButton(
+        document.querySelector(".social"),
+        { theme: "outline", size: "large" }
+    );
+};
+
+
 document.querySelector(".login").addEventListener("click", function (e) {
   e.preventDefault();
   const email = document.getElementById("email").value.trim();

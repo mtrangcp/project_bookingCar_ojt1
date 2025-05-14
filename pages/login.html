@@ -8,7 +8,6 @@
   </head>
   <body>
     <div class="container">
- 
       <div class="header">
         <img class="phenikaa" src="../assets/icons/logo.png" alt="" />
       </div>
@@ -40,7 +39,9 @@
                 />
                 Nhớ thông tin đăng nhập
               </label>
-              <a href="./forgetPassword.html" class="forgot-password">Quên mật khẩu</a>
+              <a href="./forgetPassword.html" class="forgot-password"
+                >Quên mật khẩu</a
+              >
             </div>
             <div class="action">
               <button class="login">Đăng nhập</button>
@@ -56,11 +57,9 @@
             </div>
             <p id="loginMessage" style="color: red; margin-top: 10px"></p>
           </form>
-            <p class="none">
-              Chưa có tài khoản?<a href="../pages/register.html"
-                >Đăng ký ngay</a
-              >
-            </p>
+          <p class="none">
+            Chưa có tài khoản?<a href="../pages/register.html">Đăng ký ngay</a>
+          </p>
         </div>
       </div>
       <footer>© Phenikaa 2077</footer>
@@ -68,6 +67,7 @@
         <img src="../assets/image/Rikkei.png" alt="" />
       </section>
     </div>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script src="../js/login.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   </body>
