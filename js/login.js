@@ -8,6 +8,14 @@ const userAccount = JSON.parse(localStorage.getItem("account")) || [
   },
 ];
 
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+if (currentUser) {
+  if (currentUser.role === "admin") {
+    window.location.replace("../pages/admin.html");
+  } else {
+    window.location.replace("../pages/interface.html");
+  }
+}
 
 
 localStorage.setItem("account", JSON.stringify(userAccount));
