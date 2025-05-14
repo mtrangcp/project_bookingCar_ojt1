@@ -135,13 +135,12 @@ body {
   height: 30px;
   border-radius: 5px;
   border: 1px solid #d0d5dd;
-  border: none;
   background: #ffffff;
   font-size: 14px;
   color: #344054;
   align-items: center;
   display: flex;
-  padding-left: 10px;
+  padding-left: 50px;
   padding-right: 30px;
   justify-content: space-evenly;
 }
@@ -185,8 +184,19 @@ section {
   height: 15px;
   display: block;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   section{
     display: none;
+  }
+  .container{
+    width: 62%;
+  }
+
+  footer{
+  margin-left: -600px;
+  }
+
+  .content{
+    margin-left: 50px;
   }
 }
