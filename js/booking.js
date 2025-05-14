@@ -1,58 +1,14 @@
-document.addEventListener("DOMContentLoaded", function () {
-    const timeRange = document.querySelector(".progress:nth-of-type(1)");
-    const priceRange = document.querySelector(".progress:nth-of-type(2)");
-    const timeValue = document.createElement("span");
-    const priceValue = document.createElement("span");
-    timeRange.parentElement.appendChild(timeValue);
-    priceRange.parentElement.appendChild(priceValue);
-    timeRange.min = 0;
-    timeRange.max = 24;
-    timeRange.value = 12;
-    priceRange.min = 50000;
-    priceRange.max = 500000;
-    priceRange.value = 250000;
-    timeRange.addEventListener("input", function () {
-        let hours = this.value.padStart(2, "0"); 
-        timeValue.textContent = `Giờ đi: ${hours}:00`;
-    });
-    priceRange.addEventListener("input", function () {
-        priceValue.textContent = `Giá vé từ: ${this.value} đ`;
-    });
-    timeValue.textContent = `Giờ đi: ${timeRange.value}:00`;
-    priceValue.textContent = `Giá vé từ: ${priceRange.value} đ`;
-    const busSearch = document.querySelector("input[type='text']");
-    const busList = document.querySelectorAll(".leftBoard form div input[type='checkbox']");
-    
-    busSearch.addEventListener("input", function () {
-        const searchValue = this.value.toLowerCase();
-        busList.forEach(bus => {
-            const label = bus.nextSibling.textContent.trim().toLowerCase();
-            bus.parentElement.style.display = label.includes(searchValue) ? "block" : "none";
-        });
-    });
-    document.querySelectorAll(".leftBoard form div input[type='checkbox']").forEach(filter => {
-        filter.addEventListener("change", function () {
-            let filterText = this.nextSibling.textContent.trim();
-            if (this.checked) {
-                console.log(`Đã chọn: ${filterText}`);
-            } else {
-                console.log(`Bỏ chọn: ${filterText}`);
-            }
-        });
-    });
-});
-
-
-// const bottom = document.querySelectorAll(".bottom");
-// const img = document.querySelectorAll(".img");
-// const busAvailable = document.querySelectorAll(".busAvailable");
-// const busImage = document.querySelectorAll(".imageOfBus");
-// const cancelPrice = document.querySelectorAll(".cancelPrice");
-// const cancelPeriod = document.querySelectorAll(".cancel");
 let indexForShow = 0;
 let bookingArray = JSON.parse(localStorage.getItem("car")) || [];
 const list = document.querySelector(".rightBoard");
 
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+const ticketLocal = JSON.parse(localStorage.getItem("ticket")) || {};
+
+if (!ticketLocal[currentUser.email]) {
+  ticketLocal[currentUser.email] = [];
+}
 function render() {
   list.textContent = "";
   bookingArray.forEach((item, index) => {
@@ -175,11 +131,29 @@ function render() {
           confirmButtonText: "Đặt vé",
         }).then((result) => {
           if (result.isConfirmed) {
-            Swal.fire("Saved!", "", "success");
-            bookingArray[index].slot -= 1;
+            Swal.fire("Đặt vé thành công!", "", "success");
+            bookingArray = JSON.parse(localStorage.getItem("car"));
+            const indexItem = bookingArray.findIndex(
+              (item) =>
+                item.start == sessionStorage.getItem("start") &&
+                item.end == sessionStorage.getItem("end")
+            );
+            bookingArray[indexItem].slot -= 1;
             localStorage.setItem("car", JSON.stringify(bookingArray));
+            ticketLocal[currentUser.email].push({
+              ticketId: `DK-${Math.floor(Math.random() * 100)}`,
+              start: `${sessionStorage.getItem("start")}`,
+              end: `${sessionStorage.getItem("end")}`,
+              time: `${bookingArray[indexItem].time}`,
+              expectedTime: `${bookingArray[indexItem].expectedTime}`,
+              slot: `${Math.floor(
+                Math.random(1) * bookingArray[indexItem].slot
+              )}`,
+            });
+            localStorage.setItem("ticket", JSON.stringify(ticketLocal));
+            filterHeader();
             render();
-          } 
+          }
         });
       });
     eachItem.addEventListener("click", function () {
@@ -235,7 +209,6 @@ function render() {
     list.appendChild(eachItem);
   });
 }
-
 render();
 
 const start = document.querySelector("#start");
@@ -252,10 +225,14 @@ window.addEventListener("beforeunload", function () {
   sessionStorage.removeItem("start");
   sessionStorage.removeItem("end");
 });
-bookingArray = bookingArray.filter(
-  (item) =>
-    item.start == sessionStorage.getItem("start") &&
-    item.end == sessionStorage.getItem("end")
-);
+function filterHeader() {
+  bookingArray = bookingArray.filter(
+    (item) =>
+      item.start == sessionStorage.getItem("start") &&
+      item.end == sessionStorage.getItem("end")
+  );
+}
+filterHeader();
 
 render();
+
