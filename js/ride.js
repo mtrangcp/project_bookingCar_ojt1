@@ -313,3 +313,4 @@ function addCar() {
   table.appendChild(row);
 }
 render();
+
