@@ -1,20 +1,12 @@
-// const bottom = document.querySelectorAll(".bottom");
-// const img = document.querySelectorAll(".img");
-// const busAvailable = document.querySelectorAll(".busAvailable");
-// const busImage = document.querySelectorAll(".imageOfBus");
-// const cancelPrice = document.querySelectorAll(".cancelPrice");
-// const cancelPeriod = document.querySelectorAll(".cancel");
 let indexForShow = 0;
-let bookingArray = JSON.parse(localStorage.getItem("itineraries")) || [];
+let bookingArray = JSON.parse(localStorage.getItem("car")) || [];
 const list = document.querySelector(".rightBoard");
 
 function render() {
   list.textContent = "";
   bookingArray.forEach((item, index) => {
-    const start = new Date(
-      `2025-04-16T${bookingArray[index].departureTime}:00`
-    );
-    const end = new Date(`2025-04-16T${bookingArray[index].arrivalTime}:00`);
+    const start = new Date(`2025-04-16T${bookingArray[index].time}:00`);
+    const end = new Date(`2025-04-16T${bookingArray[index].expectedTime}:00`);
     if (end < start) {
       end.setDate(end.getDate() + 1);
     }
@@ -22,17 +14,15 @@ function render() {
     //diffTime trả về milisec
     //để lấy thành giờ bth thì chia cho 1000 là số milisec per sec nhân với 60 giây 60 phút
     //để lấy thành phút thì lấy tổng số phút chia cho số giây r lấy dư
-    const diffHours = Math.floor(diffTime / (1000 * 60 * 60));
-    const diffMinutes = Math.floor((diffTime / (1000 * 60)) % 60);
+    let diffHours = Math.floor(diffTime / (1000 * 60 * 60));
+    let diffMinutes = Math.floor((diffTime / (1000 * 60)) % 60);
     let estimateTime = "";
+    diffHours = diffHours.toString();
+    diffMinutes = diffMinutes.toString();
 
-    if (diffMinutes == "0") {
-      estimateTime = `${diffHours}:${diffMinutes}0`;
-    } else if (diffHours < 10) {
-      estimateTime = `0${diffHours}:${diffMinutes}`;
-    } else {
-      estimateTime = `${diffHours}:${diffMinutes}`;
-    }
+    estimateTime = `${diffHours < 10 ? "0" + diffHours : diffHours}:${
+      diffMinutes < 10 ? "0" + diffMinutes : diffMinutes
+    }`;
 
     const eachItem = document.createElement("div");
     eachItem.classList.add("busAvailable");
@@ -54,14 +44,14 @@ function render() {
                   <span id="description">Limousine 9 chỗ</span>
                   <br />
                   <div class="align" id="timePeriod">
-                    <span id="timeStart">${bookingArray[index].departureTime}</span>
+                    <span id="timeStart">${bookingArray[index].time}</span>
                     <span id="timeEstimate"
                       >&ensp;${estimateTime}'<br /><img
                         src="../assets/icons/from-to2.png.png"
                         width="43px"
                         height="16px"
                     /></span>
-                    <span id="timeArrived">${bookingArray[index].arrivalTime}</span>
+                    <span id="timeArrived">${bookingArray[index].expectedTime}</span>
                   </div>
                   <div class="align">
                     <span id="startPlace">${bookingArray[index].start}</span>
@@ -77,8 +67,8 @@ function render() {
               </div>
               <div class="rightSide">
                 <div class="price">
-                  <span>Từ 220.000 đ</span>
-                  <span>10 chỗ trống</span>
+                  <span>Từ ${bookingArray[index].price} đ</span>
+                  <span>${bookingArray[index].slot} chỗ trống</span>
                 </div>
                 <div>
                   <span class="carChoosing"
@@ -124,6 +114,23 @@ function render() {
               </div>
             </div>
         `;
+    eachItem
+      .querySelector(".carChoosing")
+      .addEventListener("click", function (e) {
+        e.stopPropagation();
+        Swal.fire({
+          title: "Bạn có chắc muốn đặt vé này không?",
+          showCancelButton: true,
+          confirmButtonText: "Đặt vé",
+        }).then((result) => {
+          if (result.isConfirmed) {
+            Swal.fire("Saved!", "", "success");
+            bookingArray[index].slot -= 1;
+            localStorage.setItem("car", JSON.stringify(bookingArray));
+            render();
+          } 
+        });
+      });
     eachItem.addEventListener("click", function () {
       eachItem.querySelector(".bottom").classList.toggle("active");
       eachItem.querySelector(".cancelPrice").classList.remove("choosing");
@@ -132,7 +139,9 @@ function render() {
         .querySelector(".cancelPeriod")
         .classList.remove("activeForBlockElement");
       eachItem.querySelector(".img").classList.remove("active");
-      eachItem.querySelector(".cancel").classList.remove("activeForBlockElement");
+      eachItem
+        .querySelector(".cancel")
+        .classList.remove("activeForBlockElement");
     });
     eachItem
       .querySelector(".cancelPrice")
@@ -164,8 +173,10 @@ function render() {
         <p><strong>Tên xe:</strong> ${bookingArray[index].busId}</p>
         <p><strong>Điểm xuất phát:</strong> ${bookingArray[index].start}</p>
         <p><strong>Điểm đến:</strong> ${bookingArray[index].end}</p>
-        <p><strong>Thời gian khởi hành:</strong> ${bookingArray[index].departureTime}</p>
-        <p><strong>Thời gian đến dự kiến:</strong> ${bookingArray[index].arrivalTime}</p>
+        <p><strong>Thời gian khởi hành:</strong> ${bookingArray[index].time}</p>
+        <p><strong>Thời gian đến dự kiến:</strong> ${bookingArray[index].expectedTime}</p>
+        <p><strong>Giá tiền:</strong> ${bookingArray[index].price} đ</p>
+        <p><strong>Chỗ trống:</strong> ${bookingArray[index].slot}</p>
       `,
         confirmButtonText: "Đóng",
       });
@@ -189,10 +200,10 @@ window.addEventListener("beforeunload", function () {
   sessionStorage.removeItem("start");
   sessionStorage.removeItem("end");
 });
-  bookingArray = bookingArray.filter(
-    (item) =>
-      item.start == sessionStorage.getItem("start") &&
-      item.end == sessionStorage.getItem("end")
-  );
+bookingArray = bookingArray.filter(
+  (item) =>
+    item.start == sessionStorage.getItem("start") &&
+    item.end == sessionStorage.getItem("end")
+);
 
-  render();
+render();

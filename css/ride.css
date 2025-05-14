@@ -6,6 +6,18 @@
   box-sizing: border-box;
 }
 
+#start {
+  padding: 20px;
+  border-radius: 6px;
+  border-color: lightgray;
+}
+
+#end {
+  padding: 20px;
+  border-radius: 6px;
+  border-color: lightgray;
+}
+
 body {
   font-family: "Roboto", sans-serif;
   margin: 0;

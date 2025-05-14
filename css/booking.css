@@ -10,11 +10,11 @@ body {
   box-sizing: border-box;
 }
 
-.active{
+.active {
   display: flex !important;
 }
 
-.activeForBlockElement{
+.activeForBlockElement {
   display: block !important;
 }
 
@@ -262,11 +262,11 @@ article {
   font-size: 16px;
   font-style: normal;
   font-weight: 700;
-  line-height: 24px; 
-  border-bottom: 1px solid #0060C4;
+  line-height: 24px;
+  border-bottom: 1px solid #0060c4;
 }
 
-#detail{
+#detail {
   cursor: pointer;
 }
 
@@ -278,6 +278,14 @@ b {
   font-style: normal;
   font-weight: 700;
   line-height: 20px;
+}
+
+#interface {
+  color: #ffffff;
+  border: 1px solid #1190d4;
+  border-radius: 7px;
+  background: #1190d4;
+  padding: 10px;
 }
 
 .contentHeader {
