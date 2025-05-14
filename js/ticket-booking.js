@@ -3,15 +3,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let bookings = JSON.parse(localStorage.getItem("ticket")) || {};
 
-  let currentUser = JSON.parse(localStorage.getItem("currentUser"));
-
   function render() {
     table.innerHTML = "";
-    bookings[currentUser.email].forEach((item, index) => {
+    bookings.forEach((item, index) => {
       const row = document.createElement("tr");
       row.innerHTML = `
         <td>${item.ticketId}</td>
-        <td>${currentUser.username}</td>
+        <td>${item.username}</td>
         <td>${item.slot}</td>
         <td>${item.start} - ${item.end}</td>
         <td>${item.time} - ${item.expectedTime}</td>
@@ -29,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
           title: "Chi tiết đơn đặt vé",
           html: `
             <p><strong>Mã Đơn:</strong> ${item.ticketId}</p>
-            <p><strong>Khách Hàng:</strong> ${currentUser.username}</p>
+            <p><strong>Khách Hàng:</strong> ${item.username}</p>
             <p><strong>Số Ghế:</strong> ${item.slot}</p>
             <p><strong>Chuyến Xe:</strong> ${item.start} - ${item.end}</p>
             <p><strong>Thời gian:</strong> ${item.time} - ${item.expectedTime}</p>
@@ -60,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
           title: "Chỉnh sửa đơn",
           html: `
             <input id="id" class="swal2-input" value="${item.ticketId}" placeholder="Mã đơn">
-            <input id="name" class="swal2-input" value="${currentUser.username}" placeholder="Tên khách hàng">
+            <input id="name" class="swal2-input" value="${item.username}" placeholder="Tên khách hàng">
             <input id="slot" type="number" class="swal2-input" value="${item.slot}" placeholder="Số ghế">
             <input id="time" class="swal2-input" value="${item.time}" placeholder="Thời gian khởi hành">
             <input id="expectedTime" class="swal2-input" value="${item.expectedTime}" placeholder="Thời gian kết thúc">

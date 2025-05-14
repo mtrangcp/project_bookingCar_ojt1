@@ -4,11 +4,8 @@ const list = document.querySelector(".rightBoard");
 
 const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
-const ticketLocal = JSON.parse(localStorage.getItem("ticket")) || {};
+const ticketLocal = JSON.parse(localStorage.getItem("ticket")) || [];
 
-if (!ticketLocal[currentUser.email]) {
-  ticketLocal[currentUser.email] = [];
-}
 function render() {
   list.textContent = "";
   bookingArray.forEach((item, index) => {
@@ -140,7 +137,7 @@ function render() {
             );
             bookingArray[indexItem].slot -= 1;
             localStorage.setItem("car", JSON.stringify(bookingArray));
-            ticketLocal[currentUser.email].push({
+            ticketLocal.push({
               ticketId: `DK-${Math.floor(Math.random() * 100)}`,
               start: `${sessionStorage.getItem("start")}`,
               end: `${sessionStorage.getItem("end")}`,
@@ -150,6 +147,7 @@ function render() {
                 Math.random(1) * bookingArray[indexItem].slot
               )}`,
               username: `${currentUser.username}`,
+              phone: `${currentUser.phone}`,
             });
             localStorage.setItem("ticket", JSON.stringify(ticketLocal));
             filterHeader();

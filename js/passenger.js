@@ -1,74 +1,56 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const tbody = document.querySelector('.booking-table tbody');
-    const searchInput = document.querySelector('.booking-controls input');
-    const filters = document.querySelectorAll('.booking-controls select');
-    const addButton = document.querySelector('.btn-add');
-    const pagination = document.querySelector('.pagination');
-    const rowsPerPage = 5;
-    let currentPage = 1;
-  
-    let passengers = JSON.parse(localStorage.getItem('passengers')) || [
-      {
-        id: 1,
-        name: 'Nguyễn Văn A',
-        phone: '0901234567',
-        ticket: '#VE12345',
-        route: 'TP HCM - Đà Lạt',
-        date: '2025-04-25',
-        status: 'Đã thanh toán'
-      },
-      {
-        id: 2,
-        name: 'Trần Thị B',
-        phone: '0987654321',
-        ticket: '#VE12346',
-        route: 'Hà Nội - Hải Phòng',
-        date: '2025-04-26',
-        status: 'Chưa thanh toán'
-      }
-    ];
-  
-    function saveToLocalStorage() {
-      localStorage.setItem('passengers', JSON.stringify(passengers));
-    }
+document.addEventListener("DOMContentLoaded", () => {
+  const tbody = document.querySelector(".booking-table tbody");
+  const searchInput = document.querySelector(".booking-controls input");
+  const filters = document.querySelectorAll(".booking-controls select");
+  const addButton = document.querySelector(".btn-add");
+  const pagination = document.querySelector(".pagination");
+  const rowsPerPage = 5;
+  let currentPage = 1;
+
+  let passengersLocal = JSON.parse(localStorage.getItem("ticket")) || {};
+  let passengers = Object.values(passengersLocal);
 
   function saveToLocalStorage() {
-    localStorage.setItem('passengers', JSON.stringify(passengers));
+    localStorage.setItem("passengers", JSON.stringify(passengers));
   }
 
   function renderTable() {
-    tbody.innerHTML = '';
+    tbody.innerHTML = "";
     const start = (currentPage - 1) * rowsPerPage;
     const end = start + rowsPerPage;
     const paginatedPassengers = passengers.slice(start, end);
 
-    paginatedPassengers.forEach(passenger => {
+    paginatedPassengers.forEach((passenger, index) => {
       const isBlocked = passenger.blocked === true;
       const row = `
-        <tr ${isBlocked ? 'style="opacity: 0.5;"' : ''}>
-          <td>${passenger.id}</td>
+        <tr ${isBlocked ? 'style="opacity: 0.5;"' : ""}>
+          <td>${index + 1}</td>
           <td>
             <div class="customer-info">
-              <img src="https://i.pravatar.cc/40?img=${passenger.id}" alt="avatar">
+              <img src="https://i.pravatar.cc/40?img=${
+                passenger.username
+              }" alt="avatar">
               <div>
-                <strong>${passenger.name}</strong><br>
+                <strong>${passenger.username}</strong><br>
                 <small>${passenger.phone}</small>
               </div>
             </div>
           </td>
-          <td>${passenger.ticket}</td>
-          <td>${passenger.route}</td>
-          <td>${passenger.date}</td>
-          <td><span class="badge ${passenger.status === 'Đã thanh toán' ? 'paid' : 'unpaid'}">${passenger.status}</span></td>
+          <td>${passenger.ticketId}</td>
+          <td><span class="badge ${
+            passenger.status === "Đã thanh toán" ? "paid" : "unpaid"
+          }">Chưa thành toán</span></td>
           <td>
-            <button class="action-btn edit" data-id="${passenger.id}">✏️</button>
-            <button class="action-btn block" data-id="${passenger.id}">
-              ${isBlocked ? '🔓' : '🔒'}
+            <button class="action-btn edit" data-id="${
+              index
+            }">✏️</button>
+            <button class="action-btn block" data-id="${index}">
+              ${isBlocked ? "🔓" : "🔒"}
             </button>
           </td>
         </tr>
       `;
-      tbody.insertAdjacentHTML('beforeend', row);
+      tbody.insertAdjacentHTML("beforeend", row);
     });
 
     attachEditEvents();
@@ -77,42 +59,48 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function attachBlockEvents() {
-    document.querySelectorAll('.action-btn.block').forEach(button => {
-      button.addEventListener('click', (event) => {
-        const id = parseInt(event.target.getAttribute('data-id'));
-        const passenger = passengers.find(p => p.id === id);
-
-        passenger.blocked = !passenger.blocked;
+    document.querySelectorAll(".action-btn.block").forEach((button) => {
+      button.addEventListener("click", (event) => {
+        const id = parseInt(event.target.getAttribute("data-id"));
+        passengers[id].blocked = !passengers[id].blocked;
 
         saveToLocalStorage();
         renderTable();
         Swal.fire(
-          'Thành công!',
-          `Khách hàng ${passenger.blocked ? 'đã bị khóa' : 'đã được mở khóa'}.`,
-          'success'
+          "Thành công!",
+          `Khách hàng ${
+            passengers[id].blocked ? "đã bị khóa" : "đã được mở khóa"
+          }.`,
+          "success"
         );
       });
     });
   }
 
   function renderPagination() {
-    pagination.innerHTML = '';
+    pagination.innerHTML = "";
     const totalPages = Math.ceil(passengers.length / rowsPerPage);
 
-    const prevBtn = `<button ${currentPage === 1 ? 'disabled' : ''} class="page-btn" data-page="${currentPage - 1}">Previous</button>`;
-    pagination.insertAdjacentHTML('beforeend', prevBtn);
+    const prevBtn = `<button ${
+      currentPage === 1 ? "disabled" : ""
+    } class="page-btn" data-page="${currentPage - 1}">Previous</button>`;
+    pagination.insertAdjacentHTML("beforeend", prevBtn);
 
     for (let i = 1; i <= totalPages; i++) {
-      const btn = `<button class="page-btn ${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
-      pagination.insertAdjacentHTML('beforeend', btn);
+      const btn = `<button class="page-btn ${
+        i === currentPage ? "active" : ""
+      }" data-page="${i}">${i}</button>`;
+      pagination.insertAdjacentHTML("beforeend", btn);
     }
 
-    const nextBtn = `<button ${currentPage === totalPages ? 'disabled' : ''} class="page-btn" data-page="${currentPage + 1}">Next</button>`;
-    pagination.insertAdjacentHTML('beforeend', nextBtn);
+    const nextBtn = `<button ${
+      currentPage === totalPages ? "disabled" : ""
+    } class="page-btn" data-page="${currentPage + 1}">Next</button>`;
+    pagination.insertAdjacentHTML("beforeend", nextBtn);
 
-    document.querySelectorAll('.page-btn').forEach(button => {
-      button.addEventListener('click', () => {
-        const page = parseInt(button.getAttribute('data-page'));
+    document.querySelectorAll(".page-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        const page = parseInt(button.getAttribute("data-page"));
         if (!isNaN(page)) {
           currentPage = page;
           renderTable();
@@ -121,25 +109,31 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  searchInput.addEventListener('input', () => {
+  searchInput.addEventListener("input", () => {
     const searchValue = searchInput.value.toLowerCase();
-    document.querySelectorAll('.booking-table tbody tr').forEach(row => {
-      const customerName = row.querySelector('td:nth-child(2) strong').textContent.toLowerCase();
-      row.style.display = customerName.includes(searchValue) ? '' : 'none';
+    document.querySelectorAll(".booking-table tbody tr").forEach((row) => {
+      const customerName = row
+        .querySelector("td:nth-child(2) strong")
+        .textContent.toLowerCase();
+      row.style.display = customerName.includes(searchValue) ? "" : "none";
     });
   });
 
-  filters.forEach(filter => {
-    filter.addEventListener('change', () => {
+  filters.forEach((filter) => {
+    filter.addEventListener("change", () => {
       const routeValue = filters[0].value;
       const statusValue = filters[1].value.toLowerCase();
-      document.querySelectorAll('.booking-table tbody tr').forEach(row => {
-        const route = row.querySelector('td:nth-child(4)').textContent;
-        const status = row.querySelector('td:nth-child(6) .badge').textContent.toLowerCase();
-        const matchesRoute = routeValue === 'Tất cả chuyến' || route.includes(routeValue);
-        const matchesStatus = statusValue === 'tất cả trạng thái' || status.includes(statusValue);
+      document.querySelectorAll(".booking-table tbody tr").forEach((row) => {
+        const route = row.querySelector("td:nth-child(4)").textContent;
+        const status = row
+          .querySelector("td:nth-child(6) .badge")
+          .textContent.toLowerCase();
+        const matchesRoute =
+          routeValue === "Tất cả chuyến" || route.includes(routeValue);
+        const matchesStatus =
+          statusValue === "tất cả trạng thái" || status.includes(statusValue);
 
-        row.style.display = matchesRoute && matchesStatus ? '' : 'none';
+        row.style.display = matchesRoute && matchesStatus ? "" : "none";
       });
     });
   });
@@ -173,7 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         return { name, phone, ticket, route, date, status };
-      }
+      },
     }).then((result) => {
       if (result.isConfirmed) {
         passengers.unshift({ ...result.value, blocked: false }); // ✅ thêm thuộc tính blocked
@@ -183,53 +177,71 @@ document.addEventListener('DOMContentLoaded', () => {
 
         saveToLocalStorage();
         renderTable();
-        Swal.fire("Thành công!", "Khách hàng mới đã được thêm vào đầu danh sách và STT đã được cập nhật.", "success");
+        Swal.fire(
+          "Thành công!",
+          "Khách hàng mới đã được thêm vào đầu danh sách và STT đã được cập nhật.",
+          "success"
+        );
       }
     });
   });
 
   function attachEditEvents() {
-    document.querySelectorAll('.action-btn.edit').forEach(button => {
-      button.addEventListener('click', (event) => {
-        const id = parseInt(event.target.getAttribute('data-id'));
-        const passenger = passengers.find(p => p.id === id);
+    document.querySelectorAll(".action-btn.edit").forEach((button) => {
+      button.addEventListener("click", (event) => {
+        const id = parseInt(event.target.getAttribute("data-id"));
+        passengers.forEach((passenger) => {
+          Swal.fire({
+            title: "Chỉnh sửa thông tin khách hàng",
+            html: `
+            <input id="edit-name" class="swal2-input" value="${
+              passenger.username
+            }">
+            <input id="edit-phone" class="swal2-input" value="${
+              passenger.phone
+            }">
+              <input id="edit-ticket" class="swal2-input" value="${
+                passenger.ticketId
+              }">
+                <select id="edit-status" class="swal2-input" defaultValue="${
+                  passenger.status
+                }">
+                <option value="Đã thanh toán" ${
+                  passenger.status === "Đã thanh toán" ? "selected" : ""
+                }>Đã thanh toán</option>
+                  <option value="Chưa thanh toán" ${
+                    passenger.status === "Chưa thanh toán" ? "selected" : ""
+                  }>Chưa thanh toán</option>
+                    </select>
+                    `,
+            confirmButtonText: "Lưu",
+            showCancelButton: true,
+            preConfirm: () => {
+              const name = document.getElementById("edit-name").value.trim();
+              const phone = document.getElementById("edit-phone").value.trim();
+              const ticket = document
+                .getElementById("edit-ticket")
+                .value.trim();
+              const status = document.getElementById("edit-status").value;
 
-        Swal.fire({
-          title: 'Chỉnh sửa thông tin khách hàng',
-          html: `
-            <input id="edit-name" class="swal2-input" value="${passenger.name}">
-            <input id="edit-phone" class="swal2-input" value="${passenger.phone}">
-            <input id="edit-ticket" class="swal2-input" value="${passenger.ticket}">
-            <input id="edit-route" class="swal2-input" value="${passenger.route}">
-            <input id="edit-date" type="date" class="swal2-input" value="${passenger.date}">
-            <select id="edit-status" class="swal2-input">
-              <option value="Đã thanh toán" ${passenger.status === 'Đã thanh toán' ? 'selected' : ''}>Đã thanh toán</option>
-              <option value="Chưa thanh toán" ${passenger.status === 'Chưa thanh toán' ? 'selected' : ''}>Chưa thanh toán</option>
-            </select>
-          `,
-          confirmButtonText: 'Lưu',
-          showCancelButton: true,
-          preConfirm: () => {
-            const name = document.getElementById('edit-name').value.trim();
-            const phone = document.getElementById('edit-phone').value.trim();
-            const ticket = document.getElementById('edit-ticket').value.trim();
-            const route = document.getElementById('edit-route').value.trim();
-            const date = document.getElementById('edit-date').value;
-            const status = document.getElementById('edit-status').value;
+              if (!name || !phone || !ticket || !route || !date) {
+                Swal.showValidationMessage("Vui lòng điền đầy đủ thông tin!");
+              }
 
-            if (!name || !phone || !ticket || !route || !date) {
-              Swal.showValidationMessage('Vui lòng điền đầy đủ thông tin!');
+              return { name, phone, ticket, route, date, status };
+            },
+          }).then((result) => {
+            if (result.isConfirmed) {
+              Object.assign(passenger, result.value);
+              saveToLocalStorage();
+              renderTable();
+              Swal.fire(
+                "Thành công!",
+                "Thông tin khách hàng đã được cập nhật.",
+                "success"
+              );
             }
-
-            return { name, phone, ticket, route, date, status };
-          }
-        }).then(result => {
-          if (result.isConfirmed) {
-            Object.assign(passenger, result.value);
-            saveToLocalStorage();
-            renderTable();
-            Swal.fire('Thành công!', 'Thông tin khách hàng đã được cập nhật.', 'success');
-          }
+          });
         });
       });
     });
@@ -237,4 +249,3 @@ document.addEventListener('DOMContentLoaded', () => {
 
   renderTable();
 });
-
