@@ -4,19 +4,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const confirmPasswordInput = document.getElementById("confirmPassword");
     const otpInput = document.getElementById("otp");
     const rememberMeCheckbox = document.getElementById("rememberMe");
-    const loginBtn = document.querySelector(".login");
 
-    // Load dữ liệu nếu đã lưu
-    const savedData = JSON.parse(localStorage.getItem("rememberedResetData"));
-    if (savedData) {
-        emailInput.value = savedData.email || "";
-        newPasswordInput.value = savedData.newPassword || "";
-        confirmPasswordInput.value = savedData.confirmPassword || "";
-        rememberMeCheckbox.checked = true;
-    }
+    const sendOtpBtn = document.getElementById("sendOtpBtn");
+    const confirmBtn = document.getElementById("confirmBtn");
 
     // Gửi OTP
-    document.getElementById('sendOtpBtn').addEventListener('click', () => {
+    sendOtpBtn.addEventListener('click', () => {
         const email = emailInput.value.trim();
         if (!email) {
             Swal.fire('Lỗi', 'Vui lòng nhập email trước!', 'warning');
@@ -27,11 +20,11 @@ document.addEventListener("DOMContentLoaded", function () {
         localStorage.setItem('resetEmail', email);
         localStorage.setItem('otp', otp.toString());
 
-        Swal.fire('OTP đã được gửi', `Mã OTP của bạn là: ${otp}`, 'info');
+        Swal.fire('OTP đã được gửi');
     });
 
     // Xác nhận đổi mật khẩu
-    loginBtn.addEventListener("click", function (e) {
+    confirmBtn.addEventListener("click", function (e) {
         e.preventDefault();
 
         const email = emailInput.value.trim().toLowerCase();
@@ -41,7 +34,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const storedOtp = localStorage.getItem("otp");
         const storedEmail = localStorage.getItem("resetEmail");
 
-        // Kiểm tra các trường
         if (!email || !newPassword || !confirmPassword || !otp) {
             Swal.fire('Thiếu thông tin', 'Vui lòng điền đầy đủ các trường!', 'warning');
             return;
@@ -62,7 +54,6 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // Cập nhật mật khẩu trong localStorage account
         const accountList = JSON.parse(localStorage.getItem("account")) || [];
         const userIndex = accountList.findIndex(acc => acc.email.toLowerCase() === email);
         if (userIndex === -1) {
@@ -73,7 +64,7 @@ document.addEventListener("DOMContentLoaded", function () {
         accountList[userIndex].password = newPassword;
         localStorage.setItem("account", JSON.stringify(accountList));
 
-        // Ghi nhớ thông tin nếu được chọn
+        // Ghi nhớ nếu có chọn
         if (rememberMeCheckbox.checked) {
             const dataToSave = {
                 email: emailInput.value.trim(),
@@ -85,7 +76,7 @@ document.addEventListener("DOMContentLoaded", function () {
             localStorage.removeItem("rememberedResetData");
         }
 
-        // Xóa dữ liệu OTP
+        // Xoá OTP
         localStorage.removeItem("otp");
         localStorage.removeItem("resetEmail");
 
