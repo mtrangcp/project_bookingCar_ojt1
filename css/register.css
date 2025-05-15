@@ -105,6 +105,7 @@ body {
   gap: 16px;
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
 }
 
 .register {
@@ -136,6 +137,10 @@ body {
   justify-content: space-evenly;
 }
 
+#confirm_password{
+  position: absolute;
+  z-index: 100;
+}
 .none {
   width: 100%;
   margin: 0px 0px 0px 20px;
@@ -143,7 +148,7 @@ body {
   line-height: 20px;
   letter-spacing: 0%;
   color: #667085;
-  margin-top: 40px;
+  margin-top: 50px;
 }
 
 a {
@@ -177,8 +182,16 @@ section {
   height: 15px;
   display: block;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   section{
     display: none;
   }
+  .container{
+    width: 62%;
+  }
+
+   footer{
+  margin-left: -950px;
+  }
+
 }

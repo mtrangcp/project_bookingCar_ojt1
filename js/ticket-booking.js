@@ -1,44 +1,18 @@
 document.addEventListener("DOMContentLoaded", () => {
   const table = document.querySelector("table tbody");
 
-  let bookings = JSON.parse(localStorage.getItem("bookings")) || [
-    {
-      id: "DK-101",
-      name: "Nguyễn Văn AA",
-      seat: 12,
-      ride: "BX-001",
-      status: "Xác nhận",
-    },
-    {
-      id: "DK-102",
-      name: "Trần Thị BB",
-      seat: 8,
-      ride: "BX-003",
-      status: "Đang xử lý",
-    },
-    {
-      id: "DK-103",
-      name: "Lê Văn BD",
-      seat: 5,
-      ride: "BX-007",
-      status: "Hủy bỏ",
-    },
-  ];
-
-  function saveBookings() {
-    localStorage.setItem("bookings", JSON.stringify(bookings));
-  }
+  let bookings = JSON.parse(localStorage.getItem("ticket")) || {};
 
   function render() {
     table.innerHTML = "";
     bookings.forEach((item, index) => {
       const row = document.createElement("tr");
       row.innerHTML = `
-        <td>${item.id}</td>
-        <td>${item.name}</td>
-        <td>${item.seat}</td>
-        <td>${item.ride}</td>
-        <td class="${getStatusClass(item.status)}">${item.status}</td>
+        <td>${item.ticketId}</td>
+        <td>${item.username}</td>
+        <td>${item.slot}</td>
+        <td>${item.start} - ${item.end}</td>
+        <td>${item.time} - ${item.expectedTime}</td>
         <td>
           <button class="btn-view">Xem chi tiết</button>
           <button class="btn-edit">✏️</button>
@@ -52,11 +26,11 @@ document.addEventListener("DOMContentLoaded", () => {
         Swal.fire({
           title: "Chi tiết đơn đặt vé",
           html: `
-            <p><strong>Mã Đơn:</strong> ${item.id}</p>
-            <p><strong>Khách Hàng:</strong> ${item.name}</p>
-            <p><strong>Số Ghế:</strong> ${item.seat}</p>
-            <p><strong>Chuyến Xe:</strong> ${item.ride}</p>
-            <p><strong>Trạng Thái:</strong> ${item.status}</p>
+            <p><strong>Mã Đơn:</strong> ${item.ticketId}</p>
+            <p><strong>Khách Hàng:</strong> ${item.username}</p>
+            <p><strong>Số Ghế:</strong> ${item.slot}</p>
+            <p><strong>Chuyến Xe:</strong> ${item.start} - ${item.end}</p>
+            <p><strong>Thời gian:</strong> ${item.time} - ${item.expectedTime}</p>
           `,
           confirmButtonText: "Đóng",
         });
@@ -83,29 +57,13 @@ document.addEventListener("DOMContentLoaded", () => {
         Swal.fire({
           title: "Chỉnh sửa đơn",
           html: `
-            <input id="id" class="swal2-input" value="${
-              item.id
-            }" placeholder="Mã đơn">
-            <input id="name" class="swal2-input" value="${
-              item.name
-            }" placeholder="Tên khách hàng">
-            <input id="seat" type="number" class="swal2-input" value="${
-              item.seat
-            }" placeholder="Số ghế">
-            <input id="ride" class="swal2-input" value="${
-              item.ride
-            }" placeholder="Mã chuyến xe">
-            <select id="status" class="swal2-input">
-              <option value="Xác nhận" ${
-                item.status === "Xác nhận" ? "selected" : ""
-              }>Xác nhận</option>
-              <option value="Đang xử lý" ${
-                item.status === "Đang xử lý" ? "selected" : ""
-              }>Đang xử lý</option>
-              <option value="Hủy bỏ" ${
-                item.status === "Hủy bỏ" ? "selected" : ""
-              }>Hủy bỏ</option>
-            </select>
+            <input id="id" class="swal2-input" value="${item.ticketId}" placeholder="Mã đơn">
+            <input id="name" class="swal2-input" value="${item.username}" placeholder="Tên khách hàng">
+            <input id="slot" type="number" class="swal2-input" value="${item.slot}" placeholder="Số ghế">
+            <input id="time" class="swal2-input" value="${item.time}" placeholder="Thời gian khởi hành">
+            <input id="expectedTime" class="swal2-input" value="${item.expectedTime}" placeholder="Thời gian kết thúc">
+            <input id="start" class="swal2-input" value="${item.start}" placeholder="Điểm bắt đầu">
+            <input id="end" class="swal2-input" value="${item.end}" placeholder="Điểm kết thúc">
           `,
           confirmButtonText: "Lưu",
           showCancelButton: true,

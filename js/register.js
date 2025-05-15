@@ -1,18 +1,33 @@
 const username = document.querySelector("#fullname");
 const email = document.querySelector("#email");
 const password = document.querySelector("#password");
+const phone = document.querySelector("#phone");
 const confirmPassword = document.querySelector("#confirm_password");
-const accountLocals = JSON.parse(localStorage.getItem("account")) || [{username: "admin", email: "admin@example.com", password: "admin123", role: "admin"}];
+const accountLocals = JSON.parse(localStorage.getItem("account")) || [
+  {
+    username: "admin",
+    email: "admin@example.com",
+    password: "admin123",
+    phone: "0123456789",
+    role: "admin",
+  },
+];
 localStorage.setItem("account", JSON.stringify(accountLocals));
 const registerButton = document.querySelector(".register");
 
 registerButton.addEventListener("click", function (event) {
-  event.preventDefault(); 
+  event.preventDefault();
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
 
-  if (!username.value || !email.value || !password.value || password.value !== confirmPassword.value) {
+  if (
+    !username.value ||
+    !email.value ||
+    !phone.value ||
+    !password.value ||
+    password.value !== confirmPassword.value
+  ) {
     Swal.fire({
       icon: "error",
       title: "Oops...",
@@ -49,13 +64,13 @@ registerButton.addEventListener("click", function (event) {
       text: "Tên đăng nhập hoặc email đã được sử dụng.",
     });
     return;
-
   } else {
     if (accountLocals.length != 0) {
       if (
-        accountLocals.some((account) => account.username == username.value) &&
-        accountLocals.some((account) => account.email == email.value) &&
-        accountLocals.some((account) => account.password == password.value)
+        accountLocals.some((account) => account.username == username.value) ||
+        accountLocals.some((account) => account.email == email.value) ||
+        accountLocals.some((account) => account.password == password.value) ||
+        accountLocals.some((account) => account.password == phone.value)
       ) {
         Swal.fire({
           icon: "error",
@@ -67,24 +82,26 @@ registerButton.addEventListener("click", function (event) {
           username: username.value,
           email: email.value,
           password: password.value,
+          phone: phone.value,
           role: "user",
         };
         accountLocals.push(newAccount);
         localStorage.setItem("account", JSON.stringify(accountLocals));
         setTimeout(() => {
-            Swal.fire({
-              icon: "success",
-              title: "Đăng kí thành công",
-            }).then(() => {
-              window.location.href = "../pages/login.html";
-            });
-          }, 500);
+          Swal.fire({
+            icon: "success",
+            title: "Đăng kí thành công",
+          }).then(() => {
+            window.location.href = "../pages/login.html";
+          });
+        }, 500);
       }
     } else {
       const newAccount = {
         username: username.value,
         email: email.value,
         password: password.value,
+        phone: phone.value,
         role: "user",
       };
       accountLocals.push(newAccount);
@@ -99,6 +116,4 @@ registerButton.addEventListener("click", function (event) {
       }, 500);
     }
   }
-
 });
-

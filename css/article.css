@@ -156,7 +156,7 @@ nav .menu-bar {
 
 .banner {
     position: relative;
-    background-image: url('../assets/image/Station.png'); 
+    background-image: url('../assets/images/Station.png'); 
     background-size: cover;
     background-position: center;
     height: 300px; 
@@ -478,7 +478,7 @@ padding-left: 77px;
     }
 
     footer {
-      padding: 30px 20px;
+      padding: 30px 10px;
       height: 1500px;
       width: 124%;
     }
@@ -709,7 +709,7 @@ padding-left: 77px;
   
     /*  */
     footer {
-      padding: 48px 16px 0px 16px;
+      padding: 48px 5px 0px 5px;
     }
     footer .info-coach {
       flex-direction: row;
