@@ -231,6 +231,11 @@ thead tr th {
   background-color: #e3e3e3 !important;
 }
 
+tr .action i:hover {
+  cursor: pointer;
+  opacity: 0.6;
+}
+
 main .btn-group {
   display: flex;
   justify-content: space-between;
