@@ -141,5 +141,12 @@ body {
   object-fit: cover;
 }
 
-@media only screen and (max-width: 1024px) {
+@media only screen and (max-width: 789px) {
+  .body-right {
+    display: none;
+  }
+
+  .body-left {
+    width: 100%;
+  }
 }
