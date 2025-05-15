@@ -3,72 +3,68 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Đăng nhập</title>
     <link rel="stylesheet" href="../css/login.css" />
   </head>
   <body>
-    <div class="container"> 
-    <div class="container">
-      <div class="header">
-        <img class="phenikaa" src="../assets/icons/logo.png" alt="" />
-      </div>
-      <div class="main">
-        <div class="content">
-          <h4 class="heading">Đăng nhập</h4>
-          <form class="input" action="" autocomplete="off">
-            <label class="usage" for="">Email</label>
-            <input
-              class="enter"
-              id="email"
-              type="email"
-              placeholder="Nhập email của bạn"
-              autocomplete="off"
-            />
-            <label class="usage" for="">Password</label>
-            <input
-              class="enter"
-              id="password"
-              type="password"
-              placeholder="Nhập mật khẩu"
-            />
-            <div class="login-options">
-              <label class="remember">
-                <input
-                  style="margin-top: -0.25px"
-                  type="checkbox"
-                  id="rememberMe"
-                />
-                Nhớ thông tin đăng nhập
-              </label>
-              <a href="./forgetPassword.html" class="forgot-password"
-                >Quên mật khẩu</a
-              >
-            </div>
-            <div class="action">
-              <button class="login">Đăng nhập</button>
-              <button class="social">
-                <img
-                  src="../assets/icon/Google.png"
-                  alt=""
-                  width="15px"
-                  height="15px"
-                />
-                Đăng nhập với Google
-              </button>
-            </div>
-            <p id="loginMessage" style="color: red; margin-top: 10px"></p>
-          </form>
-          <p class="none">
-            Chưa có tài khoản?<a href="../pages/register.html">Đăng ký ngay</a>
-          </p>
-        </div>
-      </div>
-      <footer>© Phenikaa 2077</footer>
-      <section>
-        <img src="../assets/images/Rikkei.png" alt="" />
-      </section>
+    <div class="body-left">
+      <header>
+        <img class="logo" src="../assets/icons/logo.png" alt="" />
+      </header>
+
+      <main>
+        <h4 class="heading">Đăng nhập</h4>
+
+        <form class="form" autocomplete="off">
+          <label class="usage" for="email">Email</label> <br />
+          <input
+            class="enter"
+            id="email"
+            type="email"
+            placeholder="Nhập email của bạn"
+            autocomplete="off"
+          /><br />
+
+          <label class="usage" for="password">Password</label><br />
+          <input
+            class="enter"
+            id="password"
+            type="password"
+            placeholder="Nhập mật khẩu"
+          />
+
+          <div class="login-options">
+            <label class="remember">
+              <input
+                style="margin-top: -0.25px"
+                type="checkbox"
+                id="rememberMe"
+              />
+              Nhớ thông tin đăng nhập
+            </label>
+            <a href="./forgetPassword.html" class="forgot-password">
+              Quên mật khẩu
+            </a>
+          </div>
+
+          <button class="login">Đăng nhập</button>
+
+          <p id="loginMessage" style="color: red; margin-top: 10px"></p>
+        </form>
+
+        <p class="none">
+          Chưa có tài khoản? <a href="../pages/register.html"> Đăng ký ngay </a>
+        </p>
+      </main>
+
+      <footer>&#169; VivuToday 2025</footer>
     </div>
-    <script src="../js/login.js"></script>
+
+    <section class="body-right">
+      <img src="../assets/images/Rikkei.png" alt="img" />
+    </section>
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../js/login.js"></script>
   </body>
 </html>

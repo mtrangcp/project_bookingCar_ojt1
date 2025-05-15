@@ -164,7 +164,8 @@ btnAddTrademark.addEventListener("click", function () {
                 JSON.stringify(trademarkArray)
               );
               totalRecord = trademarkArray.length;
-              renderListTrademark(trademarkArray);
+              let reversedArr = [...trademarkArray].reverse();
+              renderListTrademark(reversedArr);
               document.querySelector("#btn-close").click();
 
               showSuccessToast("Thêm thành công!");
@@ -207,24 +208,25 @@ function renderListTrademark(array) {
                   (currPage - 1) * totalPerPage + index + 1
                 }</th>
                 <td>
-                    <img class="img-table" src="${item.image}" alt="nhaxe" />
+                  <img class="img-table" src="${item.image}" alt="nhaxe" />
                 </td>
                 <td class="name-coach">${item.name}</td>
                 <td class="description">${item.address}</td>
 
                 <td class="description">${item.description}</td>
                 <td class="action">
-                    <i
-                        class="fa-solid fa-pen-to-square"
-                        data-bs-toggle="modal"
-                        data-bs-target="#editTrademark"
-                        onclick="openModalUpdate(${index})"
-                    ></i>
-                    <i class="fa-solid fa-trash"
-                        data-bs-toggle="modal"
-                        data-bs-target="#delTrademark"
-                        onclick="openModalDel(${index})"></i>
-                    </td>
+                  <i  style="margin-right: 10px"
+                      class="fa-solid fa-pen-to-square"
+                      data-bs-toggle="modal"
+                      data-bs-target="#editTrademark"
+                      onclick="openModalUpdate(${index})"
+                  ></i>
+                  <i class="fa-solid fa-trash"
+                      data-bs-toggle="modal"
+                      data-bs-target="#delTrademark"
+                      onclick="openModalDel(${index})">
+                  </i>
+                </td>
             </tr>
         `;
     })

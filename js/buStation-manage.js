@@ -163,7 +163,8 @@ btnAddBusStation.addEventListener("click", function () {
                 JSON.stringify(busStationArray)
               );
               totalRecord = busStationArray.length;
-              renderListBusstation(busStationArray);
+              let reversedArr = [...busStationArray].reverse();
+              renderListBusstation(reversedArr);
               document.querySelector("#btn-close").click();
 
               showSuccessToast("Thêm thành công!");
