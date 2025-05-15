@@ -116,14 +116,12 @@ aside .menu .item span {
 
 /* Nội dung chính */
 .main-content {
-    flex-grow: 1;
-    margin-left: 470px;
-    background: #f8f9fa;
-    width: 60%;
+  flex-grow: 1;
+  background: #f8f9fa;
+  width: 60%;
   flex: 1;
   padding: 20px;
   background: #f8f9fa;
-
 }
 
 /* Biểu đồ */
@@ -166,13 +164,13 @@ tr:hover {
   background: #f1f1f1;
 }
 
-.btn-edit{
-    border: none;
-    border-radius: 5px;
-    background-color: greenyellow;
+.btn-edit {
+  border: none;
+  border-radius: 5px;
+  background-color: greenyellow;
 }
-.btn-delete{
-    border: none;   
-    border-radius: 5px;
-    background-color: red;
+.btn-delete {
+  border: none;
+  border-radius: 5px;
+  background-color: red;
 }

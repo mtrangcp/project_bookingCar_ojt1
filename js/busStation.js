@@ -46,7 +46,7 @@ function renderListData(array) {
         "currentBusStation",
         JSON.stringify(currentBusStation)
       );
-      window.location.href = "../pages/interface.html";
+      window.location.href = "../pages/article.html";
     });
   });
 

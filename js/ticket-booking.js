@@ -4,21 +4,21 @@ document.addEventListener("DOMContentLoaded", () => {
   let bookings = JSON.parse(localStorage.getItem("bookings")) || [
     {
       id: "DK-101",
-      name: "Nguyễn Văn A",
+      name: "Nguyễn Văn AA",
       seat: 12,
       ride: "BX-001",
       status: "Xác nhận",
     },
     {
       id: "DK-102",
-      name: "Trần Thị B",
+      name: "Trần Thị BB",
       seat: 8,
       ride: "BX-003",
       status: "Đang xử lý",
     },
     {
       id: "DK-103",
-      name: "Lê Văn C",
+      name: "Lê Văn BD",
       seat: 5,
       ride: "BX-007",
       status: "Hủy bỏ",
@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <p><strong>Chuyến Xe:</strong> ${item.ride}</p>
             <p><strong>Trạng Thái:</strong> ${item.status}</p>
           `,
-          confirmButtonText: "Đóng"
+          confirmButtonText: "Đóng",
         });
       });
 
@@ -83,14 +83,28 @@ document.addEventListener("DOMContentLoaded", () => {
         Swal.fire({
           title: "Chỉnh sửa đơn",
           html: `
-            <input id="id" class="swal2-input" value="${item.id}" placeholder="Mã đơn">
-            <input id="name" class="swal2-input" value="${item.name}" placeholder="Tên khách hàng">
-            <input id="seat" type="number" class="swal2-input" value="${item.seat}" placeholder="Số ghế">
-            <input id="ride" class="swal2-input" value="${item.ride}" placeholder="Mã chuyến xe">
+            <input id="id" class="swal2-input" value="${
+              item.id
+            }" placeholder="Mã đơn">
+            <input id="name" class="swal2-input" value="${
+              item.name
+            }" placeholder="Tên khách hàng">
+            <input id="seat" type="number" class="swal2-input" value="${
+              item.seat
+            }" placeholder="Số ghế">
+            <input id="ride" class="swal2-input" value="${
+              item.ride
+            }" placeholder="Mã chuyến xe">
             <select id="status" class="swal2-input">
-              <option value="Xác nhận" ${item.status === "Xác nhận" ? "selected" : ""}>Xác nhận</option>
-              <option value="Đang xử lý" ${item.status === "Đang xử lý" ? "selected" : ""}>Đang xử lý</option>
-              <option value="Hủy bỏ" ${item.status === "Hủy bỏ" ? "selected" : ""}>Hủy bỏ</option>
+              <option value="Xác nhận" ${
+                item.status === "Xác nhận" ? "selected" : ""
+              }>Xác nhận</option>
+              <option value="Đang xử lý" ${
+                item.status === "Đang xử lý" ? "selected" : ""
+              }>Đang xử lý</option>
+              <option value="Hủy bỏ" ${
+                item.status === "Hủy bỏ" ? "selected" : ""
+              }>Hủy bỏ</option>
             </select>
           `,
           confirmButtonText: "Lưu",
@@ -119,10 +133,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function getStatusClass(status) {
     switch (status) {
-      case "Xác nhận": return "confirmed";
-      case "Đang xử lý": return "pending";
-      case "Hủy bỏ": return "canceled";
-      default: return "";
+      case "Xác nhận":
+        return "confirmed";
+      case "Đang xử lý":
+        return "pending";
+      case "Hủy bỏ":
+        return "canceled";
+      default:
+        return "";
     }
   }
 
@@ -131,12 +149,14 @@ document.addEventListener("DOMContentLoaded", () => {
   btnAdd.textContent = "➕ Thêm Đơn";
   btnAdd.style.margin = "10px";
   btnAdd.classList.add("btn-add");
-  document.querySelector(".main-content").insertBefore(btnAdd, document.querySelector("table"));
+  document
+    .querySelector(".main-content")
+    .insertBefore(btnAdd, document.querySelector("table"));
 
   btnAdd.addEventListener("click", () => {
     Swal.fire({
-        title: "Thêm đơn đặt vé",
-        html: `
+      title: "Thêm đơn đặt vé",
+      html: `
             <input id="id" class="swal2-input" placeholder="Mã đơn">
             <input id="name" class="swal2-input" placeholder="Tên khách hàng">
             <input id="seat" type="number" class="swal2-input" placeholder="Số ghế">
@@ -147,44 +167,45 @@ document.addEventListener("DOMContentLoaded", () => {
                 <option value="Hủy bỏ">Hủy bỏ</option>
             </select>
         `,
-        confirmButtonText: "Thêm",
-        showCancelButton: true,
-        preConfirm: () => {
-            const id = document.getElementById("id").value.trim();
-            const name = document.getElementById("name").value.trim();
-            const seat = parseInt(document.getElementById("seat").value);
-            const ride = document.getElementById("ride").value.trim();
-            const status = document.getElementById("status").value;
+      confirmButtonText: "Thêm",
+      showCancelButton: true,
+      preConfirm: () => {
+        const id = document.getElementById("id").value.trim();
+        const name = document.getElementById("name").value.trim();
+        const seat = parseInt(document.getElementById("seat").value);
+        const ride = document.getElementById("ride").value.trim();
+        const status = document.getElementById("status").value;
 
-            // Kiểm tra không để trống
-            if (!id || !name || !seat || !ride) {
-                Swal.showValidationMessage("Vui lòng điền đầy đủ thông tin!");
-                return false;
-            }
-
-            // Kiểm tra Mã đơn chỉ chứa chữ cái và số
-            if (!/^[A-Za-z0-9_-]+$/.test(id)) {
-                Swal.showValidationMessage("Mã đơn chỉ được chứa chữ cái, số, dấu gạch ngang!");
-                return false;
-            }
-
-            // Kiểm tra Số ghế phải là số nguyên dương
-            if (isNaN(seat) || seat <= 0) {
-                Swal.showValidationMessage("Số ghế phải là một số nguyên dương!");
-                return false;
-            }
-
-            return { id, name, seat, ride, status };
+        // Kiểm tra không để trống
+        if (!id || !name || !seat || !ride) {
+          Swal.showValidationMessage("Vui lòng điền đầy đủ thông tin!");
+          return false;
         }
+
+        // Kiểm tra Mã đơn chỉ chứa chữ cái và số
+        if (!/^[A-Za-z0-9_-]+$/.test(id)) {
+          Swal.showValidationMessage(
+            "Mã đơn chỉ được chứa chữ cái, số, dấu gạch ngang!"
+          );
+          return false;
+        }
+
+        // Kiểm tra Số ghế phải là số nguyên dương
+        if (isNaN(seat) || seat <= 0) {
+          Swal.showValidationMessage("Số ghế phải là một số nguyên dương!");
+          return false;
+        }
+
+        return { id, name, seat, ride, status };
+      },
     }).then((result) => {
-        if (result.isConfirmed) {
-            bookings.push(result.value);
-            render();
-            Swal.fire("Thêm thành công!", "Đơn đặt vé đã được tạo!", "success");
-        }
+      if (result.isConfirmed) {
+        bookings.push(result.value);
+        render();
+        Swal.fire("Thêm thành công!", "Đơn đặt vé đã được tạo!", "success");
+      }
     });
-});
+  });
 
-render();
-
+  render();
 });
