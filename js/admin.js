@@ -76,7 +76,7 @@ const accountLocals = JSON.parse(localStorage.getItem("ticket")) || [];
 const table = document.querySelector(".table tbody");
 function render() {
   table.textContent = "";
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < ((accountLocals.length < 3) ? accountLocals.length : 3); i++) {
     const row = document.createElement("tr");
     row.innerHTML = `
     <td>#KH00${i + 1}</td>
