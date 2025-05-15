@@ -16,46 +16,6 @@
   
   document.addEventListener('DOMContentLoaded', updateDashboard);
   
-  // Bảng Hành khách: Hiển thị chi tiết hành khách
-  document.querySelectorAll('.table tbody a').forEach(link => {
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-      const customerName = link.closest('tr').querySelector('td:nth-child(2)').textContent;
-      const route = link.closest('tr').querySelector('td:nth-child(3)').textContent;
-      const status = link.closest('tr').querySelector('td:nth-child(4)').textContent;
-      Swal.fire({
-        title: 'Chi tiết hành khách',
-        html: `<strong>Tên:</strong> ${customerName}<br>
-               <strong>Tuyến:</strong> ${route}<br>
-               <strong>Trạng thái:</strong> ${status}`,
-        icon: 'info',
-        confirmButtonText: 'Đóng'
-      });
-    });
-  });
-  
-  // Hủy vé: Xác nhận hành động
-  function confirmCancel(ticketID) {
-    Swal.fire({
-      title: 'Bạn có chắc chắn?',
-      text: `Bạn sắp hủy vé: ${ticketID}. Hành động này không thể hoàn tác!`,
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
-      confirmButtonText: 'Vâng, hủy!',
-      cancelButtonText: 'Không, giữ nguyên!'
-    }).then((result) => {
-      if (result.isConfirmed) {
-        Swal.fire(
-          'Đã hủy!',
-          `Vé ${ticketID} đã được hủy thành công.`,
-          'success'
-        );
-      }
-    });
-  }
-  
   // Gán sự kiện hủy vé (ví dụ trên trạng thái "Đã hủy")
   document.querySelectorAll('.status.cancelled').forEach(status => {
     const ticketID = status.closest('tr').querySelector('td:nth-child(1)').textContent;
@@ -102,3 +62,31 @@ document.addEventListener('click', (event) => {
         dropdown.classList.remove('active'); // Đóng dropdown nếu bấm ra ngoài
     }
 });
+const accountLocals = JSON.parse(localStorage.getItem("ticket")) || [];
+const table = document.querySelector(".table tbody");
+function render(){
+  table.textContent = "";
+  accountLocals.forEach((item, index) => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+    <td>#KH00${index + 1}</td>
+    <td>${item.username}</td>
+    <td>${item.start} - ${item.end}</td>
+    <td><span class="status paid">Đã thanh toán</span></td>
+    <td><a href="#" id="detail">Xem</a></td>
+    `
+    row.querySelector('#detail').addEventListener("click", function(){
+      Swal.fire({
+        title: 'Chi tiết hành khách',
+        html: `<strong>Tên:</strong> ${item.username}<br>
+        <strong>Tuyến:</strong> ${item.start} - ${item.end}<br>
+        <strong>Trạng thái:</strong> ${row.querySelector(".status").textContent}`,
+        icon: 'info',
+        confirmButtonText: 'Đóng'
+      })
+  });
+
+    table.appendChild(row);
+  })
+}
+render();
