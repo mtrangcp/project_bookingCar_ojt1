@@ -6,9 +6,13 @@ const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
 const ticketLocal = JSON.parse(localStorage.getItem("ticket")) || [];
 
+const bookingRecently = JSON.parse(localStorage.getItem("bookingRecently")) || [];
+
 function render() {
   list.textContent = "";
   bookingArray.forEach((item, index) => {
+    let currentTime = new Date();
+    currentTime = currentTime.toLocaleString("en-US");
     const start = new Date(`2025-04-16T${bookingArray[index].time}:00`);
     const end = new Date(`2025-04-16T${bookingArray[index].expectedTime}:00`);
     if (end < start) {
@@ -148,7 +152,15 @@ function render() {
               )}`,
               username: `${currentUser.username}`,
               phone: `${currentUser.phone}`,
+              
             });
+            bookingRecently.unshift({
+              start: `${sessionStorage.getItem("start")}`,
+              end: `${sessionStorage.getItem("end")}`,
+              ticketId: `DK-${Math.floor(Math.random() * 100)}`,
+              bookingTime: `${currentTime}`,
+            });
+            localStorage.setItem("bookingRecently", JSON.stringify(bookingRecently));
             localStorage.setItem("ticket", JSON.stringify(ticketLocal));
             filterHeader();
             render();
@@ -220,10 +232,6 @@ document.querySelector("#departure").textContent = `${sessionStorage.getItem(
 document.querySelector("#destination").textContent = `${sessionStorage.getItem(
   "end"
 )}`;
-window.addEventListener("beforeunload", function () {
-  sessionStorage.removeItem("start");
-  sessionStorage.removeItem("end");
-});
 function filterHeader() {
   bookingArray = bookingArray.filter(
     (item) =>
