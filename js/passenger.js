@@ -10,10 +10,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let passengersLocal = JSON.parse(localStorage.getItem("ticket")) || {};
   let passengers = Object.values(passengersLocal);
 
-  function saveToLocalStorage() {
-    localStorage.setItem("passengers", JSON.stringify(passengers));
-  }
-
   function renderTable() {
     tbody.innerHTML = "";
     const start = (currentPage - 1) * rowsPerPage;
@@ -41,9 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
             passenger.status === "Đã thanh toán" ? "paid" : "unpaid"
           }">Chưa thành toán</span></td>
           <td>
-            <button class="action-btn edit" data-id="${
-              index
-            }">✏️</button>
+            <button class="action-btn edit" data-id="${index}">✏️</button>
             <button class="action-btn block" data-id="${index}">
               ${isBlocked ? "🔓" : "🔒"}
             </button>
@@ -63,8 +57,6 @@ document.addEventListener("DOMContentLoaded", () => {
       button.addEventListener("click", (event) => {
         const id = parseInt(event.target.getAttribute("data-id"));
         passengers[id].blocked = !passengers[id].blocked;
-
-        saveToLocalStorage();
         renderTable();
         Swal.fire(
           "Thành công!",
@@ -138,53 +130,51 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  addButton.addEventListener("click", () => {
-    Swal.fire({
-      title: "Thêm khách hàng mới",
-      html: `
-        <input id="customer-name" class="swal2-input" placeholder="Tên khách hàng">
-        <input id="customer-phone" class="swal2-input" placeholder="Số điện thoại">
-        <input id="ticket-code" class="swal2-input" placeholder="Mã vé">
-        <input id="route" class="swal2-input" placeholder="Tuyến">
-        <input id="travel-date" type="date" class="swal2-input">
-        <select id="status" class="swal2-input">
-          <option value="Đã thanh toán">Đã thanh toán</option>
-          <option value="Chưa thanh toán">Chưa thanh toán</option>
-        </select>
-      `,
-      confirmButtonText: "Thêm",
-      showCancelButton: true,
-      preConfirm: () => {
-        const name = document.getElementById("customer-name").value.trim();
-        const phone = document.getElementById("customer-phone").value.trim();
-        const ticket = document.getElementById("ticket-code").value.trim();
-        const route = document.getElementById("route").value.trim();
-        const date = document.getElementById("travel-date").value;
-        const status = document.getElementById("status").value;
+  // addButton.addEventListener("click", () => {
+  //   Swal.fire({
+  //     title: "Thêm khách hàng mới",
+  //     html: `
+  //       <input id="customer-name" class="swal2-input" placeholder="Tên khách hàng">
+  //       <input id="customer-phone" class="swal2-input" placeholder="Số điện thoại">
+  //       <input id="ticket-code" class="swal2-input" placeholder="Mã vé">
+  //       <input id="route" class="swal2-input" placeholder="Tuyến">
+  //       <input id="travel-date" type="date" class="swal2-input">
+  //       <select id="status" class="swal2-input">
+  //         <option value="Đã thanh toán">Đã thanh toán</option>
+  //         <option value="Chưa thanh toán">Chưa thanh toán</option>
+  //       </select>
+  //     `,
+  //     confirmButtonText: "Thêm",
+  //     showCancelButton: true,
+  //     preConfirm: () => {
+  //       const name = document.getElementById("customer-name").value.trim();
+  //       const phone = document.getElementById("customer-phone").value.trim();
+  //       const ticket = document.getElementById("ticket-code").value.trim();
+  //       const route = document.getElementById("route").value.trim();
+  //       const date = document.getElementById("travel-date").value;
+  //       const status = document.getElementById("status").value;
 
-        if (!name || !phone || !ticket || !route || !date) {
-          Swal.showValidationMessage("Vui lòng điền đầy đủ thông tin!");
-        }
+  //       if (!name || !phone || !ticket || !route || !date) {
+  //         Swal.showValidationMessage("Vui lòng điền đầy đủ thông tin!");
+  //       }
 
-        return { name, phone, ticket, route, date, status };
-      },
-    }).then((result) => {
-      if (result.isConfirmed) {
-        passengers.unshift({ ...result.value, blocked: false }); // ✅ thêm thuộc tính blocked
-        passengers.forEach((item, index) => {
-          item.id = index + 1;
-        });
-
-        saveToLocalStorage();
-        renderTable();
-        Swal.fire(
-          "Thành công!",
-          "Khách hàng mới đã được thêm vào đầu danh sách và STT đã được cập nhật.",
-          "success"
-        );
-      }
-    });
-  });
+  //       return { name, phone, ticket, route, date, status };
+  //     },
+  //   }).then((result) => {
+  //     if (result.isConfirmed) {
+  //       passengers.unshift({ ...result.value, blocked: false }); // ✅ thêm thuộc tính blocked
+  //       passengers.forEach((item, index) => {
+  //         item.id = index + 1;
+  //       });
+  //       renderTable();
+  //       Swal.fire(
+  //         "Thành công!",
+  //         "Khách hàng mới đã được thêm vào đầu danh sách và STT đã được cập nhật.",
+  //         "success"
+  //       );
+  //     }
+  //   });
+  // });
 
   function attachEditEvents() {
     document.querySelectorAll(".action-btn.edit").forEach((button) => {
@@ -195,22 +185,22 @@ document.addEventListener("DOMContentLoaded", () => {
             title: "Chỉnh sửa thông tin khách hàng",
             html: `
             <input id="edit-name" class="swal2-input" value="${
-              passenger.username
+              passengers[id].username
             }">
             <input id="edit-phone" class="swal2-input" value="${
-              passenger.phone
+              passengers[id].phone
             }">
               <input id="edit-ticket" class="swal2-input" value="${
-                passenger.ticketId
+                passengers[id].ticketId
               }">
                 <select id="edit-status" class="swal2-input" defaultValue="${
-                  passenger.status
+                  passengers[id].status
                 }">
                 <option value="Đã thanh toán" ${
-                  passenger.status === "Đã thanh toán" ? "selected" : ""
+                  passengers[id].status === "Đã thanh toán" ? "selected" : ""
                 }>Đã thanh toán</option>
                   <option value="Chưa thanh toán" ${
-                    passenger.status === "Chưa thanh toán" ? "selected" : ""
+                    passengers[id].status === "Chưa thanh toán" ? "selected" : ""
                   }>Chưa thanh toán</option>
                     </select>
                     `,
@@ -224,22 +214,22 @@ document.addEventListener("DOMContentLoaded", () => {
                 .value.trim();
               const status = document.getElementById("edit-status").value;
 
-              if (!name || !phone || !ticket || !route || !date) {
+              if (!name || !phone || !ticket ) {
                 Swal.showValidationMessage("Vui lòng điền đầy đủ thông tin!");
               }
 
-              return { name, phone, ticket, route, date, status };
+              return { name, phone, ticket, status };
             },
           }).then((result) => {
             if (result.isConfirmed) {
-              Object.assign(passenger, result.value);
-              saveToLocalStorage();
+              Object.assign(passengers[id], result.value);
+              localStorage.setItem("ticket", JSON.stringify(passengers));
               renderTable();
               Swal.fire(
                 "Thành công!",
                 "Thông tin khách hàng đã được cập nhật.",
                 "success"
-              );
+              );  
             }
           });
         });
@@ -249,3 +239,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderTable();
 });
+
