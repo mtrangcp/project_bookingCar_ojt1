@@ -15,7 +15,11 @@ function confirmCancel(ticketID) {
   });
 }
 const mockTickets = JSON.parse(localStorage.getItem("ticket")) || [];
-console.log(mockTickets);
+
+const currentUser = JSON.parse(localStorage.getItem("currentUser")) || [];
+
+const historyActivity = JSON.parse(localStorage.getItem("historyActivity")) || [];
+
 document.addEventListener("DOMContentLoaded", () => {
   const checkButton = document.querySelector(".ticket-form button");
 
@@ -35,16 +39,24 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       return;
     }
-
     const ticket = mockTickets.find(
       (t) => t.ticketId === ticketCode && t.phone === phoneNumber
     );
 
-    const ticketIndex = mockTickets.findIndex(
-      (t) => t.ticketId === ticketCode && t.phone === phoneNumber
-    );
-
     if (ticket) {
+      const ticketIndex = mockTickets.findIndex(
+        (t) => t.ticketId === ticketCode && t.phone === phoneNumber
+      );
+
+      const busLocals = JSON.parse(localStorage.getItem("car")) || [];
+      let busIndex = 0;
+      if (ticketIndex) {
+        busIndex = busLocals.findIndex(
+          (t) =>
+            t.start == mockTickets[ticketIndex].start &&
+            t.end == mockTickets[ticketIndex].end
+        );
+      }
       const nowDate = new Date().toISOString().split("T")[0];
       const timeStart = new Date(
         `${nowDate}T${mockTickets[ticketIndex].time}:00`
@@ -92,9 +104,21 @@ document.addEventListener("DOMContentLoaded", () => {
             cancelButtonText: "Không",
           }).then((confirmResult) => {
             if (confirmResult.isConfirmed) {
-              mockTickets.splice(ticketIndex, 1);
-              localStorage.setItem("ticket", JSON.stringify(mockTickets));
-              Swal.fire("Hủy vé thành công", "", "success");
+              if (currentUser.phone == mockTickets[ticketIndex].phone) {
+                mockTickets.splice(ticketIndex, 1);
+                localStorage.setItem("ticket", JSON.stringify(mockTickets));
+                busLocals[busIndex].slot += 1;
+                localStorage.setItem("car", JSON.stringify(busLocals));
+                historyActivity.unshift({
+                  action: "hủy vé",
+                  username: mockTickets[ticketIndex].username,
+                  time: new Date().toLocaleString("en-US"),
+                });
+                localStorage.setItem("historyActivity", JSON.stringify(historyActivity));
+                Swal.fire("Hủy vé thành công", "", "success");
+              } else {
+                Swal.fire("Bạn không phải quyền hủy vé này!!!", "", "warning");
+              }
             } else {
               Swal.fire("Vé chưa được hủy", "", "success");
             }

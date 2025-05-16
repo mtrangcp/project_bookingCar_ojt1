@@ -6,7 +6,11 @@ const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
 const ticketLocal = JSON.parse(localStorage.getItem("ticket")) || [];
 
-const bookingRecently = JSON.parse(localStorage.getItem("bookingRecently")) || [];
+const bookingRecently =
+  JSON.parse(localStorage.getItem("bookingRecently")) || [];
+
+const historyActivity =
+  JSON.parse(localStorage.getItem("historyActivity")) || [];
 
 function render() {
   list.textContent = "";
@@ -152,7 +156,6 @@ function render() {
               )}`,
               username: `${currentUser.username}`,
               phone: `${currentUser.phone}`,
-              
             });
             bookingRecently.unshift({
               start: `${sessionStorage.getItem("start")}`,
@@ -160,7 +163,19 @@ function render() {
               ticketId: `DK-${Math.floor(Math.random() * 100)}`,
               bookingTime: `${currentTime}`,
             });
-            localStorage.setItem("bookingRecently", JSON.stringify(bookingRecently));
+            historyActivity.unshift({
+              action: "đặt vé",
+              username: currentUser.username,
+              time: new Date().toLocaleString("en-US"),
+            });
+            localStorage.setItem(
+              "historyActivity",
+              JSON.stringify(historyActivity)
+            );
+            localStorage.setItem(
+              "bookingRecently",
+              JSON.stringify(bookingRecently)
+            );
             localStorage.setItem("ticket", JSON.stringify(ticketLocal));
             filterHeader();
             render();
@@ -242,4 +257,3 @@ function filterHeader() {
 filterHeader();
 
 render();
-
