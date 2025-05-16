@@ -1,3 +1,11 @@
+// check login
+// let statusLogin = localStorage.getItem("proRememberMe");
+// let sessionLogin = sessionStorage.getItem("currentLoginSS");
+
+// if (!statusLogin && !sessionLogin) {
+//   window.location.href = "../pages/login.html";
+// }
+
 // Dashboard: Cập nhật số liệu thống kê
 const stats = {
   totalPassengers: 2547,
@@ -76,7 +84,11 @@ const accountLocals = JSON.parse(localStorage.getItem("ticket")) || [];
 const table = document.querySelector(".table tbody");
 function render() {
   table.textContent = "";
-  for (let i = 0; i < ((accountLocals.length < 3) ? accountLocals.length : 3); i++) {
+  for (
+    let i = 0;
+    i < (accountLocals.length < 3 ? accountLocals.length : 3);
+    i++
+  ) {
     const row = document.createElement("tr");
     row.innerHTML = `
     <td>#KH00${i + 1}</td>
@@ -89,7 +101,9 @@ function render() {
       Swal.fire({
         title: "Chi tiết hành khách",
         html: `<strong>Tên:</strong> ${accountLocals[i].username}<br>
-        <strong>Tuyến:</strong> ${accountLocals[i].start} - ${accountLocals[i].end}<br>
+        <strong>Tuyến:</strong> ${accountLocals[i].start} - ${
+          accountLocals[i].end
+        }<br>
         <strong>Trạng thái:</strong> ${
           row.querySelector(".status").textContent
         }`,

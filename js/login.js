@@ -9,7 +9,14 @@ const userAccount = JSON.parse(localStorage.getItem("account")) || [
   },
 ];
 
-
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+if (currentUser) {
+  if (currentUser.role === "admin") {
+    window.location.replace("../pages/admin.html");
+  } else {
+    window.location.replace("../pages/interface.html");
+  }
+}
 
 localStorage.setItem("account", JSON.stringify(userAccount));
 window.addEventListener("load", function () {
@@ -23,24 +30,23 @@ window.addEventListener("load", function () {
 });
 
 function handleCredentialResponse(response) {
-    const token = response.credential;
-    console.log("Token đăng nhập:", token);
-    fetch('/verify-token', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token })
-    })
-    .then(res => res.json())
-    .then(data => {
-        if (data.success) {
-            alert("Đăng nhập thành công!");
-            window.location.href = "/dashboard"; 
-        } else {
-            alert("Đăng nhập thất bại!");
-        }
+  const token = response.credential;
+  console.log("Token đăng nhập:", token);
+  fetch("/verify-token", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ token }),
+  })
+    .then((res) => res.json())
+    .then((data) => {
+      if (data.success) {
+        alert("Đăng nhập thành công!");
+        window.location.href = "/dashboard";
+      } else {
+        alert("Đăng nhập thất bại!");
+      }
     });
 }
-
 
 document.querySelector(".login").addEventListener("click", function (e) {
   e.preventDefault();
@@ -84,10 +90,10 @@ document.querySelector(".login").addEventListener("click", function (e) {
         localStorage.removeItem("rememberedPassword");
       }
       const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-      if(currentUser.role === "admin"){
+      if (currentUser.role === "admin") {
         window.location.replace("../pages/admin.html");
-      }else{
-          window.location.replace("../pages/interface.html");
+      } else {
+        window.location.replace("../pages/interface.html");
       }
     });
   } else {
@@ -98,6 +104,3 @@ document.querySelector(".login").addEventListener("click", function (e) {
     });
   }
 });
-
-
-
