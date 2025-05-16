@@ -9,6 +9,9 @@ const ticketLocal = JSON.parse(localStorage.getItem("ticket")) || [];
 const bookingRecently =
   JSON.parse(localStorage.getItem("bookingRecently")) || [];
 
+const historyActivity =
+  JSON.parse(localStorage.getItem("historyActivity")) || [];
+
 function render() {
   list.textContent = "";
   bookingArray.forEach((item, index) => {
@@ -160,6 +163,15 @@ function render() {
               ticketId: `DK-${Math.floor(Math.random() * 100)}`,
               bookingTime: `${currentTime}`,
             });
+            historyActivity.unshift({
+              action: "đặt vé",
+              username: currentUser.username,
+              time: new Date().toLocaleString("en-US"),
+            });
+            localStorage.setItem(
+              "historyActivity",
+              JSON.stringify(historyActivity)
+            );
             localStorage.setItem(
               "bookingRecently",
               JSON.stringify(bookingRecently)
