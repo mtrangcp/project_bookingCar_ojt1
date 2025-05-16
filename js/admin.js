@@ -1,10 +1,10 @@
 // check login
-let statusLogin = localStorage.getItem("proRememberMe");
-let sessionLogin = sessionStorage.getItem("currentLoginSS");
+// let statusLogin = localStorage.getItem("proRememberMe");
+// let sessionLogin = sessionStorage.getItem("currentLoginSS");
 
-if (!statusLogin && !sessionLogin) {
-  window.location.href = "../pages/login.html";
-}
+// if (!statusLogin && !sessionLogin) {
+//   window.location.href = "../pages/login.html";
+// }
 
 // Dashboard: Cập nhật số liệu thống kê
 const stats = {
