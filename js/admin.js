@@ -108,9 +108,7 @@ const bookingRecently =
 
 const bookingHistory = document.querySelector(".bookingRecently");
 
-console.log(bookingRecently);
-
-for (let index = 0; index < 3; index++) {
+for (let index = 0; index < ((bookingRecently.length < 3) ? bookingRecently.length : 3); index++) {
   const li = document.createElement("li");
   li.innerHTML = `${bookingRecently[index].bookingTime} - ${bookingRecently[index].start}-${bookingRecently[index].end} (${bookingRecently[index].ticketId})`;
   bookingHistory.appendChild(li);

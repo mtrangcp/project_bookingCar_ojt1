@@ -16,6 +16,10 @@ body {
   min-height: 100vh;
 }
 
+.disabled{
+  background-color: lightgray;
+}
+
 aside {
   width: 19.44%;
   padding: 20px;

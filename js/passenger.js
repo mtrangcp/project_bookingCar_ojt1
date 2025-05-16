@@ -7,7 +7,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const rowsPerPage = 5;
   let currentPage = 1;
 
-  let passengersLocal = JSON.parse(localStorage.getItem("ticket")) || {};
+  let passengersLocal = JSON.parse(localStorage.getItem("account")) || {};
+  passengersLocal.splice(0, 1);
   let passengers = Object.values(passengersLocal);
 
   function renderTable() {
@@ -32,12 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
               </div>
             </div>
           </td>
-          <td>${passenger.ticketId}</td>
-          <td><span class="badge ${
-            passenger.status === "Đã thanh toán" ? "paid" : "unpaid"
-          }">Chưa thành toán</span></td>
           <td>
-            <button class="action-btn edit" data-id="${index}">✏️</button>
             <button class="action-btn block" data-id="${index}">
               ${isBlocked ? "🔓" : "🔒"}
             </button>
@@ -200,7 +196,9 @@ document.addEventListener("DOMContentLoaded", () => {
                   passengers[id].status === "Đã thanh toán" ? "selected" : ""
                 }>Đã thanh toán</option>
                   <option value="Chưa thanh toán" ${
-                    passengers[id].status === "Chưa thanh toán" ? "selected" : ""
+                    passengers[id].status === "Chưa thanh toán"
+                      ? "selected"
+                      : ""
                   }>Chưa thanh toán</option>
                     </select>
                     `,
@@ -214,7 +212,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 .value.trim();
               const status = document.getElementById("edit-status").value;
 
-              if (!name || !phone || !ticket ) {
+              if (!name || !phone || !ticket) {
                 Swal.showValidationMessage("Vui lòng điền đầy đủ thông tin!");
               }
 
@@ -229,7 +227,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Thành công!",
                 "Thông tin khách hàng đã được cập nhật.",
                 "success"
-              );  
+              );
             }
           });
         });
@@ -239,4 +237,3 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderTable();
 });
-
