@@ -84,7 +84,7 @@ function render() {
                 </div>
                 <div>
                   <span class="carChoosing"
-                    ><img src="../assets/icons/variant=3.png" /> Chọn xe</span
+                    ><img src="../assets/icons/variant=3.png" /> Đặt vé</span
                   >
                 </div>
               </div>
