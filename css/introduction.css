@@ -208,13 +208,16 @@ nav .menu-bar {
   font-size: 36px;
   line-height: 48px;
   margin-bottom: 20px;
+  margin-top: 63px;
 }
 
 .content2 {
-  width: 1100px;
+  color: #333;
   font-size: 20px;
-  line-height: 32px;
   font-weight: 400;
+  line-height: 32px;
+
+  margin-bottom: 24px;
 }
 
 .info-section {
@@ -244,6 +247,16 @@ nav .menu-bar {
 .blue {
   background: linear-gradient(to bottom, #00a6f6, #0094dc);
   color: white;
+}
+
+.light-blue {
+  background-color: #00b3db;
+  color: white;
+}
+
+.info-box .numbers p {
+  display: flex;
+  align-items: center;
 }
 
 .blue .highlight {
@@ -340,40 +353,34 @@ nav .menu-bar {
   vertical-align: middle;
 }
 
-.content3-5 {
-  font-size: 20px;
-  line-height: 32px;
-  display: flex;
-  width: 1100;
-  height: 96;
-  top: 2061px;
-  left: 170px;
-  font-weight: 400;
-  line-height: 32px;
-  letter-spacing: 0%;
-}
-
+.content3-5,
 .content3-5-1 {
-  width: 1100;
-  height: 64;
-  top: 2173px;
-  left: 170px;
-  font-weight: 400;
   font-size: 20px;
+
+  font-weight: 400;
   line-height: 32px;
-  letter-spacing: 0%;
 }
 
 .contact-form label {
+  color: #222;
   font-size: 16px;
+  font-weight: 700;
   line-height: 24px;
-  font-weight: bold;
+  margin-bottom: 8px;
 }
 
 .contact-form input {
-  border: 1px solid #dddddd;
-  width: 1100px;
+  border: 1px solid #ddd;
+  box-shadow: 0px 1px 2px 1px rgba(0, 0, 0, 0.1) inset;
   height: 48px;
+  width: 100%;
+  padding: 0 10px;
+  margin-bottom: 24px;
+}
+
+.contact-form input:focus {
+  border: 3px solid #ddd;
+  outline: none;
 }
 
 .submit-button {
@@ -393,11 +400,11 @@ nav .menu-bar {
   padding-bottom: 100px;
 }
 
-.center-button button {
+.center-button button:hover {
+  opacity: 0.7;
   cursor: pointer;
 }
 
-/*  */
 /* footer */
 footer {
   background: #fff7f5;
