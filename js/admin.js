@@ -120,12 +120,29 @@ render();
 const bookingRecently =
   JSON.parse(localStorage.getItem("bookingRecently")) || [];
 
+const historyActivity =
+  JSON.parse(localStorage.getItem("historyActivity")) || [];
+
 const bookingHistory = document.querySelector(".bookingRecently");
 
-console.log(bookingRecently);
+const action = document.querySelector(".historyActivity");
 
-for (let index = 0; index < 3; index++) {
+for (
+  let index = 0;
+  index < (bookingRecently.length < 3 ? bookingRecently.length : 3);
+  index++
+) {
   const li = document.createElement("li");
   li.innerHTML = `${bookingRecently[index].bookingTime} - ${bookingRecently[index].start}-${bookingRecently[index].end} (${bookingRecently[index].ticketId})`;
   bookingHistory.appendChild(li);
+}
+
+for (
+  let index = 0;
+  index < (historyActivity.length < 3 ? historyActivity.length : 3);
+  index++
+) {
+  const li = document.createElement("li");
+  li.innerHTML = `${historyActivity[index].time} - người dùng ${historyActivity[index].username}-${historyActivity[index].action} `;
+  action.appendChild(li);
 }
