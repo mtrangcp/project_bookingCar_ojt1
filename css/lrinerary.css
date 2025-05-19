@@ -131,6 +131,11 @@ h1 {
   margin-bottom: 20px;
 }
 
+#sortByTime{
+  padding: 5px;
+  border-radius: 6px;
+}
+
 /* Bảng danh sách */
 table {
   width: 100%;
