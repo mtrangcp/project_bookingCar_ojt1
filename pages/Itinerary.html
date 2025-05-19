@@ -55,7 +55,11 @@
       <h1>Danh sách Lịch Trình Xe</h1>
 
       <!-- Nút thêm lịch trình sẽ được thêm bằng JS -->
-
+      <select id="sortByTime" onchange="sortTime()">
+         <option>Sắp xếp theo thời gian</option>
+         <option>Thời gian tăng dần</option>
+         <option>Thời gian giảm dần</option>
+       </select>
       <table class="itinerary-table">
         <thead>
           <tr>

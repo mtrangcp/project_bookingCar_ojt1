@@ -94,7 +94,7 @@ function render() {
     <td>#KH00${i + 1}</td>
     <td>${accountLocals[i].username}</td>
     <td>${accountLocals[i].start} - ${accountLocals[i].end}</td>
-    <td><span class="status paid">Đã thanh toán</span></td>
+    <td><span class="status pending">Chưa thanh toán</span></td>
     <td><a href="#" id="detail">Xem</a></td>
     `;
     row.querySelector("#detail").addEventListener("click", function () {
