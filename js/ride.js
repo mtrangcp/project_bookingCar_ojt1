@@ -112,7 +112,7 @@ function addCar() {
     html: `
             <input id="busId" class="swal2-input" placeholder="Tên chuyến xe">
             <select name="city" id="start">
-                <option value="">-- Chọn tỉnh/thành phố --</option>
+                <option value="">-- Chọn tỉnh/thành phố bắt đầu --</option>
                 <option value="Hà Nội">Hà Nội</option>
                 <option value="Hồ Chí Minh">Hồ Chí Minh</option>
                 <option value="Hải Phòng">Hải Phòng</option>
@@ -178,7 +178,7 @@ function addCar() {
                 <option value="Yên Bái">Yên Bái</option>
               </select>
             <select name="city" id="end">
-                <option value="">-- Chọn tỉnh/thành phố --</option>
+                <option value="">-- Chọn tỉnh/thành phố cần đến --</option>
                 <option value="Hà Nội">Hà Nội</option>
                 <option value="Hồ Chí Minh">Hồ Chí Minh</option>
                 <option value="Hải Phòng">Hải Phòng</option>
@@ -243,10 +243,17 @@ function addCar() {
                 <option value="Vĩnh Phúc">Vĩnh Phúc</option>
                 <option value="Yên Bái">Yên Bái</option>
               </select>
-            <input id="time" class="swal2-input" type="time" placeholder="Thời gian khởi hành">
+              <div>
+              <span>Thời gian khởi hành</span>
+              <br>
+              <input id="time" class="swal2-input" type="time" placeholder="Thời gian khởi hành">
+              <br>
+              <span>Thời gian kết thúc</span>
+              </div>
             <input id="expectedTime" class="swal2-input" type="time" placeholder="Thời gian kết thúc">
-            <input id ="price" class="swal2-input" type="number">
-            <input id ="slot" class="swal2-input" type="number">
+            <br>
+            <input id ="price" class="swal2-input" type="number" placeholder="Nhập giá xe">
+            <input id ="slot" class="swal2-input" type="number" placeholder="Nhập số chỗ trống">
         `,
     confirmButtonText: "Thêm",
     showCancelButton: true,
@@ -313,4 +320,3 @@ function addCar() {
   table.appendChild(row);
 }
 render();
-
