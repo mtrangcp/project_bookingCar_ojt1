@@ -27,14 +27,28 @@ let qtyStart = document.querySelector("#qtyStart");
 let qtyEnd = document.querySelector("#qtyEnd");
 let qtyTotal = document.querySelector("#qtyTotal");
 
-// edit
-let currIndex = null;
+let currId = null;
 
-//search, sort
+// Tìm kiếm, sắp xếp
 let searchStation = document.querySelector("#searchStation");
 let nameSortSelect = document.querySelector("#nameSortSelect");
 let addressSortSelect = document.querySelector("#addressSortSelect");
 let resultSortArr = busStationArray;
+
+const MAX_FILE_SIZE = 500 * 1024; // 500KB
+const STORAGE_LIMIT_MB = 4.5; // Giới hạn an toàn 4.5MB
+
+// (MB)
+function checkLocalStorageSize() {
+  let totalSize = 0;
+  for (let key in localStorage) {
+    if (localStorage.hasOwnProperty(key)) {
+      totalSize +=
+        ((localStorage[key].length + key.length) * 2) / (1024 * 1024);
+    }
+  }
+  return totalSize;
+}
 
 renderListBusstation(busStationArray);
 
@@ -117,8 +131,15 @@ describeInput.addEventListener("input", function () {
 imgInput.addEventListener("change", function () {
   if (imgInput.files.length > 0) {
     const file = imgInput.files[0];
+    if (file.size > MAX_FILE_SIZE) {
+      imgError.style.display = "block";
+      imgError.textContent = "Hình ảnh vượt quá 500KB!";
+      imgInput.value = "";
+      imgPreview.src = "";
+      imgPreview.style.display = "none";
+      return;
+    }
     imgError.style.display = "none";
-
     const reader = new FileReader();
     reader.onload = function (e) {
       imgPreview.src = e.target.result;
@@ -127,15 +148,18 @@ imgInput.addEventListener("change", function () {
     reader.readAsDataURL(file);
   } else {
     imgError.style.display = "block";
+    imgError.textContent = "Hình ảnh không được để trống!";
     imgPreview.src = "";
     imgPreview.style.display = "none";
   }
 });
 
 btnAddBusStation.addEventListener("click", function () {
+  nameError.textContent = "Tên không được để trống!";
+  addressError.textContent = "Địa chỉ không được để trống!";
+  describeError.textContent = "Mô tả không được để trống!";
   if (nameInput.value.trim()) {
     busStationArray = JSON.parse(localStorage.getItem("busStationArray")) || [];
-
     nameArr = busStationArray.map((item) => item.name);
     let check = false;
     nameArr.forEach((element) => {
@@ -148,26 +172,45 @@ btnAddBusStation.addEventListener("click", function () {
         if (describeInput.value.trim()) {
           if (imgInput.files.length > 0) {
             const file = imgInput.files[0];
+            if (file.size > MAX_FILE_SIZE) {
+              showCustomToast("Hình ảnh vượt quá 500KB!");
+              return;
+            }
             const reader = new FileReader();
             reader.onload = function (e) {
+              const maxId = busStationArray.length
+                ? Math.max(...busStationArray.map((item) => item.id || 0))
+                : 0;
               let newObj = {
+                id: maxId + 1,
                 name: nameInput.value.trim(),
                 address: addressInput.value.trim(),
                 description: describeInput.value.trim(),
                 image: e.target.result,
               };
-
+              // Kiểm tra dung lượng trước khi thêm
+              const tempArray = [...busStationArray, newObj];
+              const dataString = JSON.stringify(tempArray);
+              const dataSizeMB = (dataString.length * 2) / (1024 * 1024);
+              const currentSizeMB = checkLocalStorageSize();
+              if (currentSizeMB + dataSizeMB > STORAGE_LIMIT_MB) {
+                showCustomToast(
+                  "Dung lượng localStorage không đủ để thêm bến xe mới! Vui lòng xóa bớt dữ liệu."
+                );
+                return;
+              }
               busStationArray.push(newObj);
-              localStorage.setItem(
-                "busStationArray",
-                JSON.stringify(busStationArray)
-              );
-              totalRecord = busStationArray.length;
-              let reversedArr = [...busStationArray].reverse();
-              renderListBusstation(reversedArr);
-              document.querySelector("#btn-close").click();
-
-              showSuccessToast("Thêm thành công!");
+              try {
+                localStorage.setItem("busStationArray", dataString);
+                totalRecord = busStationArray.length;
+                let reversedArr = [...busStationArray].reverse();
+                renderListBusstation(reversedArr);
+                document.querySelector("#btn-close").click();
+                showSuccessToast("Thêm thành công!");
+              } catch (e) {
+                showCustomToast("Lỗi lưu trữ: Dung lượng vượt quá giới hạn!");
+                console.error(e);
+              }
             };
             reader.readAsDataURL(file);
           } else {
@@ -201,6 +244,7 @@ function renderListBusstation(array) {
 
   listBusStation.innerHTML = result
     .map((item, index) => {
+      const itemId = item.id || index + 1; // Dự phòng nếu id không tồn tại
       return `
             <tr>
               <th>${(currPage - 1) * totalPerPage + index + 1}</th>
@@ -218,13 +262,13 @@ function renderListBusstation(array) {
                 <i
                   class="fa-solid fa-pen-to-square"
                   data-bs-toggle="modal"
-                  data-bs-target="#editTrademark"
-                  onclick="openModalUpdate(${index})"
+                  data-bs-target="#editBusStation"
+                  onclick="openModalUpdate(${index}, ${itemId})"
                 ></i>
                 <i class="fa-solid fa-trash"
                   data-bs-toggle="modal"
                   data-bs-target="#delBusStation"
-                  onclick="openModalDel(${index})"></i>
+                  onclick="openModalDel(${index}, ${itemId})"></i>
               </td>
             </tr>
         `;
@@ -277,12 +321,12 @@ btnNext.addEventListener("click", function () {
   }
 });
 
-// edit
-function openModalUpdate(index) {
-  currIndex = index;
+// Chỉnh sửa
+function openModalUpdate(index, id) {
+  currId = id;
   let btnUpdate = document.querySelector("#btn-edit-busStation");
   let nameUpdate = document.querySelector("#nameUpdate");
-  let addresssUpdate = document.querySelector("#addresssUpdate");
+  let addressUpdate = document.querySelector("#addresssUpdate");
   let descriptionUpdate = document.querySelector("#descriptionUpdate");
   let imgUpdate = document.querySelector("#imgUpdate");
 
@@ -291,13 +335,14 @@ function openModalUpdate(index) {
   let descriptionErrorUpdate = document.querySelector("#error-describe-Update");
   let imgErrorUpdate = document.querySelector("#error-img-Update");
 
-  busStationArray = JSON.parse(localStorage.getItem("busStationArray"));
+  busStationArray = JSON.parse(localStorage.getItem("busStationArray")) || [];
 
-  const station = busStationArray[currIndex];
+  const station = busStationArray.find((item) => item.id === id);
   nameUpdate.value = station.name;
-  addresssUpdate.value = station.address;
+  addressUpdate.value = station.address;
   descriptionUpdate.value = station.description;
 
+  const imgPreviewUpdate = document.querySelector("#imgPreviewUpdate");
   if (station.image && station.image.startsWith("data:image/")) {
     imgPreviewUpdate.src = station.image;
     imgPreviewUpdate.style.display = "block";
@@ -312,8 +357,13 @@ function openModalUpdate(index) {
   descriptionErrorUpdate.style.display = "none";
   imgErrorUpdate.style.display = "none";
 
-  addresssUpdate.addEventListener("input", function () {
-    addresssUpdate.value.trim()
+  // Xóa sự kiện cũ để tránh trùng lặp
+  const newBtnUpdate = btnUpdate.cloneNode(true);
+  btnUpdate.parentNode.replaceChild(newBtnUpdate, btnUpdate);
+  btnUpdate = newBtnUpdate;
+
+  addressUpdate.addEventListener("input", function () {
+    addressUpdate.value.trim()
       ? (addressErrorUpdate.style.display = "none")
       : (addressErrorUpdate.style.display = "block");
   });
@@ -332,33 +382,55 @@ function openModalUpdate(index) {
 
   btnUpdate.addEventListener("click", function () {
     if (nameUpdate.value.trim()) {
-      if (addresssUpdate.value.trim()) {
+      if (addressUpdate.value.trim()) {
         if (descriptionUpdate.value.trim()) {
+          let newObj = {
+            id: station.id,
+            name: nameUpdate.value.trim(),
+            address: addressUpdate.value.trim(),
+            description: descriptionUpdate.value.trim(),
+            image: station.image,
+          };
           if (imgUpdate.files.length > 0) {
             const file = imgUpdate.files[0];
+            if (file.size > MAX_FILE_SIZE) {
+              showCustomToast("Hình ảnh vượt quá 500KB!");
+              return;
+            }
             const reader = new FileReader();
             reader.onload = function (e) {
-              let newObj = {
-                name: nameUpdate.value.trim(),
-                address: addresssUpdate.value.trim(),
-                description: descriptionUpdate.value.trim(),
-                image: e.target.result,
-              };
-
-              busStationArray[currIndex] = newObj;
-              localStorage.setItem(
-                "busStationArray",
-                JSON.stringify(busStationArray)
+              newObj.image = e.target.result;
+              const updateIndex = busStationArray.findIndex(
+                (item) => item.id === currId
               );
-              totalRecord = busStationArray.length;
-              renderListBusstation(busStationArray);
-              document.querySelector("#btn-close-edit").click();
-
-              showSuccessToast("Sửa thành công!");
+              if (updateIndex === -1) {
+                showCustomToast("Không tìm thấy bến xe để cập nhật!");
+                return;
+              }
+              busStationArray[updateIndex] = newObj;
+              if (saveToLocalStorage(busStationArray)) {
+                totalRecord = busStationArray.length;
+                renderListBusstation(busStationArray);
+                document.querySelector("#btn-close-edit").click();
+                showSuccessToast("Sửa thành công!");
+              }
             };
             reader.readAsDataURL(file);
           } else {
-            showCustomToast("Hình ảnh chưa được upload!");
+            const updateIndex = busStationArray.findIndex(
+              (item) => item.id === currId
+            );
+            if (updateIndex === -1) {
+              showCustomToast("Không tìm thấy bến xe để cập nhật!");
+              return;
+            }
+            busStationArray[updateIndex] = newObj;
+            if (saveToLocalStorage(busStationArray)) {
+              totalRecord = busStationArray.length;
+              renderListBusstation(busStationArray);
+              document.querySelector("#btn-close-edit").click();
+              showSuccessToast("Sửa thành công!");
+            }
           }
         } else {
           showCustomToast("Mô tả không được để trống!");
@@ -372,26 +444,35 @@ function openModalUpdate(index) {
   });
 }
 
-// del
-function openModalDel(index) {
-  currIndex = index;
+// Xóa
+function openModalDel(index, id) {
+  currId = id;
   let questionConfirm = document.querySelector("#questionConfirm");
 
-  let station = busStationArray[currIndex];
+  let station = busStationArray.find((item) => item.id === id);
+  if (!station) {
+    showCustomToast("Không tìm thấy bến xe!");
+    return;
+  }
   questionConfirm.textContent = `Are you sure delete ${station.name}?`;
 }
 
 const btnConfirmDelete = document.querySelector("#btnConfirmDelete");
 btnConfirmDelete.addEventListener("click", function () {
-  if (currIndex !== null) {
-    busStationArray.splice(currIndex, 1);
-    localStorage.setItem("busStationArray", JSON.stringify(busStationArray));
-    totalRecord = busStationArray.length;
-
-    renderListBusstation(busStationArray);
-    document.querySelector("#btnCloseModalDel").click();
-    showSuccessToast("Xóa thành công!");
-    currIndex = null;
+  if (currId !== null) {
+    const deleteIndex = busStationArray.findIndex((item) => item.id === currId);
+    if (deleteIndex === -1) {
+      showCustomToast("Không tìm thấy bến xe để xóa!");
+      return;
+    }
+    busStationArray.splice(deleteIndex, 1);
+    if (saveToLocalStorage(busStationArray)) {
+      totalRecord = busStationArray.length;
+      renderListBusstation(busStationArray);
+      document.querySelector("#btnCloseModalDel").click();
+      showSuccessToast("Xóa thành công!");
+      currId = null;
+    }
   }
 });
 
@@ -402,8 +483,15 @@ imgUpdate.addEventListener("change", function () {
 
   if (imgUpdate.files.length > 0) {
     const file = imgUpdate.files[0];
+    if (file.size > MAX_FILE_SIZE) {
+      imgErrorUpdate.style.display = "block";
+      imgErrorUpdate.textContent = "Hình ảnh vượt quá 500KB!";
+      imgUpdate.value = "";
+      imgPreviewUpdate.src = "";
+      imgPreviewUpdate.style.display = "none";
+      return;
+    }
     imgErrorUpdate.style.display = "none";
-
     const reader = new FileReader();
     reader.onload = function (e) {
       imgPreviewUpdate.src = e.target.result;
@@ -412,8 +500,29 @@ imgUpdate.addEventListener("change", function () {
     reader.readAsDataURL(file);
   } else {
     imgErrorUpdate.style.display = "block";
+    imgErrorUpdate.textContent = "Hình ảnh không được để trống!";
   }
 });
+
+function saveToLocalStorage(data) {
+  const dataString = JSON.stringify(data);
+  const dataSizeMB = (dataString.length * 2) / (1024 * 1024); // Ước tính MB
+  const currentSizeMB = checkLocalStorageSize();
+  if (currentSizeMB + dataSizeMB > STORAGE_LIMIT_MB) {
+    showCustomToast(
+      "Dung lượng localStorage không đủ! Vui lòng xóa bớt dữ liệu."
+    );
+    return false;
+  }
+  try {
+    localStorage.setItem("busStationArray", dataString);
+    return true;
+  } catch (e) {
+    showCustomToast("Lỗi lưu trữ: Dung lượng vượt quá giới hạn!");
+    console.error(e);
+    return false;
+  }
+}
 
 function showCustomToast(message) {
   let formattedMessage = message.replace(/\n/g, "<br>");
@@ -463,7 +572,7 @@ function showCustomToast(message) {
 function showSuccessToast(message) {
   const toastContent = document.createElement("div");
   toastContent.innerHTML = `
-          <div style="display: flex; align-items: center;  margin-top: 10px;">
+          <div style="display: flex; align-items: center; margin-top: 10px;">
             <img src="../assets/icons/check_circle.png" width="24" height="24" style="margin-right: 8px;">
             <span>${message}</span>
           </div>

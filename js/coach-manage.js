@@ -13,7 +13,7 @@ let addressError = document.querySelector("#error-address-trademark");
 let describeError = document.querySelector("#error-describe-trademark");
 let imgError = document.querySelector("#error-img-trademark");
 
-// phan trang
+// Phân trang
 let btnPerPages = document.querySelector("#listBtnPage");
 let btnPre = document.querySelector("#btnPre");
 let btnNext = document.querySelector("#btnNext");
@@ -27,14 +27,28 @@ let qtyStart = document.querySelector("#qtyStart");
 let qtyEnd = document.querySelector("#qtyEnd");
 let qtyTotal = document.querySelector("#qtyTotal");
 
-// edit
-let currIndex = null;
+let currId = null;
 
-//search, sort
+// search, sort
 let searchTradeMark = document.querySelector("#searchTradeMark");
 let nameSortSelect = document.querySelector("#nameSortSelect");
 let addressSortSelect = document.querySelector("#addressSortSelect");
 let resultSortArr = trademarkArray;
+
+const MAX_FILE_SIZE = 500 * 1024; // 500KB
+const STORAGE_LIMIT_MB = 4.5; // Giới hạn an toàn 4.5MB
+
+// (MB)
+function checkLocalStorageSize() {
+  let totalSize = 0;
+  for (let key in localStorage) {
+    if (localStorage.hasOwnProperty(key)) {
+      totalSize +=
+        ((localStorage[key].length + key.length) * 2) / (1024 * 1024);
+    }
+  }
+  return totalSize;
+}
 
 renderListTrademark(trademarkArray);
 
@@ -117,8 +131,15 @@ describeInput.addEventListener("input", function () {
 imgInput.addEventListener("change", function () {
   if (imgInput.files.length > 0) {
     const file = imgInput.files[0];
+    if (file.size > MAX_FILE_SIZE) {
+      imgError.style.display = "block";
+      imgError.textContent = "Hình ảnh vượt quá 500KB!";
+      imgInput.value = "";
+      imgPreview.src = "";
+      imgPreview.style.display = "none";
+      return;
+    }
     imgError.style.display = "none";
-
     const reader = new FileReader();
     reader.onload = function (e) {
       imgPreview.src = e.target.result;
@@ -127,16 +148,18 @@ imgInput.addEventListener("change", function () {
     reader.readAsDataURL(file);
   } else {
     imgError.style.display = "block";
+    imgError.textContent = "Hình ảnh không được để trống!";
     imgPreview.src = "";
     imgPreview.style.display = "none";
   }
 });
 
-// ban ghi moi nhat
 btnAddTrademark.addEventListener("click", function () {
+  nameError.textContent = "Tên không được để trống!";
+  addressError.textContent = "Địa chỉ không được để trống!";
+  describeError.textContent = "Mô tả không được để trống!";
   if (nameInput.value.trim()) {
     trademarkArray = JSON.parse(localStorage.getItem("trademarkArray")) || [];
-
     nameArr = trademarkArray.map((item) => item.name);
     let check = false;
     nameArr.forEach((element) => {
@@ -149,26 +172,45 @@ btnAddTrademark.addEventListener("click", function () {
         if (describeInput.value.trim()) {
           if (imgInput.files.length > 0) {
             const file = imgInput.files[0];
+            if (file.size > MAX_FILE_SIZE) {
+              showCustomToast("Hình ảnh vượt quá 500KB!");
+              return;
+            }
             const reader = new FileReader();
             reader.onload = function (e) {
+              const maxId = trademarkArray.length
+                ? Math.max(...trademarkArray.map((item) => item.id || 0))
+                : 0;
               let newObj = {
+                id: maxId + 1,
                 name: nameInput.value.trim(),
                 address: addressInput.value.trim(),
                 description: describeInput.value.trim(),
                 image: e.target.result,
               };
-
+              // Kiểm tra dung lượng trước khi thêm
+              const tempArray = [...trademarkArray, newObj];
+              const dataString = JSON.stringify(tempArray);
+              const dataSizeMB = (dataString.length * 2) / (1024 * 1024);
+              const currentSizeMB = checkLocalStorageSize();
+              if (currentSizeMB + dataSizeMB > STORAGE_LIMIT_MB) {
+                showCustomToast(
+                  "Dung lượng localStorage không đủ để thêm nhà xe mới! Vui lòng xóa bớt dữ liệu."
+                );
+                return;
+              }
               trademarkArray.push(newObj);
-              localStorage.setItem(
-                "trademarkArray",
-                JSON.stringify(trademarkArray)
-              );
-              totalRecord = trademarkArray.length;
-              let reversedArr = [...trademarkArray].reverse();
-              renderListTrademark(reversedArr);
-              document.querySelector("#btn-close").click();
-
-              showSuccessToast("Thêm thành công!");
+              try {
+                localStorage.setItem("trademarkArray", dataString);
+                totalRecord = trademarkArray.length;
+                let reversedArr = [...trademarkArray].reverse();
+                renderListTrademark(reversedArr);
+                document.querySelector("#btn-close").click();
+                showSuccessToast("Thêm thành công!");
+              } catch (e) {
+                showCustomToast("Lỗi lưu trữ: Dung lượng vượt quá giới hạn!");
+                console.error(e);
+              }
             };
             reader.readAsDataURL(file);
           } else {
@@ -212,20 +254,17 @@ function renderListTrademark(array) {
                 </td>
                 <td class="name-coach">${item.name}</td>
                 <td class="description">${item.address}</td>
-
                 <td class="description">${item.description}</td>
                 <td class="action">
-                  <i  style="margin-right: 10px"
-                      class="fa-solid fa-pen-to-square"
-                      data-bs-toggle="modal"
-                      data-bs-target="#editTrademark"
-                      onclick="openModalUpdate(${index})"
-                  ></i>
+                  <i style="margin-right: 10px"
+                     class="fa-solid fa-pen-to-square"
+                     data-bs-toggle="modal"
+                     data-bs-target="#editTrademark"
+                     onclick="openModalUpdate(${index}, ${item.id})"></i>
                   <i class="fa-solid fa-trash"
-                      data-bs-toggle="modal"
-                      data-bs-target="#delTrademark"
-                      onclick="openModalDel(${index})">
-                  </i>
+                     data-bs-toggle="modal"
+                     data-bs-target="#delTrademark"
+                     onclick="openModalDel(${index}, ${item.id})"></i>
                 </td>
             </tr>
         `;
@@ -278,9 +317,9 @@ btnNext.addEventListener("click", function () {
   }
 });
 
-// edit
-function openModalUpdate(index) {
-  currIndex = index;
+// Chỉnh sửa
+function openModalUpdate(index, id) {
+  currId = id;
   let btnUpdate = document.querySelector("#btn-edit-trademark");
   let nameUpdate = document.querySelector("#nameUpdate");
   let addressUpdate = document.querySelector("#addressUpdate");
@@ -292,13 +331,14 @@ function openModalUpdate(index) {
   let descriptionErrorUpdate = document.querySelector("#error-describe-Update");
   let imgErrorUpdate = document.querySelector("#error-img-Update");
 
-  trademarkArray = JSON.parse(localStorage.getItem("trademarkArray"));
+  trademarkArray = JSON.parse(localStorage.getItem("trademarkArray")) || [];
 
-  const trademark = trademarkArray[currIndex];
+  const trademark = trademarkArray.find((item) => item.id === id);
   nameUpdate.value = trademark.name;
   addressUpdate.value = trademark.address;
   descriptionUpdate.value = trademark.description;
 
+  const imgPreviewUpdate = document.querySelector("#imgPreviewUpdate");
   if (trademark.image && trademark.image.startsWith("data:image/")) {
     imgPreviewUpdate.src = trademark.image;
     imgPreviewUpdate.style.display = "block";
@@ -312,6 +352,11 @@ function openModalUpdate(index) {
   addressErrorUpdate.style.display = "none";
   descriptionErrorUpdate.style.display = "none";
   imgErrorUpdate.style.display = "none";
+
+  // Xóa sự kiện cũ để tránh trùng lặp
+  const newBtnUpdate = btnUpdate.cloneNode(true);
+  btnUpdate.parentNode.replaceChild(newBtnUpdate, btnUpdate);
+  btnUpdate = newBtnUpdate;
 
   addressUpdate.addEventListener("input", function () {
     addressUpdate.value.trim()
@@ -335,31 +380,53 @@ function openModalUpdate(index) {
     if (nameUpdate.value.trim()) {
       if (addressUpdate.value.trim()) {
         if (descriptionUpdate.value.trim()) {
+          let newObj = {
+            id: trademark.id,
+            name: nameUpdate.value.trim(),
+            address: addressUpdate.value.trim(),
+            description: descriptionUpdate.value.trim(),
+            image: trademark.image, // Giữ hình cũ
+          };
           if (imgUpdate.files.length > 0) {
             const file = imgUpdate.files[0];
+            if (file.size > MAX_FILE_SIZE) {
+              showCustomToast("Hình ảnh vượt quá 500KB!");
+              return;
+            }
             const reader = new FileReader();
             reader.onload = function (e) {
-              let newObj = {
-                name: nameUpdate.value.trim(),
-                address: addressUpdate.value.trim(),
-                description: descriptionUpdate.value.trim(),
-                image: e.target.result,
-              };
-
-              trademarkArray[currIndex] = newObj;
-              localStorage.setItem(
-                "trademarkArray",
-                JSON.stringify(trademarkArray)
+              newObj.image = e.target.result;
+              const updateIndex = trademarkArray.findIndex(
+                (item) => item.id === currId
               );
-              totalRecord = trademarkArray.length;
-              renderListTrademark(trademarkArray);
-              document.querySelector("#btn-close-edit").click();
-
-              showSuccessToast("Sửa thành công!");
+              if (updateIndex === -1) {
+                showCustomToast("Không tìm thấy nhà xe để cập nhật!");
+                return;
+              }
+              trademarkArray[updateIndex] = newObj;
+              if (saveToLocalStorage(trademarkArray)) {
+                totalRecord = trademarkArray.length;
+                renderListTrademark(trademarkArray);
+                document.querySelector("#btn-close-edit").click();
+                showSuccessToast("Sửa thành công!");
+              }
             };
             reader.readAsDataURL(file);
           } else {
-            showCustomToast("Hình ảnh chưa được upload!");
+            const updateIndex = trademarkArray.findIndex(
+              (item) => item.id === currId
+            );
+            if (updateIndex === -1) {
+              showCustomToast("Không tìm thấy nhà xe để cập nhật!");
+              return;
+            }
+            trademarkArray[updateIndex] = newObj;
+            if (saveToLocalStorage(trademarkArray)) {
+              totalRecord = trademarkArray.length;
+              renderListTrademark(trademarkArray);
+              document.querySelector("#btn-close-edit").click();
+              showSuccessToast("Sửa thành công!");
+            }
           }
         } else {
           showCustomToast("Mô tả không được để trống!");
@@ -373,26 +440,35 @@ function openModalUpdate(index) {
   });
 }
 
-// del
-function openModalDel(index) {
-  currIndex = index;
+// Xóa
+function openModalDel(index, id) {
+  currId = id;
   let questionConfirm = document.querySelector("#questionConfirm");
 
-  let trademark = trademarkArray[currIndex];
+  let trademark = trademarkArray.find((item) => item.id === id);
+  if (!trademark) {
+    showCustomToast("Không tìm thấy nhà xe!");
+    return;
+  }
   questionConfirm.textContent = `Are you sure delete ${trademark.name}?`;
 }
 
 const btnConfirmDelete = document.querySelector("#btnConfirmDelete");
 btnConfirmDelete.addEventListener("click", function () {
-  if (currIndex !== null) {
-    trademarkArray.splice(currIndex, 1);
-    localStorage.setItem("trademarkArray", JSON.stringify(trademarkArray));
-    totalRecord = trademarkArray.length;
-
-    renderListTrademark(trademarkArray);
-    document.querySelector("#btnCloseModalDel").click();
-    showSuccessToast("Xóa thành công!");
-    currIndex = null;
+  if (currId !== null) {
+    const deleteIndex = trademarkArray.findIndex((item) => item.id === currId);
+    if (deleteIndex === -1) {
+      showCustomToast("Không tìm thấy nhà xe để xóa!");
+      return;
+    }
+    trademarkArray.splice(deleteIndex, 1);
+    if (saveToLocalStorage(trademarkArray)) {
+      totalRecord = trademarkArray.length;
+      renderListTrademark(trademarkArray);
+      document.querySelector("#btnCloseModalDel").click();
+      showSuccessToast("Xóa thành công!");
+      currId = null;
+    }
   }
 });
 
@@ -403,8 +479,15 @@ imgUpdate.addEventListener("change", function () {
 
   if (imgUpdate.files.length > 0) {
     const file = imgUpdate.files[0];
+    if (file.size > MAX_FILE_SIZE) {
+      imgErrorUpdate.style.display = "block";
+      imgErrorUpdate.textContent = "Hình ảnh vượt quá 500KB!";
+      imgUpdate.value = "";
+      imgPreviewUpdate.src = "";
+      imgPreviewUpdate.style.display = "none";
+      return;
+    }
     imgErrorUpdate.style.display = "none";
-
     const reader = new FileReader();
     reader.onload = function (e) {
       imgPreviewUpdate.src = e.target.result;
@@ -413,8 +496,29 @@ imgUpdate.addEventListener("change", function () {
     reader.readAsDataURL(file);
   } else {
     imgErrorUpdate.style.display = "block";
+    imgErrorUpdate.textContent = "Hình ảnh không được để trống!";
   }
 });
+
+function saveToLocalStorage(data) {
+  const dataString = JSON.stringify(data);
+  const dataSizeMB = (dataString.length * 2) / (1024 * 1024); // Ước tính MB
+  const currentSizeMB = checkLocalStorageSize();
+  if (currentSizeMB + dataSizeMB > STORAGE_LIMIT_MB) {
+    showCustomToast(
+      "Dung lượng localStorage không đủ! Vui lòng xóa bớt dữ liệu."
+    );
+    return false;
+  }
+  try {
+    localStorage.setItem("trademarkArray", dataString);
+    return true;
+  } catch (e) {
+    showCustomToast("Lỗi lưu trữ: Dung lượng vượt quá giới hạn!");
+    console.error(e);
+    return false;
+  }
+}
 
 function showCustomToast(message) {
   let formattedMessage = message.replace(/\n/g, "<br>");
@@ -464,7 +568,7 @@ function showCustomToast(message) {
 function showSuccessToast(message) {
   const toastContent = document.createElement("div");
   toastContent.innerHTML = `
-          <div style="display: flex; align-items: center;  margin-top: 10px;">
+          <div style="display: flex; align-items: center; margin-top: 10px;">
             <img src="../assets/icons/check_circle.png" width="24" height="24" style="margin-right: 8px;">
             <span>${message}</span>
           </div>
