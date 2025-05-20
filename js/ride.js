@@ -5,7 +5,7 @@ let carLocals = JSON.parse(localStorage.getItem("car")) || [
     end: "Hải Phòng",
     time: "08:00",
     expectedTime: "10:00",
-    price: "200.000",
+    price: "120000",
     slot: 10,
   },
   {
@@ -14,7 +14,7 @@ let carLocals = JSON.parse(localStorage.getItem("car")) || [
     end: "Đà Nẵng",
     time: "10:00",
     expectedTime: "17:00",
-    price: "200.000",
+    price: "300000",
     slot: 10,
   },
   {
@@ -23,7 +23,7 @@ let carLocals = JSON.parse(localStorage.getItem("car")) || [
     end: "Hồ Chí Minh",
     time: "09:00",
     expectedTime: "02:00",
-    price: "200.000",
+    price: "150000",
     slot: 10,
   },
 ];

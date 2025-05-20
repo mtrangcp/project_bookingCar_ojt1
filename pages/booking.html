@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Đặt vé</title>
     <link rel="stylesheet" href="../css/booking.css" />
-  <!-- </head> -->
+  </head>
   <body>
     <div class="overlay"></div>
     <div class="heading-nav">
@@ -72,109 +72,99 @@
         <strong id="start"></strong> Đến <strong id="end"></strong>
       </article>
       <div class="optionBookTicketList">
-        <span class="optionBookTicket"
-          >Điểm Khởi Hành <br /><span class="text2" id="departure"
-            >Chọn Điểm Khởi Hành</span
-          ></span
-        >
-        <span class="optionBookTicket"
-          >Điểm Đến <br /><span class="text2" id="destination"
-            >Chọn Điểm Đến</span
-          ></span
-        >
-        <span class="optionBookTicket"
-          >Ngày Khởi Hành <br /><span class="text2"
-            ><img
+        <span class="optionBookTicket">
+          Điểm Khởi Hành <br />
+          <span class="text2" id="departure"> Chọn Điểm Khởi Hành </span>
+        </span>
+
+        <span class="optionBookTicket">
+          Điểm Đến <br />
+          <span class="text2" id="destination"> Chọn Điểm Đến </span>
+        </span>
+
+        <span class="optionBookTicket">
+          Ngày Khởi Hành <br />
+          <span class="text2">
+            <img
               src="../assets/icons/calendar.png"
               width="16px"
               height="16px"
             />
-            Chọn Điểm Đến</span
-          ></span
-        >
-        <span class="optionBookTicket" id="specialOne"
-          ><button class="findButton" id="specialOneButton">
+            Chọn Điểm Đến
+          </span>
+        </span>
+
+        <span class="optionBookTicket" id="specialOne">
+          <button class="findButton" id="specialOneButton">
             <img src="../assets/icons/search.png" width="18px" height="18px" />
             Tìm Chuyến Xe
-          </button></span
-        >
+          </button>
+        </span>
       </div>
     </div>
 
-    <content>
-      <!-- <div class="optionBookTicketListContentOverLay">
-        <div class="optionBookTicketListContent">
-          <span class="optionBookTicket"
-            >Điểm Khởi Hành <br /><span class="text2"
-              >Chọn Điểm Khởi Hành</span
-            ></span
-          >
-          <span class="optionBookTicket"
-            >Điểm Đến <br /><span class="text2">Chọn Điểm Đến</span></span
-          >
-          <span class="optionBookTicket"
-            >Ngày Khởi Hành <br /><span class="text2"
-              ><img
-                src="../assets/icons/calendar.png"
-                width="16px"
-                height="16px"
-              />
-              Chọn Điểm Đến</span
-            ></span
-          >
-          <span class="optionBookTicket" id="specialOne"
-            ><button class="findButton" id="specialOneButton">
-              <img
-                src="../assets/icons/search.png"
-                width="18px"
-                height="18px"
-              />
-              Tìm Chuyến Xe
-            </button></span
-          >
-        </div>
-      </div> -->
+    <div class="content">
+      <div class="filter">
+        <select name="filterHour" id="hourSortSelect">
+          <option value="all">Giờ đi</option>
+          <option value="asc">00:00 -> 12:00</option>
+          <option value="desc">12:00 -> 00:00</option>
+        </select>
 
-      <span class="contentHeader">
-        <p class="arrange">Sắp xếp theo tuyến đường</p>
-        <select>
-          <option>Giờ đi</option>
-          <option>Tăng dần</option>
-          <option>Giảm dần</option>
+        <select name="filterPrice" id="priceSortSelect">
+          <option value="all">Giá vé</option>
+          <option value="asc">Tăng dần</option>
+          <option value="desc">Giảm dần</option>
         </select>
-        <select>
-          <option>Mức giá</option>
-          <option>Tăng dần</option>
-          <option>Giảm dần</option>
-        </select>
-      </span>
+      </div>
+
       <div class="contentBody">
         <div class="leftBoard">
           <form>
             <div>
-              <span class="textHeader">Tiêu chí phổ biến</span>
-            </div>
-            <div>
               <span class="textHeader">Giờ đi</span>
+              <div>
+                <input
+                  type="range"
+                  class="progress"
+                  id="rangeTime"
+                  min="0"
+                  max="1439"
+                  value="1439"
+                />
+                <span id="timeValue">23:59</span>
+              </div>
             </div>
-            <input type="range" class="progress" />
             <div>
               <span class="textHeader">Giá vé</span>
+              <div>
+                <input
+                  type="range"
+                  class="progress"
+                  id="rangePrice"
+                  min="0"
+                  max="1000000"
+                  value="1000000"
+                />
+                <span id="priceValue">1,000,000 đ</span>
+              </div>
             </div>
-            <input type="range" class="progress" />
             <div>
               <span class="textHeader">Nhà xe</span>
-            </div>
-            <div>
-              <input type="text" />
-            </div>
-            <div class="busStationList">
-
+              <div>
+                <input
+                  type="text"
+                  id="searchCar"
+                  placeholder="Nhập tên nhà xe"
+                />
+              </div>
             </div>
           </form>
         </div>
+
         <div class="rightBoard"></div>
       </div>
+
       <div class="contentFooter">
         <img
           src="../assets/images/vivu-phone-banner.png.png"
@@ -182,7 +172,7 @@
           height="366px"
         />
       </div>
-    </content>
+    </div>
 
     <footer>
       <div class="info-coach">
