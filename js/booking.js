@@ -17,7 +17,8 @@ function timeToMinutes(time) {
 
 // giá vé -> số
 function parsePrice(price) {
-  return parseFloat(price.replace(/[^0-9.]/g, ""));
+  const cleanedPrice = price.replace(/[.,]/g, "");
+  return parseInt(cleanedPrice, 10);
 }
 
 function filterData() {
