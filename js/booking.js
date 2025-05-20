@@ -17,7 +17,8 @@ function timeToMinutes(time) {
 
 // giá vé -> số
 function parsePrice(price) {
-  return parseFloat(price.replace(/[^0-9.]/g, ""));
+  const cleanedPrice = price.replace(/[.,]/g, "");
+  return parseInt(cleanedPrice, 10);
 }
 
 function filterData() {
@@ -145,8 +146,6 @@ function render() {
           <img src="../assets/icons/Vipphuonghuy.png" width="100px" height="100px" id="demonstrate" />
           <div class="busDetail">
             <span id="busName">${item.busId}</span>
-            <span id="rate">★ 4.5</span>
-            <span id="vote">• 21 đánh giá</span>
             <br />
             <span id="description">Limousine 9 chỗ</span>
             <br />
