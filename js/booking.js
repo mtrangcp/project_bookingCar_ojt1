@@ -257,3 +257,13 @@ function filterHeader() {
 filterHeader();
 
 render();
+const busStationList = document.querySelector(".busStationList");
+function renderBusStationList(){
+  busStationList.textContent = "";
+  bookingArray.forEach(item => {
+    const eachItem = document.createElement("div");
+    eachItem.innerHTML = `<input type="checkbox"> ${item.busId}`
+    busStationList.appendChild(eachItem);
+  })
+}
+renderBusStationList();
