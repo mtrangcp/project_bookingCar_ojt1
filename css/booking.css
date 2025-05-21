@@ -800,6 +800,10 @@ footer .contact .about-us a {
 }
 
 @media only screen and (max-width: 768px) {
+  .leftBoard{
+    width: 100%;
+  }
+  
   header .heading .heading-right {
     display: none;
   }

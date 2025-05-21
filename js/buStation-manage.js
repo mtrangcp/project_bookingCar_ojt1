@@ -19,7 +19,7 @@ let btnPre = document.querySelector("#btnPre");
 let btnNext = document.querySelector("#btnNext");
 
 let currPage = 1;
-let totalPerPage = 5;
+let totalPerPage = 3;
 let totalRecord = busStationArray.length;
 let totalPages = Math.ceil(totalRecord / totalPerPage);
 
