@@ -26,6 +26,33 @@ let carLocals = JSON.parse(localStorage.getItem("car")) || [
     price: "150000",
     slot: 10,
   },
+  {
+    busId: "Vip Phương Huy",
+    start: "Hà Nội",
+    end: "Hải Phòng",
+    time: "09:00",
+    expectedTime: "20:00",
+    price: "150000",
+    slot: 10,
+  },
+  {
+    busId: "Vip Phương Huy",
+    start: "Hà Nội",
+    end: "Đà Nẵng",
+    time: "12:00",
+    expectedTime: "21:00",
+    price: "250000",
+    slot: 10,
+  },
+  {
+    busId: "Vip Phương Huy",
+    start: "Vĩnh Phúc",
+    end: "Hồ Chí Minh",
+    time: "05:00",
+    expectedTime: "22:00",
+    price: "150000",
+    slot: 10,
+  },
 ];
 
 function saveToLocalStorage() {
