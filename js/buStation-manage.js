@@ -19,7 +19,7 @@ let btnPre = document.querySelector("#btnPre");
 let btnNext = document.querySelector("#btnNext");
 
 let currPage = 1;
-let totalPerPage = 5;
+let totalPerPage = 3;
 let totalRecord = busStationArray.length;
 let totalPages = Math.ceil(totalRecord / totalPerPage);
 
@@ -338,6 +338,8 @@ function openModalUpdate(index, id) {
   busStationArray = JSON.parse(localStorage.getItem("busStationArray")) || [];
 
   const station = busStationArray.find((item) => item.id === id);
+  console.log(station);
+  
   nameUpdate.value = station.name;
   addressUpdate.value = station.address;
   descriptionUpdate.value = station.description;

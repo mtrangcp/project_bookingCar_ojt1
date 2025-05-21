@@ -146,8 +146,6 @@ function render() {
           <img src="../assets/icons/Vipphuonghuy.png" width="100px" height="100px" id="demonstrate" />
           <div class="busDetail">
             <span id="busName">${item.busId}</span>
-            <span id="rate">★ 4.5</span>
-            <span id="vote">• 21 đánh giá</span>
             <br />
             <span id="description">Limousine 9 chỗ</span>
             <br />
@@ -358,3 +356,4 @@ document.querySelector("#rangePrice")?.addEventListener("input", render);
 document.querySelector("#searchCar")?.addEventListener("input", render);
 
 render();
+

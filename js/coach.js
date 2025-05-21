@@ -4,7 +4,7 @@ let btnPre = document.querySelector("#btnPre");
 let btnNext = document.querySelector("#btnNext");
 
 let currPage = 1;
-let totalPerPage = 8;
+let totalPerPage = 4;
 let totalRecord = trademarkArray.length;
 let totalPages = Math.ceil(totalRecord / totalPerPage);
 
